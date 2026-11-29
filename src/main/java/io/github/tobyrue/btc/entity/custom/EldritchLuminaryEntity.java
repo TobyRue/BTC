@@ -59,6 +59,13 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
     private static final TrackedData<Integer> GLOBAL_CAST_DELAY =
             DataTracker.registerData(EldritchLuminaryEntity.class, TrackedDataHandlerRegistry.INTEGER);
     private static final TrackedData<Integer> ARCHETYPE_ID = DataTracker.registerData(EldritchLuminaryEntity.class, TrackedDataHandlerRegistry.INTEGER);
+    private static final TrackedData<Boolean> COORDINATED = DataTracker.registerData(
+            EldritchLuminaryEntity.class, TrackedDataHandlerRegistry.BOOLEAN
+    );
+    private int coordinationWarmupTicks = 40;
+    private static final int LUMINARIES_PER_SUPPORT = 3;
+    private static final double COORDINATION_RADIUS_XZ = 16.0D;
+    private static final double COORDINATION_RADIUS_Y = 8.0D;
 
     private final EldritchLuminaryBrain brain;
 
@@ -188,6 +195,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         builder.add(ILLUSION_TIME, 0);
         builder.add(GLOBAL_CAST_DELAY, 0);
         builder.add(ARCHETYPE_ID, 0);
+        builder.add(COORDINATED, false);
     }
 
     public static DefaultAttributeContainer.Builder createEldritchLuminaryAttributes() {
@@ -202,7 +210,13 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                 .add(EntityAttributes.GENERIC_ATTACK_SPEED, 0.75f);
     }
 
+    public boolean isCoordinated() {
+        return this.dataTracker.get(COORDINATED);
+    }
 
+    public void setCoordinated(boolean coordinated) {
+        this.dataTracker.set(COORDINATED, coordinated);
+    }
 
     public boolean isCastingSpell() {
         return activeCastingSpell != null;
@@ -532,7 +546,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
 
         if (!this.getWorld().isClient() && this.getCurrentSpell() != null && this.getCurrentArgs() != null) {
 //            System.out.println(
-//                    "Delay=" + getGlobalCastDelay() +
+//                       "Delay=" + getGlobalCastDelay() +
 //                            ", CastTime=" + getCastTime() +
 //                            ", Active=" + (activeCastingSpell != null) +
 //                            ", Target=" + (target != null) +
@@ -648,40 +662,54 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                     this.getX() - j * d, this.getY() + e, this.getZ() - k * d, 0, 0, 0);
         }
 
-        if (getAllSpellInstances().isEmpty()) {
-            if (this.getArchetype() == LuminaryArchetype.EMPTY) {
-
-                int randomId =
-                        2 + this.random.nextInt(4);
-
-                this.setArchetype(
-                        LuminaryArchetype.fromId(randomId)
-                );
+        if (!this.getWorld().isClient() && !this.isCoordinated()) {
+            if (this.coordinationWarmupTicks > 0) {
+                this.coordinationWarmupTicks--;
+                return;
             }
 
+            Box searchBox = this.getBoundingBox().expand(COORDINATION_RADIUS_XZ, COORDINATION_RADIUS_Y, COORDINATION_RADIUS_XZ);
+            List<EldritchLuminaryEntity> nearbyLuminaries = this.getWorld().getEntitiesByClass(
+                    EldritchLuminaryEntity.class, searchBox, LivingEntity::isAlive
+            );
+
+            int groupSize = nearbyLuminaries.size();
+
+            long pyroCount = nearbyLuminaries.stream().filter(l -> l.getArchetype() == LuminaryArchetype.PYROMANCER).count();
+            long stormCount = nearbyLuminaries.stream().filter(l -> l.getArchetype() == LuminaryArchetype.STORM_WARDEN).count();
+            long shadowCount = nearbyLuminaries.stream().filter(l -> l.getArchetype() == LuminaryArchetype.SHADOW_SUMMONER).count();
+            long supportCount = nearbyLuminaries.stream().filter(l -> l.getArchetype() == LuminaryArchetype.SUPPORT).count();
+
+            int requiredSupports = LUMINARIES_PER_SUPPORT > 0 ? (groupSize / LUMINARIES_PER_SUPPORT) : 0;
+
+            LuminaryArchetype chosen;
+
+            if (supportCount < requiredSupports) {
+                chosen = LuminaryArchetype.SUPPORT;
+            } else {
+                long minCombat = Math.min(pyroCount, Math.min(stormCount, shadowCount));
+
+                List<LuminaryArchetype> deficientRoles = new ArrayList<>();
+                if (pyroCount == minCombat) deficientRoles.add(LuminaryArchetype.PYROMANCER);
+                if (stormCount == minCombat) deficientRoles.add(LuminaryArchetype.STORM_WARDEN);
+                if (shadowCount == minCombat) deficientRoles.add(LuminaryArchetype.SHADOW_SUMMONER);
+
+                chosen = deficientRoles.get(this.random.nextInt(deficientRoles.size()));
+            }
+
+            this.setArchetype(chosen);
+            this.setCoordinated(true);
+        }
+
+        if (getAllSpellInstances().isEmpty() && this.getArchetype() != LuminaryArchetype.EMPTY && this.isCoordinated()) {
             this.addUniversalSpells();
 
             switch (this.getArchetype()) {
-
-                case PYROMANCER ->
-                        applyPyromancer();
-
-                case STORM_WARDEN ->
-                        applyStormWarden();
-
-                case SHADOW_SUMMONER ->
-                        applyShadowSummoner();
-
-                case SUPPORT ->
-                        applySupport();
-
-                default -> {
-
-                    applyPyromancer();
-                    applyStormWarden();
-                    applyShadowSummoner();
-                    applySupport();
-                }
+                case PYROMANCER -> applyPyromancer();
+                case STORM_WARDEN -> applyStormWarden();
+                case SHADOW_SUMMONER -> applyShadowSummoner();
+                case SUPPORT -> applySupport();
+                default -> applyPyromancer();
             }
         }
 
@@ -1594,6 +1622,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         nbt.putInt("SpellCastTime", this.dataTracker.get(SPELL_CAST_TIME));
         nbt.putInt("IllusionTime", this.dataTracker.get(ILLUSION_TIME));
         nbt.putInt("GlobalCastDelay", this.dataTracker.get(GLOBAL_CAST_DELAY));
+        nbt.putBoolean("Coordinated", this.dataTracker.get(COORDINATED));
     }
 
     @Override
@@ -1622,6 +1651,9 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         }
         if (nbt.contains("GlobalCastDelay")) {
             this.dataTracker.set(GLOBAL_CAST_DELAY, nbt.getInt("GlobalCastDelay"));
+        }
+        if (nbt.contains("Coordinated")) {
+            this.dataTracker.set(COORDINATED, nbt.getBoolean("Coordinated"));
         }
     }
 }

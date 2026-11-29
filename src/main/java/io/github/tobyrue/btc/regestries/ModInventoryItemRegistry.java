@@ -58,7 +58,8 @@ public class ModInventoryItemRegistry {
                     ModBlocks.BRAZIER, ModBlocks.SPY_GLASS_BLOCK);
             content.addAfter(Blocks.VAULT, ModBlocks.MOB_DETECTOR, ModBlocks.MELTING_ICE);
             content.addAfter(Blocks.DECORATED_POT, ModBlocks.FANCY_RED_POT, ModBlocks.FANCY_GREEN_POT, ModBlocks.FANCY_BLUE_POT);
-
+            content.addAfter(Blocks.SNIFFER_EGG, ModBlocks.HUGGER_EGG);
+            content.addAfter(Blocks.CARTOGRAPHY_TABLE, ModBlocks.SCROLL_TABLE);
             content.addAfter(Blocks.JUKEBOX, ModBlocks.TRIAL_CORE, ModBlocks.BONFIRE, ModBlocks.BELLOW, ModBlocks.GUNPOWDER_BARREL, ModBlocks.OBSIDIAN_CHEST);
             content.addAfter(Blocks.MAGMA_BLOCK, ModBlocks.SALT_BLOCK);
         });

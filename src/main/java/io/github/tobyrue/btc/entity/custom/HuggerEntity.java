@@ -1,10 +1,10 @@
 package io.github.tobyrue.btc.entity.custom;
 
-import io.github.tobyrue.btc.entity.ai.ControlMountGoal;
-import io.github.tobyrue.btc.entity.ai.PounceAndRideGoal;
-import io.github.tobyrue.btc.entity.ai.WeightedActiveTargetGoal;
+import io.github.tobyrue.btc.block.ModBlocks;
+import io.github.tobyrue.btc.entity.ai.*;
 import io.github.tobyrue.btc.item.ModItems;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
@@ -28,12 +28,25 @@ public class HuggerEntity extends HostileEntity {
 
     @Override
     protected void initGoals() {
-        this.goalSelector.add(10, new PounceAndRideGoal(this, 0.6F, List.of(ZombieEntity.class, AbstractSkeletonEntity.class)));
-        this.targetSelector.add(8, new WeightedActiveTargetGoal(this, Map.of(
+        this.goalSelector.add(0, new PanicInFireGoal(this, 1.25D));
+        this.goalSelector.add(1, new AvoidSpecificBlocksGoal(this, 1.1D, 4.0D, List.of(
+                ModBlocks.SALT_BUD,
+                ModBlocks.SALT_CLUSTER,
+                ModBlocks.SALT_CRYSTAL,
+                ModBlocks.SALTY_CALCITE,
+                ModBlocks.SALT_BLOCK
+        )));
+
+        this.goalSelector.add(2, new ControlMountGoal(this, List.of(ZombieEntity.class, AbstractSkeletonEntity.class)));
+        this.goalSelector.add(3, new PounceAndRideGoal(this, 0.6F, List.of(ZombieEntity.class, AbstractSkeletonEntity.class)));
+        this.goalSelector.add(4, new TemptGoal(this, 1.3D, Ingredient.ofItems(ModItems.TRIAL_JERKY), false));
+
+        this.targetSelector.add(1, new WeightedActiveTargetGoal(this, Map.of(
                 PlayerEntity.class, 50,
                 ZombieEntity.class, 50,
-                AbstractSkeletonEntity.class, 50
-        ), entity -> false, entity -> {
+                AbstractSkeletonEntity.class, 50,
+                LivingEntity.class, 10
+        ), List.of(KeyGolemEntity.class), entity -> false, entity -> {
             if (entity == this || entity == this.getVehicle() || !entity.getPassengerList().isEmpty() || !entity.isAlive() || !this.getVisibilityCache().canSee(entity)) {
                 return false;
             }
@@ -44,8 +57,6 @@ public class HuggerEntity extends HostileEntity {
             }
             return true;
         }));
-        this.goalSelector.add(6, new ControlMountGoal(this, List.of(ZombieEntity.class, AbstractSkeletonEntity.class)));
-        this.goalSelector.add(4, new TemptGoal(this, 1.3D, Ingredient.ofItems(ModItems.TRIAL_JERKY), false));
     }
 
     @Override

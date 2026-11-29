@@ -13,13 +13,15 @@ import java.util.function.Predicate;
 
 public class WeightedActiveTargetGoal extends TrackTargetGoal {
     private final Map<Class<? extends LivingEntity>, Integer> classWeights;
+    private final List<Class<? extends LivingEntity>> exceptions;
     private final Predicate<LivingEntity> overridePredicate;
     private final Predicate<LivingEntity> mustPredicate;
     private LivingEntity target;
 
-    public WeightedActiveTargetGoal(MobEntity mob, Map<Class<? extends LivingEntity>, Integer> classWeights, Predicate<LivingEntity> overridePredicate, Predicate<LivingEntity> mustPredicate) {
+    public WeightedActiveTargetGoal(MobEntity mob, Map<Class<? extends LivingEntity>, Integer> classWeights, List<Class<? extends LivingEntity>> exceptions, Predicate<LivingEntity> overridePredicate, Predicate<LivingEntity> mustPredicate) {
         super(mob, true, true);
         this.classWeights = classWeights;
+        this.exceptions = exceptions;
         this.overridePredicate = overridePredicate;
         this.mustPredicate = mustPredicate;
     }
@@ -33,7 +35,7 @@ public class WeightedActiveTargetGoal extends TrackTargetGoal {
                 searchBox,
                 entity -> {
                     if (this.mustPredicate != null) {
-                        return this.mustPredicate.test(entity);
+                        return this.mustPredicate.test(entity) && (exceptions.isEmpty() || exceptions.stream().noneMatch(ex -> ex.isInstance(entity)));
                     }
                     return false;
                 }
@@ -42,6 +44,7 @@ public class WeightedActiveTargetGoal extends TrackTargetGoal {
         if (candidates.isEmpty()) {
             return false;
         }
+
 
         if (this.overridePredicate != null) {
             for (LivingEntity entity : candidates) {

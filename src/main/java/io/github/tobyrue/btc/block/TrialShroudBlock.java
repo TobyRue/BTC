@@ -8,6 +8,9 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.DirectionProperty;
 import net.minecraft.state.property.EnumProperty;
@@ -21,6 +24,8 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockBox;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
@@ -116,4 +121,25 @@ public class TrialShroudBlock extends Block implements CornerStorage, ModBlockEn
     public BlockEntityType<TrialShroudBlockEntity> getBlockEntityType() {
         return ModBlockEntities.TRIAL_SHROUD_BLOCK_ENTITY;
     }
+
+    @Override
+    public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {
+        super.randomDisplayTick(state, world, pos, random);
+        spawnCandleParticles(world, new Vec3d((double) 2/16, (double) 6/16, (double) 2/16).add(pos.getX(), pos.getY(), pos.getZ()), random);
+        spawnCandleParticles(world, new Vec3d((double) 2/16, (double) 6/16, (double) 14 /16).add(pos.getX(), pos.getY(), pos.getZ()), random);
+        spawnCandleParticles(world, new Vec3d((double) 14/16, (double) 6/16, (double) 2/16).add(pos.getX(), pos.getY(), pos.getZ()), random);
+        spawnCandleParticles(world, new Vec3d((double) 14/16, (double) 6/16, (double) 14/16).add(pos.getX(), pos.getY(), pos.getZ()), random);
+    }
+    private static void spawnCandleParticles(World world, Vec3d vec3d, Random random) {
+        float f = random.nextFloat();
+        if (f < 0.3F) {
+            world.addParticle(ParticleTypes.SMOKE, vec3d.x, vec3d.y, vec3d.z, 0.0F, 0.0F, 0.0F);
+            if (f < 0.17F) {
+                world.playSound(vec3d.x + (double)0.5F, vec3d.y + (double)0.5F, vec3d.z + (double)0.5F, SoundEvents.BLOCK_CANDLE_AMBIENT, SoundCategory.BLOCKS, 1.0F + random.nextFloat(), random.nextFloat() * 0.7F + 0.3F, false);
+            }
+        }
+
+        world.addParticle(ParticleTypes.SMALL_FLAME, vec3d.x, vec3d.y, vec3d.z, 0.0F, 0.0F, 0.0F);
+    }
+
 }
