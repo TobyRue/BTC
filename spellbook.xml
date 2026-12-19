@@ -2,78 +2,85 @@
     <page id="toc">
         <hr inset="12" color="0xFFD700"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xFFD700"><t key="codex.toc.title" /></fmt>
+            <fmt style="bold" color="0xFFD700"><t key="codex.btc.toc.title" /></fmt>
         </line>
         <hr inset="12" color="0xFFD700"/>
 
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#pyromancy_1" hoverEvent="text:codex.toc.jump"><fmt color="0xFF5555"><t key="codex.pyromancy_1.title" /></fmt></a>
+            <a href="#pyromancy_1" hoverEvent="text:codex.btc.toc.jump"><fmt color="0xFF5555"><t key="codex.btc.pyromancy_1.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#pyromancy_2" hoverEvent="text:codex.toc.jump"><fmt color="0xFF5555"><t key="codex.pyromancy_2.title" /></fmt></a>
+            <a href="#pyromancy_2" hoverEvent="text:codex.btc.toc.jump"><fmt color="0xFF5555"><t key="codex.btc.pyromancy_2.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#hydromancy_1" hoverEvent="text:codex.toc.jump"><fmt color="0x55FFFF"><t key="codex.hydromancy_1.title" /></fmt></a>
+            <a href="#hydromancy_1" hoverEvent="text:codex.btc.toc.jump"><fmt color="0x55FFFF"><t key="codex.btc.hydromancy_1.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#hydromancy_2" hoverEvent="text:codex.toc.jump"><fmt color="0x55FFFF"><t key="codex.hydromancy_2.title" /></fmt></a>
+            <a href="#hydromancy_2" hoverEvent="text:codex.btc.toc.jump"><fmt color="0x55FFFF"><t key="codex.btc.hydromancy_2.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#hydromancy_3" hoverEvent="text:codex.toc.jump"><fmt color="0x55FFFF"><t key="codex.hydromancy_3.title" /></fmt></a>
+            <a href="#hydromancy_3" hoverEvent="text:codex.btc.toc.jump"><fmt color="0x55FFFF"><t key="codex.btc.hydromancy_3.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#hydromancy_4" hoverEvent="text:codex.toc.jump"><fmt color="0x55FFFF"><t key="codex.hydromancy_4.title" /></fmt></a>
+            <a href="#hydromancy_4" hoverEvent="text:codex.btc.toc.jump"><fmt color="0x55FFFF"><t key="codex.btc.hydromancy_4.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#aeromancy_1" hoverEvent="text:codex.toc.jump"><fmt color="0xFFFF55"><t key="codex.aeromancy_1.title" /></fmt></a>
+            <a href="#aeromancy_1" hoverEvent="text:codex.btc.toc.jump"><fmt color="0xFFFF55"><t key="codex.btc.aeromancy_1.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#aeromancy_2" hoverEvent="text:codex.toc.jump"><fmt color="0xFFFF55"><t key="codex.aeromancy_2.title" /></fmt></a>
+            <a href="#aeromancy_2" hoverEvent="text:codex.btc.toc.jump"><fmt color="0xFFFF55"><t key="codex.btc.aeromancy_2.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#aeromancy_3" hoverEvent="text:codex.toc.jump"><fmt color="0xFFFF55"><t key="codex.aeromancy_3.title" /></fmt></a>
+            <a href="#aeromancy_3" hoverEvent="text:codex.btc.toc.jump"><fmt color="0xFFFF55"><t key="codex.btc.aeromancy_3.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#aeromancy_4" hoverEvent="text:codex.toc.jump"><fmt color="0xFFFF55"><t key="codex.aeromancy_4.title" /></fmt></a>
+            <a href="#aeromancy_4" hoverEvent="text:codex.btc.toc.jump"><fmt color="0xFFFF55"><t key="codex.btc.aeromancy_4.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#geomancy_1" hoverEvent="text:codex.toc.jump"><fmt color="0x55FF55"><t key="codex.geomancy_1.title" /></fmt></a>
+            <a href="#geomancy_1" hoverEvent="text:codex.btc.toc.jump"><fmt color="0x55FF55"><t key="codex.btc.geomancy_1.title" /></fmt></a>
+        </line>
+    </page>
+    <page id="toc">
+        <hr inset="12" color="0xFFD700"/>
+        <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
+            <fmt style="bold" color="0xFFD700"><t key="codex.btc.toc.title" /></fmt>
+        </line>
+        <hr inset="12" color="0xFFD700"/>
+        <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
+            <a href="#geomancy_2" hoverEvent="text:codex.btc.toc.jump"><fmt color="0x55FF55"><t key="codex.btc.geomancy_2.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#geomancy_2" hoverEvent="text:codex.toc.jump"><fmt color="0x55FF55"><t key="codex.geomancy_2.title" /></fmt></a>
+            <a href="#dark_magic_1" hoverEvent="text:codex.btc.toc.jump"><fmt color="0xAA0000"><t key="codex.btc.dark_magic_1.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#dark_magic_1" hoverEvent="text:codex.toc.jump"><fmt color="0xAA0000"><t key="codex.dark_magic_1.title" /></fmt></a>
+            <a href="#ender_1" hoverEvent="text:codex.btc.toc.jump"><fmt color="0xAA00AA"><t key="codex.btc.ender_1.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#ender_1" hoverEvent="text:codex.toc.jump"><fmt color="0xAA00AA"><t key="codex.ender_1.title" /></fmt></a>
+            <a href="#ender_2" hoverEvent="text:codex.btc.toc.jump"><fmt color="0xAA00AA"><t key="codex.btc.ender_2.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#ender_2" hoverEvent="text:codex.toc.jump"><fmt color="0xAA00AA"><t key="codex.ender_2.title" /></fmt></a>
+            <a href="#ender_3" hoverEvent="text:codex.btc.toc.jump"><fmt color="0xAA00AA"><t key="codex.btc.ender_3.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#ender_3" hoverEvent="text:codex.toc.jump"><fmt color="0xAA00AA"><t key="codex.ender_3.title" /></fmt></a>
+            <a href="#ender_4" hoverEvent="text:codex.btc.toc.jump"><fmt color="0xAA00AA"><t key="codex.btc.ender_4.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#ender_4" hoverEvent="text:codex.toc.jump"><fmt color="0xAA00AA"><t key="codex.ender_4.title" /></fmt></a>
+            <a href="#arcane_1" hoverEvent="text:codex.btc.toc.jump"><fmt color="0x5555FF"><t key="codex.btc.arcane_1.title" /></fmt></a>
         </line>
         <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#arcane_1" hoverEvent="text:codex.toc.jump"><fmt color="0x5555FF"><t key="codex.arcane_1.title" /></fmt></a>
-        </line>
-        <line size="0.8" align="center" margin="0.5u, 0u, 0.5u, 0u">
-            <a href="#credits" hoverEvent="text:codex.toc.jump"><fmt color="0xAAAAAA"><t key="codex.credits.title" /></fmt></a>
+            <a href="#credits" hoverEvent="text:codex.btc.toc.jump"><fmt color="0xAAAAAA"><t key="codex.btc.credits.title" /></fmt></a>
         </line>
     </page>
 
     <page id="pyromancy_1">
         <hr inset="12" color="0xFF5555"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xFF5555"><t key="codex.pyromancy_1.title" /></fmt>
+            <fmt style="bold" color="0xFF5555"><t key="codex.btc.pyromancy_1.title" /></fmt>
         </line>
         <hr inset="12" color="0xFF5555"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.fireball',btc:unlock_spell={advancement:'btc:adventure/get_fireball_scroll',texture_int:0,id:'btc:fireball',args:'{level:1, cooldown:80}'}]" onclick="/cast spell.btc.fireball.weak">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.fireball',btc:unlock_spell={advancement:'btc:adventure/get_fireball_scroll',texture_int:0,id:'btc:fireball',args:'{level:1, cooldown:80}'}]" onclick="/cast btc:fireball.weak">
                 <fmt style="bold" color="0xFFAA00"><t key="spell.btc.fireball" /></fmt>
             </a>
         </line>
@@ -82,17 +89,17 @@
         </line>
         <if predicate="btc:adventure/get_fireball_scroll">
             <line size="0.65" align="right" margin="0u, 0u, 1u, 0u">
-                <fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt>
+                <fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt>
             </line>
         </if>
         <unless predicate="btc:adventure/get_fireball_scroll">
             <line size="0.65" align="right" margin="0u, 0u, 1u, 0u">
-                <fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt>
+                <fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt>
             </line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.fire_storm', btc:unlock_spell={advancement:'btc:adventure/get_fire_storm_scroll',texture_int:0,id:'btc:fire_storm',args:'{castTime:40, maxRadius:16.0d, cooldown:500}'}]" onclick="/cast spell.btc.fire_storm.concentrated">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.fire_storm', btc:unlock_spell={advancement:'btc:adventure/get_fire_storm_scroll',texture_int:0,id:'btc:fire_storm',args:'{castTime:40, maxRadius:16.0d, cooldown:500}'}]" onclick="/cast btc:fire_storm.concentrated">
                 <fmt style="bold" color="0xFFAA00"><t key="spell.btc.fire_storm" /></fmt>
             </a>
         </line>
@@ -100,26 +107,26 @@
             <fmt color="0x555555"><t key="spell.btc.fire_storm.concentrated.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_concentrated_fire_storm_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_concentrated_fire_storm_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="pyromancy_2">
         <hr inset="12" color="0xFF5555"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xFF5555"><t key="codex.pyromancy_2.title" /></fmt>
+            <fmt style="bold" color="0xFF5555"><t key="codex.btc.pyromancy_2.title" /></fmt>
         </line>
         <hr inset="12" color="0xFF5555"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.blaze_storm', btc:unlock_spell={advancement:'btc:adventure/get_blaze_storm_scroll',texture_int:0,id:'btc:blaze_storm',args:'{deviation:0.5d, amount:20, cooldown:600}'}]" onclick="/cast spell.btc.blaze_storm">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.blaze_storm', btc:unlock_spell={advancement:'btc:adventure/get_blaze_storm_scroll',texture_int:0,id:'btc:blaze_storm',args:'{deviation:0.5d, amount:20, cooldown:600}'}]" onclick="/cast btc:blaze_storm">
                 <fmt style="bold" color="0xFFAA00"><t key="spell.btc.blaze_storm" /></fmt>
             </a>
         </line>
@@ -127,14 +134,14 @@
             <fmt color="0x555555"><t key="spell.btc.blaze_storm.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_blaze_storm_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_blaze_storm_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.flame_burst', btc:unlock_spell={advancement:'btc:adventure/get_flame_burst_scroll',texture_int:0,id:'btc:flame_burst',args:'{rate:1, range:10.0d, angle:25.0d, damage:3.0d, castTime:200, intervalTicks:1, cooldown:800}'}]" onclick="/cast spell.btc.flame_burst">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.flame_burst', btc:unlock_spell={advancement:'btc:adventure/get_flame_burst_scroll',texture_int:0,id:'btc:flame_burst',args:'{rate:1, range:10.0d, angle:25.0d, damage:3.0d, castTime:200, intervalTicks:1, cooldown:800}'}]" onclick="/cast btc:flame_burst">
                 <fmt style="bold" color="0xFFAA00"><t key="spell.btc.flame_burst" /></fmt>
             </a>
         </line>
@@ -142,26 +149,26 @@
             <fmt color="0x555555"><t key="spell.btc.flame_burst.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_flame_burst_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_flame_burst_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="hydromancy_1">
         <hr inset="12" color="0x55FFFF"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0x55FFFF"><t key="codex.hydromancy_1.title" /></fmt>
+            <fmt style="bold" color="0x55FFFF"><t key="codex.btc.hydromancy_1.title" /></fmt>
         </line>
         <hr inset="12" color="0x55FFFF"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.potion.frost_walker', btc:unlock_spell={advancement:'btc:adventure/get_frost_walker_scroll',texture_int:4,id:'btc:potion',args:'{amplifier:0, cooldown:1600, cooldown_name:&quot;btc:frost_walker_potion_effect&quot;, duration:1200, effect:&quot;btc:frost_walker&quot;, name:&quot;frost_walker&quot;}'}]" onclick="/cast spell.btc.potion.frost_walker">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.potion.frost_walker', btc:unlock_spell={advancement:'btc:adventure/get_frost_walker_scroll',texture_int:4,id:'btc:potion',args:'{amplifier:0, cooldown:1600, cooldown_name:&quot;btc:frost_walker_potion_effect&quot;, duration:1200, effect:&quot;btc:frost_walker&quot;, name:&quot;frost_walker&quot;}'}]" onclick="/cast btc:potion.frost_walker">
                 <fmt style="bold" color="0x00AAAA"><t key="spell.btc.potion.frost_walker" /></fmt>
             </a>
         </line>
@@ -169,14 +176,14 @@
             <fmt color="0x555555"><t key="spell.btc.potion.frost_walker.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_frost_walker_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_frost_walker_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.ice_block', btc:unlock_spell={advancement:'btc:adventure/get_ice_block_scroll',texture_int:0,id:'btc:ice_block',args:'{aimingForgiveness:0.3d, range:24.0d, duration:200, amplifier:4, durationM:200, amplifierM:1, cooldown:600}'}]" onclick="/cast spell.btc.ice_block">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.ice_block', btc:unlock_spell={advancement:'btc:adventure/get_ice_block_scroll',texture_int:0,id:'btc:ice_block',args:'{aimingForgiveness:0.3d, range:24.0d, duration:200, amplifier:4, durationM:200, amplifierM:1, cooldown:600}'}]" onclick="/cast btc:ice_block">
                 <fmt style="bold" color="0x00AAAA"><t key="spell.btc.ice_block" /></fmt>
             </a>
         </line>
@@ -184,26 +191,26 @@
             <fmt color="0x555555"><t key="spell.btc.ice_block.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_ice_block_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_ice_block_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="hydromancy_2">
         <hr inset="12" color="0x55FFFF"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0x55FFFF"><t key="codex.hydromancy_2.title" /></fmt>
+            <fmt style="bold" color="0x55FFFF"><t key="codex.btc.hydromancy_2.title" /></fmt>
         </line>
         <hr inset="12" color="0x55FFFF"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.water_wave', btc:unlock_spell={advancement:'btc:adventure/get_water_wave_scroll',texture_int:0,id:'btc:water_wave',args:'{maxRadius:8.0d, castTime:40, amplifier:1, maxDuration:600, cooldown:600}'}]" onclick="/cast spell.btc.water_wave">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.water_wave', btc:unlock_spell={advancement:'btc:adventure/get_water_wave_scroll',texture_int:0,id:'btc:water_wave',args:'{maxRadius:8.0d, castTime:40, amplifier:1, maxDuration:600, cooldown:600}'}]" onclick="/cast btc:water_wave">
                 <fmt style="bold" color="0x00AAAA"><t key="spell.btc.water_wave" /></fmt>
             </a>
         </line>
@@ -211,14 +218,14 @@
             <fmt color="0x555555"><t key="spell.btc.water_wave.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_water_wave_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_water_wave_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.water_blast', btc:unlock_spell={advancement:'btc:adventure/get_water_blast_scroll',texture_int:0,id:'btc:water_blast',args:'{noGravity:false, cooldown:200}'}]" onclick="/cast spell.btc.water_blast">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.water_blast', btc:unlock_spell={advancement:'btc:adventure/get_water_blast_scroll',texture_int:0,id:'btc:water_blast',args:'{noGravity:false, cooldown:200}'}]" onclick="/cast btc:water_blast">
                 <fmt style="bold" color="0x00AAAA"><t key="spell.btc.water_blast" /></fmt>
             </a>
         </line>
@@ -226,26 +233,26 @@
             <fmt color="0x555555"><t key="spell.btc.water_blast.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_water_blast_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_water_blast_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="hydromancy_3">
         <hr inset="12" color="0x55FFFF"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0x55FFFF"><t key="codex.hydromancy_3.title" /></fmt>
+            <fmt style="bold" color="0x55FFFF"><t key="codex.btc.hydromancy_3.title" /></fmt>
         </line>
         <hr inset="12" color="0x55FFFF"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.geyser_step', btc:unlock_spell={advancement:'btc:adventure/get_geyser_step_scroll',texture_int:0,id:'btc:geyser_step',args:'{aimingForgiveness:0.3d, range:24.0d, canTarget:true, onSelf:true, cooldown:100}'}]" onclick="/cast spell.btc.geyser_step">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.geyser_step', btc:unlock_spell={advancement:'btc:adventure/get_geyser_step_scroll',texture_int:0,id:'btc:geyser_step',args:'{aimingForgiveness:0.3d, range:24.0d, canTarget:true, onSelf:true, cooldown:100}'}]" onclick="/cast btc:geyser_step">
                 <fmt style="bold" color="0x00AAAA"><t key="spell.btc.geyser_step" /></fmt>
             </a>
         </line>
@@ -253,14 +260,14 @@
             <fmt color="0x555555"><t key="spell.btc.geyser_step.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_geyser_step_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_geyser_step_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.mist_veil', btc:unlock_spell={advancement:'btc:adventure/get_mist_veil_scroll',texture_int:0,id:'btc:mist_veil',args:'{radius:5.0d, durationTicks:160, cooldown:600}'}]" onclick="/cast spell.btc.mist_veil">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.mist_veil', btc:unlock_spell={advancement:'btc:adventure/get_mist_veil_scroll',texture_int:0,id:'btc:mist_veil',args:'{radius:5.0d, durationTicks:160, cooldown:600}'}]" onclick="/cast btc:mist_veil">
                 <fmt style="bold" color="0x00AAAA"><t key="spell.btc.mist_veil" /></fmt>
             </a>
         </line>
@@ -268,26 +275,26 @@
             <fmt color="0x555555"><t key="spell.btc.mist_veil.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_mist_veil_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_mist_veil_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="hydromancy_4">
         <hr inset="12" color="0x55FFFF"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0x55FFFF"><t key="codex.hydromancy_4.title" /></fmt>
+            <fmt style="bold" color="0x55FFFF"><t key="codex.btc.hydromancy_4.title" /></fmt>
         </line>
         <hr inset="12" color="0x55FFFF"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.riptide', btc:unlock_spell={advancement:'btc:adventure/get_riptide_scroll',texture_int:0,id:'btc:riptide',args:'{duration:20, damage:2.0f, speed:2.0d, cooldown:100}'}]" onclick="/cast spell.btc.riptide">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.riptide', btc:unlock_spell={advancement:'btc:adventure/get_riptide_scroll',texture_int:0,id:'btc:riptide',args:'{duration:20, damage:2.0f, speed:2.0d, cooldown:100}'}]" onclick="/cast btc:riptide">
                 <fmt style="bold" color="0x00AAAA"><t key="spell.btc.riptide" /></fmt>
             </a>
         </line>
@@ -295,26 +302,26 @@
             <fmt color="0x555555"><t key="spell.btc.riptide.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_riptide_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_riptide_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="aeromancy_1">
         <hr inset="12" color="0xFFFF55"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xFFFF55"><t key="codex.aeromancy_1.title" /></fmt>
+            <fmt style="bold" color="0xFFFF55"><t key="codex.btc.aeromancy_1.title" /></fmt>
         </line>
         <hr inset="12" color="0xFFFF55"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.wind_charge', btc:unlock_spell={advancement:'btc:adventure/get_wind_charge_scroll',texture_int:0,id:'btc:wind_charge',args:'{cooldown:20}'}]" onclick="/cast spell.btc.wind_charge">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.wind_charge', btc:unlock_spell={advancement:'btc:adventure/get_wind_charge_scroll',texture_int:0,id:'btc:wind_charge',args:'{cooldown:20}'}]" onclick="/cast btc:wind_charge">
                 <fmt style="bold" color="0xAAAA00"><t key="spell.btc.wind_charge" /></fmt>
             </a>
         </line>
@@ -322,14 +329,14 @@
             <fmt color="0x555555"><t key="spell.btc.wind_charge.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_wind_charge_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_wind_charge_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.cluster_wind_charge', btc:unlock_spell={advancement:'btc:adventure/get_cluster_wind_charge_scroll',texture_int:0,id:'btc:cluster_wind_charge',args:'{count:8, spreadFactor:0.2d, cooldown:80}'}]" onclick="/cast spell.btc.cluster_wind_charge">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.cluster_wind_charge', btc:unlock_spell={advancement:'btc:adventure/get_cluster_wind_charge_scroll',texture_int:0,id:'btc:cluster_wind_charge',args:'{count:8, spreadFactor:0.2d, cooldown:80}'}]" onclick="/cast btc:cluster_wind_charge">
                 <fmt style="bold" color="0xAAAA00"><t key="spell.btc.cluster_wind_charge" /></fmt>
             </a>
         </line>
@@ -337,26 +344,26 @@
             <fmt color="0x555555"><t key="spell.btc.cluster_wind_shot.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_cluster_wind_shot_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_cluster_wind_shot_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="aeromancy_2">
         <hr inset="12" color="0xFFFF55"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xFFFF55"><t key="codex.aeromancy_2.title" /></fmt>
+            <fmt style="bold" color="0xFFFF55"><t key="codex.btc.aeromancy_2.title" /></fmt>
         </line>
         <hr inset="12" color="0xFFFF55"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.storm_push', btc:unlock_spell={advancement:'btc:adventure/get_storm_push_scroll',texture_int:0,id:'btc:storm_push',args:'{shoot_radius:15.0d, shoot_strength:5d, cooldown:240}'}]" onclick="/cast spell.btc.storm_push">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.storm_push', btc:unlock_spell={advancement:'btc:adventure/get_storm_push_scroll',texture_int:0,id:'btc:storm_push',args:'{shoot_radius:15.0d, shoot_strength:5d, cooldown:240}'}]" onclick="/cast btc:storm_push">
                 <fmt style="bold" color="0xAAAA00"><t key="spell.btc.storm_push" /></fmt>
             </a>
         </line>
@@ -364,14 +371,14 @@
             <fmt color="0x555555"><t key="spell.btc.storm_push.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_storm_push_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_storm_push_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.tempests_call', btc:unlock_spell={advancement:'btc:adventure/get_tempests_call_scroll',texture_int:0,id:'btc:tempests_call',args:'{pull_radius:25.0d, pull_strength:3.0d, cooldown:160}'}]" onclick="/cast spell.btc.tempests_call">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.tempests_call', btc:unlock_spell={advancement:'btc:adventure/get_tempests_call_scroll',texture_int:0,id:'btc:tempests_call',args:'{pull_radius:25.0d, pull_strength:3.0d, cooldown:160}'}]" onclick="/cast btc:tempests_call">
                 <fmt style="bold" color="0xAAAA00"><t key="spell.btc.tempests_call" /></fmt>
             </a>
         </line>
@@ -379,26 +386,26 @@
             <fmt color="0x555555"><t key="spell.btc.tempests_call.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_tempests_call_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_tempests_call_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="aeromancy_3">
         <hr inset="12" color="0xFFFF55"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xFFFF55"><t key="codex.aeromancy_3.title" /></fmt>
+            <fmt style="bold" color="0xFFFF55"><t key="codex.btc.aeromancy_3.title" /></fmt>
         </line>
         <hr inset="12" color="0xFFFF55"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.wind_tornado', btc:unlock_spell={advancement:'btc:adventure/get_wind_tornado_scroll',texture_int:0,id:'btc:wind_tornado',args:'{cooldown:400}'}]" onclick="/cast spell.btc.wind_tornado">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.wind_tornado', btc:unlock_spell={advancement:'btc:adventure/get_wind_tornado_scroll',texture_int:0,id:'btc:wind_tornado',args:'{cooldown:400}'}]" onclick="/cast btc:wind_tornado">
                 <fmt style="bold" color="0xAAAA00"><t key="spell.btc.wind_tornado" /></fmt>
             </a>
         </line>
@@ -406,14 +413,14 @@
             <fmt color="0x555555"><t key="spell.btc.wind_tornado.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_wind_tornado_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_wind_tornado_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.localized_storm_push', btc:unlock_spell={advancement:'btc:adventure/get_localized_storm_push_scroll',texture_int:0,id:'btc:localized_storm_push',args:'{shootStrength:7d, verticalMultiplier:2.2d, aimingForgiveness:0.3d, range:24.0d, cooldown:400}'}]" onclick="/cast spell.btc.localized_storm_push">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.localized_storm_push', btc:unlock_spell={advancement:'btc:adventure/get_localized_storm_push_scroll',texture_int:0,id:'btc:localized_storm_push',args:'{shootStrength:7d, verticalMultiplier:2.2d, aimingForgiveness:0.3d, range:24.0d, cooldown:400}'}]" onclick="/cast btc:localized_storm_push">
                 <fmt style="bold" color="0xAAAA00"><t key="spell.btc.localized_storm_push" /></fmt>
             </a>
         </line>
@@ -421,26 +428,26 @@
             <fmt color="0x555555"><t key="spell.btc.localized_storm_push.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_localized_storm_push_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_localized_storm_push_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="aeromancy_4">
         <hr inset="12" color="0xFFFF55"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xFFFF55"><t key="codex.aeromancy_4.title" /></fmt>
+            <fmt style="bold" color="0xFFFF55"><t key="codex.btc.aeromancy_4.title" /></fmt>
         </line>
         <hr inset="12" color="0xFFFF55"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.lightning_strike', btc:unlock_spell={advancement:'btc:adventure/get_lightning_strike_scroll',texture_int:0,id:'btc:lightning_strike',args:'{range:24.0d, aimingForgiveness:0.3d, cooldown:200}'}]" onclick="/cast spell.btc.lightning_strike">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.lightning_strike', btc:unlock_spell={advancement:'btc:adventure/get_lightning_strike_scroll',texture_int:0,id:'btc:lightning_strike',args:'{range:24.0d, aimingForgiveness:0.3d, cooldown:200}'}]" onclick="/cast btc:lightning_strike">
                 <fmt style="bold" color="0xAAAA00"><t key="spell.btc.lightning_strike" /></fmt>
             </a>
         </line>
@@ -448,14 +455,14 @@
             <fmt color="0x555555"><t key="spell.btc.lightning_strike.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_lightning_strike_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_lightning_strike_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.storm_surge', btc:unlock_spell={advancement:'btc:adventure/get_storm_surge_scroll',texture_int:0,id:'btc:storm_surge',args:'{targetCount:5, range:20.0d, onlyHostile:false, cooldown:400}'}]" onclick="/cast spell.btc.storm_surge">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.storm_surge', btc:unlock_spell={advancement:'btc:adventure/get_storm_surge_scroll',texture_int:0,id:'btc:storm_surge',args:'{targetCount:5, range:20.0d, onlyHostile:false, cooldown:400}'}]" onclick="/cast btc:storm_surge">
                 <fmt style="bold" color="0xAAAA00"><t key="spell.btc.storm_surge" /></fmt>
             </a>
         </line>
@@ -463,26 +470,26 @@
             <fmt color="0x555555"><t key="spell.btc.storm_surge.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_storm_surge_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_storm_surge_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="geomancy_1">
         <hr inset="12" color="0x55FF55"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0x55FF55"><t key="codex.geomancy_1.title" /></fmt>
+            <fmt style="bold" color="0x55FF55"><t key="codex.btc.geomancy_1.title" /></fmt>
         </line>
         <hr inset="12" color="0x55FF55"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.earth_spike_line', btc:unlock_spell={advancement:'btc:adventure/get_earth_spike_line_scroll',texture_int:3,id:'btc:earth_spike_line',args:'{spikeCount:8, yRange:12, cooldown:200}'}]" onclick="/cast spell.btc.earth_spike_line">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.earth_spike_line', btc:unlock_spell={advancement:'btc:adventure/get_earth_spike_line_scroll',texture_int:3,id:'btc:earth_spike_line',args:'{spikeCount:8, yRange:12, cooldown:200}'}]" onclick="/cast btc:earth_spike_line">
                 <fmt style="bold" color="0x00AA00"><t key="spell.btc.earth_spike_line" /></fmt>
             </a>
         </line>
@@ -490,14 +497,14 @@
             <fmt color="0x555555"><t key="spell.btc.earth_spike_line.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_earth_spike_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_earth_spike_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.creeper_wall_block', btc:unlock_spell={advancement:'btc:adventure/get_creeper_wall_block_scroll',texture_int:0,id:'btc:creeper_wall_block',args:'{count:5, aimingForgiveness:0.3d, range:24, offsetTowardsPlayer:2.0d, includeFluids:true, cooldown:200}'}]" onclick="/cast spell.btc.creeper_wall_block">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.creeper_wall_block', btc:unlock_spell={advancement:'btc:adventure/get_creeper_wall_block_scroll',texture_int:0,id:'btc:creeper_wall_block',args:'{count:5, aimingForgiveness:0.3d, range:24, offsetTowardsPlayer:2.0d, includeFluids:true, cooldown:200}'}]" onclick="/cast btc:creeper_wall_block">
                 <fmt style="bold" color="0x00AA00"><t key="spell.btc.creeper_wall_block" /></fmt>
             </a>
         </line>
@@ -505,26 +512,26 @@
             <fmt color="0x555555"><t key="spell.btc.creeper_wall_block.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_creeper_wall_block_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_creeper_wall_block_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="geomancy_2">
         <hr inset="12" color="0x55FF55"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0x55FF55"><t key="codex.geomancy_2.title" /></fmt>
+            <fmt style="bold" color="0x55FF55"><t key="codex.btc.geomancy_2.title" /></fmt>
         </line>
         <hr inset="12" color="0x55FF55"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.creeper_wall_circle', btc:unlock_spell={advancement:'btc:adventure/get_creeper_wall_circle_scroll',texture_int:0,id:'btc:creeper_wall_circle',args:'{spikes:20, radius:3d, cooldown:1200}'}]" onclick="/cast spell.btc.creeper_wall_circle">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.creeper_wall_circle', btc:unlock_spell={advancement:'btc:adventure/get_creeper_wall_circle_scroll',texture_int:0,id:'btc:creeper_wall_circle',args:'{spikes:20, radius:3d, cooldown:1200}'}]" onclick="/cast btc:creeper_wall_circle">
                 <fmt style="bold" color="0x00AA00"><t key="spell.btc.creeper_wall_circle" /></fmt>
             </a>
         </line>
@@ -532,14 +539,14 @@
             <fmt color="0x555555"><t key="spell.btc.creeper_wall_circle.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_creeper_wall_circle_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_creeper_wall_circle_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.creeper_wall_explosive_trap', btc:unlock_spell={advancement:'btc:adventure/get_creeper_wall_explosive_trap_scroll',texture_int:0,id:'btc:creeper_wall_explosive_trap',args:'{aimingForgiveness:0.3d, radius:2d, range:16d, yRange:10, count:17}'}]" onclick="/cast spell.btc.creeper_wall_explosive_trap">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.creeper_wall_explosive_trap', btc:unlock_spell={advancement:'btc:adventure/get_creeper_wall_explosive_trap_scroll',texture_int:0,id:'btc:creeper_wall_explosive_trap',args:'{aimingForgiveness:0.3d, radius:2d, range:16d, yRange:10, count:17}'}]" onclick="/cast btc:creeper_wall_explosive_trap">
                 <fmt style="bold" color="0x00AA00"><t key="spell.btc.creeper_wall_explosive_trap" /></fmt>
             </a>
         </line>
@@ -547,26 +554,26 @@
             <fmt color="0x555555"><t key="spell.btc.creeper_wall_explosive_trap.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_creeper_wall_explosive_trap_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_creeper_wall_explosive_trap_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="dark_magic_1">
         <hr inset="12" color="0xAA0000"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xAA0000"><t key="codex.dark_magic_1.title" /></fmt>
+            <fmt style="bold" color="0xAA0000"><t key="codex.btc.dark_magic_1.title" /></fmt>
         </line>
         <hr inset="12" color="0xAA0000"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.raise_undead', btc:unlock_spell={advancement:'btc:adventure/get_raise_undead_scroll',texture_int:0,id:'btc:raise_undead',args:'{count:10, cooldown:400}'}]" onclick="/cast spell.btc.raise_undead">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.raise_undead', btc:unlock_spell={advancement:'btc:adventure/get_raise_undead_scroll',texture_int:0,id:'btc:raise_undead',args:'{count:10, cooldown:400}'}]" onclick="/cast btc:raise_undead">
                 <fmt style="bold" color="0x555555"><t key="spell.btc.raise_undead"/></fmt>
             </a>
         </line>
@@ -574,14 +581,14 @@
             <fmt color="0x555555"><t key="spell.btc.raise_undead.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_raise_undead_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_raise_undead_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.potion_area_effect.poison', btc:unlock_spell={advancement:'btc:adventure/get_poison_area_scroll',texture_int:0,id:'btc:potion_area_effect',args:'{amplifier:3, cooldown:800, cooldown_name:&quot;btc:poison_area_effect&quot;, duration:80, effect:&quot;minecraft:poison&quot;, name:&quot;poison&quot;, onlyHostile:false, includeUser:false}'}]" onclick="/cast spell.btc.potion_area_effect.poison">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.potion_area_effect.poison', btc:unlock_spell={advancement:'btc:adventure/get_poison_area_scroll',texture_int:0,id:'btc:potion_area_effect',args:'{amplifier:3, cooldown:800, cooldown_name:&quot;btc:poison_area_effect&quot;, duration:80, effect:&quot;minecraft:poison&quot;, name:&quot;poison&quot;, onlyHostile:false, includeUser:false}'}]" onclick="/cast btc:potion_area_effect.poison">
                 <fmt style="bold" color="0x55FF55"><t key="spell.btc.potion_area_effect.poison" /></fmt>
             </a>
         </line>
@@ -589,26 +596,26 @@
             <fmt color="0x555555"><t key="spell.btc.potion_area_effect.poison.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_poison_area_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_poison_area_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="ender_1">
         <hr inset="12" color="0xAA00AA"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xAA00AA"><t key="codex.ender_1.title" /></fmt>
+            <fmt style="bold" color="0xAA00AA"><t key="codex.btc.ender_1.title" /></fmt>
         </line>
         <hr inset="12" color="0xAA00AA"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.ender_pearl', btc:unlock_spell={advancement:'btc:adventure/get_ender_pearl_scroll',texture_int:0,id:'btc:ender_pearl',args:'{cooldown:60}'}]" onclick="/cast spell.btc.ender_pearl">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.ender_pearl', btc:unlock_spell={advancement:'btc:adventure/get_ender_pearl_scroll',texture_int:0,id:'btc:ender_pearl',args:'{cooldown:60}'}]" onclick="/cast btc:ender_pearl">
                 <fmt style="bold" color="0xFF55FF"><t key="spell.btc.ender_pearl" /></fmt>
             </a>
         </line>
@@ -616,14 +623,14 @@
             <fmt color="0x555555"><t key="spell.btc.ender_pearl.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_ender_pearl_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_ender_pearl_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.ender_chest', btc:unlock_spell={advancement:'btc:adventure/get_ender_chest_scroll',texture_int:0,id:'btc:ender_chest',args:'{cooldown:160}'}]" onclick="/cast spell.btc.ender_chest">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.ender_chest', btc:unlock_spell={advancement:'btc:adventure/get_ender_chest_scroll',texture_int:0,id:'btc:ender_chest',args:'{cooldown:160}'}]" onclick="/cast btc:ender_chest">
                 <fmt style="bold" color="0xFF55FF"><t key="spell.btc.ender_chest" /></fmt>
             </a>
         </line>
@@ -631,26 +638,26 @@
             <fmt color="0x555555"><t key="spell.btc.ender_chest.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_ender_chest_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_ender_chest_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="ender_2">
         <hr inset="12" color="0xAA00AA"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xAA00AA"><t key="codex.ender_2.title" /></fmt>
+            <fmt style="bold" color="0xAA00AA"><t key="codex.btc.ender_2.title" /></fmt>
         </line>
         <hr inset="12" color="0xAA00AA"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.dragon_fireball', btc:unlock_spell={advancement:'btc:adventure/get_dragon_fireball_scroll',texture_int:2,id:'btc:dragon_fireball',args:'{cooldown:800}'}]" onclick="/cast spell.btc.dragon_fireball">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.dragon_fireball', btc:unlock_spell={advancement:'btc:adventure/get_dragon_fireball_scroll',texture_int:2,id:'btc:dragon_fireball',args:'{cooldown:800}'}]" onclick="/cast btc:dragon_fireball">
                 <fmt style="bold" color="0xFF55FF"><t key="spell.btc.dragon_fireball" /></fmt>
             </a>
         </line>
@@ -658,14 +665,14 @@
             <fmt color="0x555555"><t key="spell.btc.dragon_fireball.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_dragon_fireball_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_dragon_fireball_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.dragons_breath', btc:unlock_spell={advancement:'btc:adventure/get_dragons_breath_scroll',texture_int:0,id:'btc:dragons_breath',args:'{rate:4, range:8.0d, angle:20.0d, damage:4.0d, cooldown:800, castTime:200, intervalTicks:1}'}]" onclick="/cast spell.btc.dragons_breath">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.dragons_breath', btc:unlock_spell={advancement:'btc:adventure/get_dragons_breath_scroll',texture_int:0,id:'btc:dragons_breath',args:'{rate:4, range:8.0d, angle:20.0d, damage:4.0d, cooldown:800, castTime:200, intervalTicks:1}'}]" onclick="/cast btc:dragons_breath">
                 <fmt style="bold" color="0xFF55FF"><t key="spell.btc.dragons_breath" /></fmt>
             </a>
         </line>
@@ -673,26 +680,26 @@
             <fmt color="0x555555"><t key="spell.btc.dragons_breath.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_dragons_breath_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_dragons_breath_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="ender_3">
         <hr inset="12" color="0xAA00AA"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xAA00AA"><t key="codex.ender_3.title" /></fmt>
+            <fmt style="bold" color="0xAA00AA"><t key="codex.btc.ender_3.title" /></fmt>
         </line>
         <hr inset="12" color="0xAA00AA"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.life_steal', btc:unlock_spell={advancement:'btc:adventure/get_life_steal_scroll',texture_int:0,id:'btc:life_steal',args:'{radius:10.0d, cooldown:30}'}]" onclick="/cast spell.btc.life_steal">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.life_steal', btc:unlock_spell={advancement:'btc:adventure/get_life_steal_scroll',texture_int:0,id:'btc:life_steal',args:'{radius:10.0d, cooldown:30}'}]" onclick="/cast btc:life_steal">
                 <fmt style="bold" color="0xFF55FF"><t key="spell.btc.life_steal" /></fmt>
             </a>
         </line>
@@ -700,14 +707,14 @@
             <fmt color="0x555555"><t key="spell.btc.life_steal.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_life_steal_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_life_steal_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.shulker_bullet', btc:unlock_spell={advancement:'btc:adventure/get_shulker_bullet_scroll',texture_int:0,id:'btc:shulker_bullet',args:'{aimingForgiveness:0.3d, range:24.0d, radius:24.0d, cooldown:200}'}]" onclick="/cast spell.btc.shulker_bullet">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.shulker_bullet', btc:unlock_spell={advancement:'btc:adventure/get_shulker_bullet_scroll',texture_int:0,id:'btc:shulker_bullet',args:'{aimingForgiveness:0.3d, range:24.0d, radius:24.0d, cooldown:200}'}]" onclick="/cast btc:shulker_bullet">
                 <fmt style="bold" color="0xFF55FF"><t key="spell.btc.shulker_bullet" /></fmt>
             </a>
         </line>
@@ -715,26 +722,26 @@
             <fmt color="0x555555"><t key="spell.btc.shulker_bullet.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_shulker_bullet_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_shulker_bullet_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="ender_4">
         <hr inset="12" color="0xAA00AA"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xAA00AA"><t key="codex.ender_4.title" /></fmt>
+            <fmt style="bold" color="0xAA00AA"><t key="codex.btc.ender_4.title" /></fmt>
         </line>
         <hr inset="12" color="0xAA00AA"/>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.shadow_step', btc:unlock_spell={advancement:'btc:adventure/get_shadow_step_scroll',texture_int:0,id:'btc:shadow_step',args:'{range:24.0d, aimingForgiveness:0.3d, teleportDistance:2.5d, invisDuration:140, cooldown:300}'}]" onclick="/cast spell.btc.shadow_step">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.shadow_step', btc:unlock_spell={advancement:'btc:adventure/get_shadow_step_scroll',texture_int:0,id:'btc:shadow_step',args:'{range:24.0d, aimingForgiveness:0.3d, teleportDistance:2.5d, invisDuration:140, cooldown:300}'}]" onclick="/cast btc:shadow_step">
                 <fmt style="bold" color="0xFF55FF"><t key="spell.btc.shadow_step" /></fmt>
             </a>
         </line>
@@ -742,14 +749,14 @@
             <fmt color="0x555555"><t key="spell.btc.shadow_step.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_shadow_step_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_shadow_step_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 1u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.potion.dragon_scales', btc:unlock_spell={advancement:'btc:adventure/get_dragon_scales_scroll',texture_int:0,id:'btc:potion',args:'{amplifier:0, cooldown:1200, cooldown_name:&quot;btc:dragon_scales&quot;, duration:400, effect:&quot;btc:dragon_scales&quot;, name:&quot;dragon_scales&quot; }'}]" onclick="/cast spell.btc.potion.dragon_scales">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.potion.dragon_scales', btc:unlock_spell={advancement:'btc:adventure/get_dragon_scales_scroll',texture_int:0,id:'btc:potion',args:'{amplifier:0, cooldown:1200, cooldown_name:&quot;btc:dragon_scales&quot;, duration:400, effect:&quot;btc:dragon_scales&quot;, name:&quot;dragon_scales&quot; }'}]" onclick="/cast btc:dragon_scales">
                 <fmt style="bold" color="0xFF55FF"><t key="spell.btc.potion.dragon_scales" /></fmt>
             </a>
         </line>
@@ -757,25 +764,25 @@
             <fmt color="0x555555"><t key="spell.btc.potion.dragon_scales.description" /></fmt>
         </line>
         <if predicate="btc:adventure/get_dragon_scales_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:adventure/get_dragon_scales_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="arcane_1">
         <hr inset="12" color="0x5555FF"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0x5555FF"><t key="codex.arcane_1.title" /></fmt>
+            <fmt style="bold" color="0x5555FF"><t key="codex.btc.arcane_1.title" /></fmt>
         </line>
         <hr inset="12" color="0x5555FF"/>
 <!--        <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">-->
-<!--            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.purge_bolt', btc:unlock_spell={advancement:'btc:adventure/get_purge_bolt_scroll',texture_int:0,id:'btc:purge_bolt',args:'{}'}]" onclick="/cast spell.btc.purge_bolt">-->
+<!--            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.purge_bolt', btc:unlock_spell={advancement:'btc:adventure/get_purge_bolt_scroll',texture_int:0,id:'btc:purge_bolt',args:'{}'}]" onclick="/cast btc:purge_bolt">-->
 <!--                <fmt style="bold" color="0xFF55FF"><t key="spell.btc.purge_bolt" /></fmt>-->
 <!--            </a>-->
 <!--        </line>-->
@@ -785,7 +792,7 @@
 <!--        <br/>-->
 
         <line size="0.9" align="left" margin="1u, 0u, 0u, 0u">
-            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.dissolution', btc:unlock_spell={advancement:'btc:adventure/get_dissolution_scroll',texture_int:0,id:'btc:dissolution',args:'{castTime:200, cooldown:1800, moveableDistance:12}'}]" onclick="/cast spell.btc.dissolution">
+            <a hoverEvent="item:btc:unlock_scroll[btc:translatable_name='spell.btc.dissolution', btc:unlock_spell={advancement:'btc:adventure/get_dissolution_scroll',texture_int:0,id:'btc:dissolution',args:'{castTime:200, cooldown:1800, moveableDistance:12}'}]" onclick="/cast btc:dissolution">
                 <fmt style="bold" color="0xFF55FF"><t key="spell.btc.dissolution" /></fmt>
             </a>
         </line>
@@ -793,51 +800,65 @@
             <fmt color="0x555555"><t key="spell.btc.dissolution.description" /></fmt>
         </line>
         <if predicate="btc:spells/dissolution_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.status.unlocked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0x55FF55"><t key="codex.btc.status.unlocked" /></fmt></line>
         </if>
         <unless predicate="btc:spells/dissolution_scroll">
-            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.status.locked" /></fmt></line>
+            <line size="0.65" align="right" margin="0u, 0u, 0u, 0u"><fmt style="italic" color="0xAAAAAA"><t key="codex.btc.status.locked" /></fmt></line>
         </unless>
 
         <line size="0.65" align="center" margin="1u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc" /></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc" /></fmt></a>
         </line>
     </page>
 
     <page id="credits">
         <hr inset="12" color="0xFFD700"/>
         <line size="1.1" align="center" margin="0u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xFFD700"><t key="codex.credits.title" /></fmt>
+            <fmt style="bold" color="0xFFD700"><t key="codex.btc.credits.title" /></fmt>
         </line>
         <hr inset="12" color="0xFFD700"/>
 
         <line size="0.8" align="center" margin="1u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xFFFFFF"><t key="codex.credits.author" /></fmt>
+            <fmt style="bold" color="0xFFFFFF"><t key="codex.btc.credits.author" /></fmt>
         </line>
         <line size="0.7" align="center" margin="0.5u, 0u, 0.5u, 0u">
             <fmt color="0x55FFFF">TobyRue / TobinOakenshield</fmt>
         </line>
         <line size="0.7" align="center" margin="0, 0u, 0.5u, 0u">
-            <a href="https://github.com/tobyrue" hoverEvent="text:codex.credits.github_hover">
+            <a href="https://github.com/tobyrue" hoverEvent="text:codex.btc.credits.github_hover">
                 <fmt color="0x55FFFF">GitHub</fmt>
             </a>
         </line>
         <img src="btc:textures/gui/github.png" textureWidth="16" textureHeight="16" align="center" scale="0.55" offsetY="-12" offsetX="-21" display="inline"/>
         <line size="0.7" align="center" margin="0, 0u, 0.5u, 0u">
-            <a href="https://modrinth.com/mod/btc" hoverEvent="text:codex.credits.modrinth_hover">
+            <a href="https://modrinth.com/mod/btc" hoverEvent="text:codex.btc.credits.modrinth_hover">
                 <fmt color="0x55FFFF">Modrinth</fmt>
             </a>
         </line>
         <img src="btc:textures/gui/modrinth.png" textureWidth="152" textureHeight="152" scale="0.075" align="center" offsetY="-13" offsetX="-21"/>
         <line size="0.8" align="center" margin="1u, 0u, 0u, 0u">
-            <fmt style="bold" color="0xFFFFFF"><t key="codex.credits.thanks" /></fmt>
+            <fmt style="bold" color="0xFFFFFF"><t key="codex.btc.credits.thanks" /></fmt>
         </line>
         <line size="0.7" align="center" margin="0u, 0u, 1u, 0u">
-            <fmt color="0xAAAAAA"><t key="codex.credits.thanks_description" /></fmt>
+            <fmt color="0xAAAAAA"><t key="codex.btc.credits.thanks_description" /></fmt>
         </line>
 
         <line size="0.65" align="center" margin="1.5u, 0u, 0u, 0u">
-            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.nav.back_to_toc"/></fmt></a>
+            <a href="#toc"><fmt style="underline" color="0x888888"><t key="codex.btc.nav.back_to_toc"/></fmt></a>
         </line>
+        <video srcs="btc:textures/gui/bad_apple/ba1.png, btc:textures/gui/bad_apple/ba2.png, btc:textures/gui/bad_apple/ba3.png, btc:textures/gui/bad_apple/ba4.png, btc:textures/gui/bad_apple/ba5.png, btc:textures/gui/bad_apple/ba6.png, btc:textures/gui/bad_apple/ba7.png"
+               align="center"
+               width="32"
+               height="32"
+               textureWidth="32"
+               textureHeight="16000"
+               frames="500"
+               frameTicks="1"
+               trimFrames="401"
+               interpolate="true"
+               display="block"
+               scale="1.5"
+               margin="0.25u, 0u, 0.25u, 0u"
+        />
     </page>
 </codex>

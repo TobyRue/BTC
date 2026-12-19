@@ -82,7 +82,10 @@ public abstract class LivingEntityMixin implements Ticker.TickerTarget, LivingEn
         if (nbt.contains("Functions", NbtElement.LIST_TYPE)) {
             NbtList list = nbt.getList("Functions", NbtElement.STRING_TYPE);
             for (int i = 0; i < list.size(); i++) {
-                this.btc$functions.add(Identifier.of(list.getString(i)));
+                Identifier id = Identifier.tryParse(list.getString(i));
+                if (id != null) {
+                    this.btc$functions.add(id);
+                }
             }
         }
     }

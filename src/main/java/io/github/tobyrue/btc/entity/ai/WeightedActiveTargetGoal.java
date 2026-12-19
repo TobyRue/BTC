@@ -1,9 +1,11 @@
 package io.github.tobyrue.btc.entity.ai;
 
+import io.github.tobyrue.btc.mixin.RangedWeaponMixin;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.TrackTargetGoal;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.util.math.Box;
 
 import java.util.ArrayList;

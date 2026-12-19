@@ -21,6 +21,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.BlockMirror;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.*;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.NotNull;
@@ -36,6 +37,7 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
     private float eyePitch = 0f;
     private int targetIndex = 0;
     private long lastSwitchTime = 0;
+    private Identifier tag = Identifier.of("");
 
     private final List<Integer> trackedEntityIds = new ArrayList<>();
 
@@ -73,6 +75,14 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
 
     public int getTargetIndex() {
         return targetIndex;
+    }
+
+    public Identifier getTag() {
+        return tag;
+    }
+
+    public void setTag(Identifier tag) {
+        this.tag = tag;
     }
 
     public MobDetectorBlockEntity(BlockPos pos, BlockState state) {
@@ -128,9 +138,8 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
         }
 
         Box box = getBox(pos);
-
         List<Entity> entities =
-                world.getEntitiesByClass(Entity.class, box, e -> state.get(MobDetectorBlock.TYPE).canSee(e));
+                world.getEntitiesByClass(Entity.class, box, e -> state.get(MobDetectorBlock.TYPE).canSee(e, new MobDetectorBlock.MobDetectorState(this)));
 
         List<Integer> newIds = entities.stream()
                 .map(Entity::getId)
@@ -290,6 +299,9 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
                 case WEST -> 4;
             });
         }
+        if (tag != null) {
+            nbt.putString("Tag", tag.toString());
+        }
     }
 
     @Override
@@ -311,6 +323,9 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
                 case 4 -> Direction.WEST;
                 default -> Direction.NORTH;
             };
+        }
+        if (nbt.contains("Tag") && Identifier.tryParse(nbt.getString("Tag")) != null) {
+            this.tag = Identifier.tryParse(nbt.getString("Tag"));
         }
     }
 
@@ -338,4 +353,7 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
     public BlockBox getBox(ItemStack stack, BlockPos blockPos, BlockState state, World world) {
         return customBox;
     }
+
+
+
 }

@@ -22,7 +22,6 @@ import net.minecraft.state.property.Properties;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ItemActionResult;
 import net.minecraft.util.ItemScatterer;
-import net.minecraft.util.StringIdentifiable;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -71,8 +70,7 @@ public class FancyPotBlock extends Block implements ModBlockEntityProvider<Fancy
                     }
 
                     world.playSound((PlayerEntity)null, pos, SoundEvents.BLOCK_DECORATED_POT_INSERT, SoundCategory.BLOCKS, 1.0F, 0.7F + 0.5F * f);
-                    if (world instanceof ServerWorld) {
-                        ServerWorld serverWorld = (ServerWorld)world;
+                    if (world instanceof ServerWorld serverWorld) {
                         serverWorld.spawnParticles(ParticleTypes.DUST_PLUME, (double)pos.getX() + 0.5, (double)pos.getY() + 1.2, (double)pos.getZ() + 0.5, 7, 0.0, 0.0, 0.0, 0.0);
                     }
 
@@ -113,6 +111,17 @@ public class FancyPotBlock extends Block implements ModBlockEntityProvider<Fancy
         return super.getFluidState(state);
     }
 
+    @Override
+    public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
+        if (world instanceof ServerWorld serverWorld && world.getBlockEntity(pos) instanceof FancyPotBlockEntity blockEntity) {
+            if (!blockEntity.getBtc$functions().isEmpty()) {
+                if (serverWorld.getRandom().nextFloat() < blockEntity.getBtc$chanceToRun()) {
+                    blockEntity.btc$runRandomFunction(serverWorld);
+                }
+            }
+        }
+        return super.onBreak(world, pos, state, player);
+    }
 
     public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state) {
         BlockEntity var5 = world.getBlockEntity(pos);

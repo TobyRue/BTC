@@ -1,6 +1,7 @@
 package io.github.tobyrue.btc.block.entities;
 
 import io.github.tobyrue.btc.block.ModBlocks;
+import io.github.tobyrue.btc.ducks.RandomFunctionRunnerAccess;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
@@ -14,15 +15,32 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.loot.LootTable;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
+import net.minecraft.nbt.NbtList;
+import net.minecraft.nbt.NbtString;
 import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.server.command.ServerCommandSource;
+import net.minecraft.server.function.CommandFunctionManager;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Vec2f;
+import net.minecraft.util.math.Vec3d;
 import org.jetbrains.annotations.Nullable;
+import org.spongepowered.asm.mixin.Unique;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class FancyPotBlockEntity extends BlockEntity implements LootableInventory, SingleStackInventory.SingleStackBlockEntityInventory {
+
+    @Unique
+    private final List<Identifier> btc$functions = new ArrayList<>();
+    @Unique
+    private float btc$chanceToRun = 1f;
+
     private ItemStack stack;
     @Nullable
     protected RegistryKey<LootTable> lootTableId;
@@ -38,13 +56,54 @@ public class FancyPotBlockEntity extends BlockEntity implements LootableInventor
         this.stack = ItemStack.EMPTY;
     }
 
+    @Unique
+    public float getBtc$chanceToRun() {
+        return btc$chanceToRun;
+    }
+
+    @Unique
+    public List<Identifier> getBtc$functions() {
+        return btc$functions;
+    }
+
+    @Unique
+    public void btc$runRandomFunction(ServerWorld world) {
+
+        Identifier selected = this.btc$functions.get(world.getRandom().nextInt(this.btc$functions.size()));
+        CommandFunctionManager manager = world.getServer().getCommandFunctionManager();
+
+        manager.getFunction(selected).ifPresent(function -> {
+            ServerCommandSource source = world.getServer().getCommandSource()
+                    .withWorld(world)
+                    .withPosition(Vec3d.ofCenter(this.getPos()))
+                    .withRotation(getRotation(Direction.UP))
+                    .withLevel(2)
+                    .withSilent();
+
+            manager.execute(function, source);
+        });
+    }
+
+    @Unique
+    private static Vec2f getRotation(Direction facing) {
+        return switch (facing) {
+            case DOWN -> new Vec2f(90, 0);
+            case UP -> new Vec2f(-90, 0);
+            default -> new Vec2f(0, facing.asRotation());
+        };
+    }
 
     public void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup) {
         super.writeNbt(nbt, registryLookup);
         if (!this.writeLootTable(nbt) && !this.stack.isEmpty()) {
             nbt.put("item", this.stack.encode(registryLookup));
         }
-
+        NbtList list = new NbtList();
+        for (Identifier id : this.btc$functions) {
+            list.add(NbtString.of(id.toString()));
+        }
+        nbt.put("Functions", list);
+        nbt.putFloat("ChanceToRun", btc$chanceToRun);
     }
 
     public void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup) {
@@ -54,7 +113,19 @@ public class FancyPotBlockEntity extends BlockEntity implements LootableInventor
                 this.stack = ItemStack.fromNbt(registryLookup, nbt.getCompound("item")).orElse(ItemStack.EMPTY);
             }
         }
-
+        this.btc$functions.clear();
+        if (nbt.contains("Functions", NbtElement.LIST_TYPE)) {
+            NbtList list = nbt.getList("Functions", NbtElement.STRING_TYPE);
+            for (int i = 0; i < list.size(); i++) {
+                Identifier id = Identifier.tryParse(list.getString(i));
+                if (id != null) {
+                    this.btc$functions.add(id);
+                }
+            }
+        }
+        if (nbt.contains("ChanceToRun")) {
+            this.btc$chanceToRun = nbt.getFloat("ChanceToRun");
+        }
     }
 
     public BlockEntityUpdateS2CPacket toUpdatePacket() {

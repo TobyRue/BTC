@@ -2,7 +2,6 @@ package io.github.tobyrue.btc.block;
 
 import io.github.tobyrue.btc.block.entities.*;
 import io.github.tobyrue.btc.entity.custom.TrialCubeEntity;
-import io.github.tobyrue.btc.item.SelectorItem;
 import io.github.tobyrue.btc.misc.CornerStorage;
 import io.github.tobyrue.btc.regestries.ModComponents;
 import io.github.tobyrue.btc.wires.IDungeonWire;
@@ -14,6 +13,8 @@ import net.minecraft.entity.mob.Monster;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.tag.TagKey;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.DirectionProperty;
 import net.minecraft.state.property.EnumProperty;
@@ -41,29 +42,37 @@ public class MobDetectorBlock extends Block implements IDungeonWire, ModBlockEnt
         return state.getBlock() instanceof MobDetectorBlock && state.get(Properties.POWERED);
     }
 
+    public record MobDetectorState(MobDetectorBlockEntity blockEntity) {}
+
     public enum DetectorType implements StringIdentifiable {
         TRIAL_CUBE("trial_cube") {
             @Override
-            public boolean canSee(Entity entity) {
+            public boolean canSee(final Entity entity, final MobDetectorState state) {
                 return entity instanceof TrialCubeEntity;
             }
         },
         HOSTILE("hostile") {
             @Override
-            public boolean canSee(Entity entity) {
+            public boolean canSee(final Entity entity, final MobDetectorState state) {
                 return entity instanceof Monster;
             }
         },
         PASSIVE("passive") {
             @Override
-            public boolean canSee(Entity entity) {
+            public boolean canSee(final Entity entity, final MobDetectorState state) {
                 return entity instanceof PassiveEntity;
             }
         },
         PLAYER("player") {
             @Override
-            public boolean canSee(Entity entity) {
+            public boolean canSee(final Entity entity, final MobDetectorState state) {
                 return entity instanceof PlayerEntity;
+            }
+        },
+        TAG("tag") {
+            @Override
+            public boolean canSee(final Entity entity, final MobDetectorState state) {
+                return state.blockEntity().getTag() != null && entity.getType().isIn(TagKey.of(RegistryKeys.ENTITY_TYPE, state.blockEntity().getTag()));
             }
         };
         private final String name;
@@ -77,7 +86,7 @@ public class MobDetectorBlock extends Block implements IDungeonWire, ModBlockEnt
             return name;
         }
 
-        public abstract boolean canSee(final Entity entity);
+        public abstract boolean canSee(final Entity entity, final MobDetectorState state);
     }
 
     public MobDetectorBlock(Settings settings) {
