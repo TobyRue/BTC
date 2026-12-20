@@ -21,7 +21,7 @@ public class WeightedActiveTargetGoal extends TrackTargetGoal {
     private LivingEntity target;
 
     public WeightedActiveTargetGoal(MobEntity mob, Map<Class<? extends LivingEntity>, Integer> classWeights, List<Class<? extends LivingEntity>> exceptions, Predicate<LivingEntity> overridePredicate, Predicate<LivingEntity> mustPredicate) {
-        super(mob, true, true);
+        super(mob, false, true);
         this.classWeights = classWeights;
         this.exceptions = exceptions;
         this.overridePredicate = overridePredicate;
@@ -30,23 +30,29 @@ public class WeightedActiveTargetGoal extends TrackTargetGoal {
 
     @Override
     public boolean canStart() {
+        if (this.mob.getTarget() != null && this.mob.getTarget().isAlive()) {
+            return false;
+        }
 
-        Box searchBox = this.mob.getBoundingBox().expand(this.getFollowRange(), 4.0, this.getFollowRange());
+        double followRange = this.getFollowRange();
+        Box searchBox = this.mob.getBoundingBox().expand(followRange, Math.max(12.0, followRange), followRange);
+
         List<LivingEntity> candidates = this.mob.getWorld().getEntitiesByClass(
                 LivingEntity.class,
                 searchBox,
                 entity -> {
-                    if (this.mustPredicate != null) {
-                        return this.mustPredicate.test(entity) && (exceptions.isEmpty() || exceptions.stream().noneMatch(ex -> ex.isInstance(entity)));
+                    if (this.mustPredicate == null) {
+                        return false;
                     }
-                    return false;
+                    boolean excluded = !this.exceptions.isEmpty()
+                            && this.exceptions.stream().anyMatch(ex -> ex.isInstance(entity));
+                    return !excluded && this.mustPredicate.test(entity);
                 }
         );
 
         if (candidates.isEmpty()) {
             return false;
         }
-
 
         if (this.overridePredicate != null) {
             for (LivingEntity entity : candidates) {
@@ -64,10 +70,12 @@ public class WeightedActiveTargetGoal extends TrackTargetGoal {
         for (LivingEntity entity : candidates) {
             for (Map.Entry<Class<? extends LivingEntity>, Integer> entry : this.classWeights.entrySet()) {
                 if (entry.getKey().isInstance(entity)) {
-                    validCandidates.add(entity);
                     int weight = entry.getValue();
-                    weights.add(weight);
-                    totalWeight += weight;
+                    if (weight > 0) {
+                        validCandidates.add(entity);
+                        weights.add(weight);
+                        totalWeight += weight;
+                    }
                     break;
                 }
             }
@@ -78,16 +86,22 @@ public class WeightedActiveTargetGoal extends TrackTargetGoal {
         }
 
         int randomWeight = this.mob.getRandom().nextInt(totalWeight);
-        int currentWeightSum = 0;
+        int runningSum = 0;
         for (int i = 0; i < validCandidates.size(); i++) {
-            currentWeightSum += weights.get(i);
-            if (randomWeight < currentWeightSum) {
+            runningSum += weights.get(i);
+            if (randomWeight < runningSum) {
                 this.target = validCandidates.get(i);
                 return true;
             }
         }
 
         return false;
+    }
+
+    @Override
+    public void stop() {
+        super.stop();
+        this.target = null;
     }
 
     @Override

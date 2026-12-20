@@ -7,8 +7,10 @@ import io.github.tobyrue.btc.entity.ModEntities;
 import io.github.tobyrue.btc.enums.WrenchType;
 import io.github.tobyrue.btc.regestries.ModComponents;
 import io.github.tobyrue.btc.regestries.ModSounds;
+import io.github.tobyrue.btc.spells.KillBallSpell;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.FoodComponents;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.*;
 import net.minecraft.registry.*;
@@ -59,6 +61,11 @@ public class ModItems {
     public static final Item TRIAL_JERKY = register(
             new Item(new Item.Settings().food(ModComponents.TRIAL_JERKY)),
             "trial_jerky"
+    );
+
+    public static final Item GREEN_APPLE = register(
+            new GreenAppleItem(new Item.Settings().food(FoodComponents.APPLE)),
+            "green_apple"
     );
 
     public static final Item AMETHYST_LENS = register(

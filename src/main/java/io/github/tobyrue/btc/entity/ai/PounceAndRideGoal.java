@@ -86,6 +86,14 @@ public class PounceAndRideGoal extends Goal {
 
         double distanceSq = this.hugger.squaredDistanceTo(this.target);
 
+        if (!this.hugger.isOnGround() && this.hugger.horizontalCollision && this.jumpCooldown <= 0 && distanceSq <= 144.0) {
+            Vec3d pushOut = this.hugger.getSurfaceNormal().multiply(0.15);
+            this.hugger.addVelocity(pushOut.x, -0.05, pushOut.z);
+            this.windUpTicks = 5;
+            this.jumpCooldown = 15;
+            return;
+        }
+
         if (this.hugger.isOnGround()) {
             if (this.retreatTicks > 0) {
                 Vec3d awayPos = this.hugger.getPos().add(this.hugger.getPos().subtract(this.target.getPos()).normalize().multiply(3.0));
@@ -110,6 +118,11 @@ public class PounceAndRideGoal extends Goal {
                 this.hugger.getNavigation().startMovingTo(this.target, 1.5D);
             }
         } else {
+            if (this.hugger.horizontalCollision) {
+                Vec3d pushOut = this.hugger.getSurfaceNormal().multiply(0.15);
+                this.hugger.addVelocity(pushOut.x, -0.05, pushOut.z);
+            }
+
             if (distanceSq <= 4.0 && this.attackCooldown <= 0 && this.hugger.getVisibilityCache().canSee(this.target)) {
                 if (this.matchesTargetClass()) {
                     if (this.hugger.startRiding(this.target)) {
@@ -121,6 +134,8 @@ public class PounceAndRideGoal extends Goal {
                     this.attackCooldown = 12;
                     this.retreatTicks = 15;
                 }
+            } else if (distanceSq > 4.0) {
+                this.hugger.getNavigation().startMovingTo(this.target, 1.4D);
             }
         }
     }
