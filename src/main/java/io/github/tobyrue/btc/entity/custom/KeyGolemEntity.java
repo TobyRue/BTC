@@ -1,5 +1,6 @@
 package io.github.tobyrue.btc.entity.custom;
 
+import com.mojang.datafixers.types.templates.Tag;
 import io.github.tobyrue.btc.entity.ai.ReturnHomeGoal;
 import net.minecraft.block.BedBlock;
 import net.minecraft.block.RespawnAnchorBlock;
@@ -19,8 +20,10 @@ import net.minecraft.entity.passive.TameableShoulderEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.LocalDifficulty;
@@ -156,9 +159,13 @@ public class KeyGolemEntity extends TameableShoulderEntity {
     public boolean damage(DamageSource source, float amount) {
         if (source.isDirect() && source.getAttacker() instanceof ServerPlayerEntity entity) {
             this.heal(amount);
+            entity.sendMessage(Text.translatable("entity.btc.key_golem.release"), true);
             mountOnto(entity);
         }
-        return super.damage(source, amount);
+        if (source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return super.damage(source, amount);
+        }
+        return false;
     }
 
     public void setAnimation(ActionAnim requested) {

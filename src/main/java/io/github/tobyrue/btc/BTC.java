@@ -10,8 +10,6 @@ import io.github.tobyrue.btc.entity.custom.*;
 import io.github.tobyrue.btc.item.ModItems;
 import io.github.tobyrue.btc.packets.ModPackets;
 import io.github.tobyrue.btc.processors.ModStructureProcessors;
-import io.github.tobyrue.btc.recipes.KeyDuplicateRecipe;
-import io.github.tobyrue.btc.recipes.UnbreakableSmithingRecipe;
 import io.github.tobyrue.btc.regestries.*;
 import io.github.tobyrue.btc.util.BTCSpawnQueue;
 import io.github.tobyrue.btc.util.BookshelfProcessor;
@@ -83,24 +81,11 @@ public class BTC implements ModInitializer, TerraBlenderApi {
     public static final StructureProcessorType<BookshelfProcessor> BOOKSHELF_PROCESSOR =
             Registry.register(Registries.STRUCTURE_PROCESSOR, Identifier.of("btc", "bookshelf_processor"), () -> BookshelfProcessor.CODEC);
 
-    public static final RecipeSerializer<KeyDuplicateRecipe> KEY_DUPLICATE_SERIALIZER =
-            Registry.register(
-                    Registries.RECIPE_SERIALIZER,
-                    BTC.identifierOf("key_duplicate"),
-                    new SpecialRecipeSerializer<>(KeyDuplicateRecipe::new)
-            );
-    public static final RecipeSerializer<UnbreakableSmithingRecipe> UNBREAKABLE_SMITHING =
-            Registry.register(
-                    Registries.RECIPE_SERIALIZER,
-                    BTC.identifierOf("unbreakable_smithing"),
-                    new UnbreakableSmithingRecipe.Serializer()
-            );
+
     //To add another map for a structure make a new tag like below and also add a new json file with the path in the tag below under the path: data/btc/tags/worldgen/structure. Look at better_trial_chambers_maps for the format change the structure in it to the name of the structure.
     public static final TagKey<Structure> BETTER_TRIAL_CHAMBERS_TAG = TagKey.of(RegistryKeys.STRUCTURE, Identifier.of(MOD_ID, "better_trial_chambers"));
 
     public static final TagKey<Structure> SURFACE_INDICATOR_TAG = TagKey.of(RegistryKeys.STRUCTURE, Identifier.of(MOD_ID, "surface_indicator"));
-
-
 
 
     @Override

@@ -1,6 +1,6 @@
 package io.github.tobyrue.btc.entity.custom;
 
-
+import io.github.tobyrue.btc.entity.ai.EldritchLuminaryStrafeGoal;
 import io.github.tobyrue.btc.entity.ai.brain.EldritchLuminaryBrain;
 import io.github.tobyrue.btc.enums.SpellTypes;
 import io.github.tobyrue.btc.item.ModItems;
@@ -11,9 +11,7 @@ import io.github.tobyrue.btc.spell.GrabBag;
 import io.github.tobyrue.btc.spell.Spell;
 import io.github.tobyrue.btc.spell.SpellDataStore;
 import io.github.tobyrue.btc.spell.SpellHost;
-import io.github.tobyrue.btc.entity.ai.EldritchLuminaryStrafeGoal;
 import net.minecraft.entity.*;
-import net.minecraft.entity.ai.brain.Brain;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
@@ -31,21 +29,17 @@ import net.minecraft.particle.EntityEffectParticleEffect;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.StringIdentifiable;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 import net.minecraft.world.event.GameEvent;
-import net.minecraft.world.explosion.Explosion;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
-import java.util.List;
 
 public class EldritchLuminaryEntity extends HostileEntity implements Angerable, SpellHost<LivingEntity> {
     private static final TrackedData<NbtCompound> SPELL_COOLDOWN = DataTracker.registerData(
@@ -88,21 +82,25 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         public int getId() {
             return id;
         }
+
         public String getName() {
             return name;
         }
+
         public static LuminaryArchetype fromId(int id) {
             for (LuminaryArchetype type : values()) {
                 if (type.id == id) return type;
             }
             return EMPTY;
         }
+
         public static LuminaryArchetype fromName(String name) {
             for (LuminaryArchetype type : values()) {
                 if (Objects.equals(type.name, name)) return type;
             }
             return EMPTY;
         }
+
         @Override
         public String asString() {
             return name;
@@ -115,6 +113,24 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
 
     public void setArchetype(LuminaryArchetype archetype) {
         this.dataTracker.set(ARCHETYPE_ID, archetype.getId());
+
+        var maxHealthAttr = this.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
+        var armorAttr = this.getAttributeInstance(EntityAttributes.GENERIC_ARMOR);
+        if (maxHealthAttr != null && armorAttr != null) {
+            if (archetype == LuminaryArchetype.SUPPORT) {
+                maxHealthAttr.setBaseValue(80.0D);
+                armorAttr.setBaseValue(30.0D);
+                if (this.getHealth() < 80.0F) {
+                    this.setHealth(80.0F);
+                }
+            } else {
+                maxHealthAttr.setBaseValue(60.0D);
+                armorAttr.setBaseValue(24.0D);
+                if (this.getHealth() > 60.0F) {
+                    this.setHealth(60.0F);
+                }
+            }
+        }
     }
 
     public LuminaryArchetype getArchetype() {
@@ -125,6 +141,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
 
     private Spell.InstancedSpell activeCastingSpell = null;
 
+    @Nullable
     private LivingEntity target;
 
     public final AnimationState attackAnimationState = new AnimationState();
@@ -135,137 +152,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
     private final int castTime = 15;
     private final int illusionTime = 600;
     private final Vec3d[][] mirrorCopyOffsets;
-
-    @Override
-    protected void initGoals() {
-
-        this.goalSelector.add(
-                0,
-                new SwimGoal(this)
-        );
-
-        this.goalSelector.add(
-                1,
-                new EldritchLuminaryStrafeGoal(
-                        this,
-                        0.8D,
-                        16.0F
-                )
-        );
-        this.targetSelector.add(0, new TrackTargetGoal(this, true, false) {
-            @Override
-            public boolean canStart() {
-                return true;
-            }
-        });
-        this.goalSelector.add(
-                5,
-                new WanderAroundGoal(
-                        this,
-                        1.0D
-                )
-        );
-
-        this.goalSelector.add(
-                6,
-                new TemptGoal(
-                        this,
-                        1.3D,
-                        Ingredient.ofItems(
-                                ModItems.STAFF,
-                                ModItems.DRAGON_STAFF,
-                                ModItems.FIRE_STAFF,
-                                ModItems.WIND_STAFF,
-                                ModItems.RUBY_TRIAL_KEY
-                        ),
-                        false
-                )
-        );
-
-
-    }
-
-    protected void initDataTracker(DataTracker.Builder builder) {
-        super.initDataTracker(builder);
-        builder.add(SPELL_COOLDOWN, new NbtCompound());
-        builder.add(CURRENT_SPELL, "empty");
-        builder.add(SPELL_ARGS, new NbtCompound());
-        builder.add(SPELLS, new NbtCompound());
-        builder.add(SPELL_CAST_TIME, 0);
-        builder.add(ILLUSION_TIME, 0);
-        builder.add(GLOBAL_CAST_DELAY, 0);
-        builder.add(ARCHETYPE_ID, 0);
-        builder.add(COORDINATED, false);
-    }
-
-    public static DefaultAttributeContainer.Builder createEldritchLuminaryAttributes() {
-        return MobEntity.createMobAttributes()
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, 60f)
-                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.3f)
-                .add(EntityAttributes.GENERIC_ARMOR, 24f)
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 8f)
-                .add(EntityAttributes.GENERIC_ATTACK_KNOCKBACK,2f)
-                .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 48)
-                .add(EntityAttributes.GENERIC_STEP_HEIGHT, 1.5)
-                .add(EntityAttributes.GENERIC_ATTACK_SPEED, 0.75f);
-    }
-
-    public boolean isCoordinated() {
-        return this.dataTracker.get(COORDINATED);
-    }
-
-    public void setCoordinated(boolean coordinated) {
-        this.dataTracker.set(COORDINATED, coordinated);
-    }
-
-    public boolean isCastingSpell() {
-        return activeCastingSpell != null;
-    }
-
-    public float getSpellWeight(
-            Spell.InstancedSpell instance
-    ) {
-
-        if (instance == null || instance.spell() == null) {
-            return 0.0F;
-        }
-
-        NbtCompound nbt =
-                this.dataTracker.get(SPELLS);
-
-        if (nbt == null) {
-            return 0.0F;
-        }
-
-        Identifier id =
-                ModRegistries.SPELL.getId(
-                        instance.spell()
-                );
-
-        if (id == null || !nbt.contains(id.toString())) {
-            return 0.0F;
-        }
-
-        NbtCompound spellData =
-                nbt.getCompound(id.toString());
-
-        return spellData.contains("weight")
-                ? spellData.getFloat("weight")
-                : 1.0F;
-    }
-
-    @Nullable
-    public Identifier getSpellId(
-            Spell.InstancedSpell instance
-    ) {
-        if (instance == null || instance.spell() == null) {
-            return null;
-        }
-
-        return ModRegistries.SPELL.getId(
-                instance.spell()
-        );
-    }
+    private Vec3d[] illusionOffsets;
 
     public EldritchLuminaryEntity(
             EntityType<? extends HostileEntity> entityType,
@@ -286,97 +173,138 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
     }
 
     @Override
-    public boolean damage(
-            DamageSource source,
-            float amount
-    ) {
+    protected void initGoals() {
+        this.goalSelector.add(0, new SwimGoal(this));
+        this.goalSelector.add(1, new EldritchLuminaryStrafeGoal(this, 0.8D, 16.0F));
+        this.targetSelector.add(0, new TrackTargetGoal(this, true, false) {
+            @Override
+            public boolean canStart() {
+                return true;
+            }
+        });
+        this.goalSelector.add(5, new WanderAroundGoal(this, 1.0D));
+        this.goalSelector.add(6, new TemptGoal(
+                this,
+                1.3D,
+                Ingredient.ofItems(
+                        ModItems.STAFF,
+                        ModItems.DRAGON_STAFF,
+                        ModItems.FIRE_STAFF,
+                        ModItems.WIND_STAFF,
+                        ModItems.RUBY_TRIAL_KEY
+                ),
+                false
+        ));
+    }
 
+    @Override
+    protected void initDataTracker(DataTracker.Builder builder) {
+        super.initDataTracker(builder);
+        builder.add(SPELL_COOLDOWN, new NbtCompound());
+        builder.add(CURRENT_SPELL, "empty");
+        builder.add(SPELL_ARGS, new NbtCompound());
+        builder.add(SPELLS, new NbtCompound());
+        builder.add(SPELL_CAST_TIME, 0);
+        builder.add(ILLUSION_TIME, 0);
+        builder.add(GLOBAL_CAST_DELAY, 0);
+        builder.add(ARCHETYPE_ID, 0);
+        builder.add(COORDINATED, false);
+    }
+
+    public static DefaultAttributeContainer.Builder createEldritchLuminaryAttributes() {
+        return MobEntity.createMobAttributes()
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 60f)
+                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.3f)
+                .add(EntityAttributes.GENERIC_ARMOR, 24f)
+                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 8f)
+                .add(EntityAttributes.GENERIC_ATTACK_KNOCKBACK, 2f)
+                .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 48)
+                .add(EntityAttributes.GENERIC_STEP_HEIGHT, 1.5)
+                .add(EntityAttributes.GENERIC_ATTACK_SPEED, 0.75f);
+    }
+
+    public boolean isCoordinated() {
+        return this.dataTracker.get(COORDINATED);
+    }
+
+    public void setCoordinated(boolean coordinated) {
+        this.dataTracker.set(COORDINATED, coordinated);
+    }
+
+    public boolean isCastingSpell() {
+        return activeCastingSpell != null;
+    }
+
+    public float getSpellWeight(Spell.InstancedSpell instance) {
+        if (instance == null || instance.spell() == null) {
+            return 0.0F;
+        }
+
+        NbtCompound nbt = this.dataTracker.get(SPELLS);
+        if (nbt == null) {
+            return 0.0F;
+        }
+
+        Identifier id = ModRegistries.SPELL.getId(instance.spell());
+        if (id == null || !nbt.contains(id.toString())) {
+            return 0.0F;
+        }
+
+        NbtCompound spellData = nbt.getCompound(id.toString());
+        return spellData.contains("weight")
+                ? spellData.getFloat("weight")
+                : 1.0F;
+    }
+
+    @Nullable
+    public Identifier getSpellId(Spell.InstancedSpell instance) {
+        if (instance == null || instance.spell() == null) {
+            return null;
+        }
+        return ModRegistries.SPELL.getId(instance.spell());
+    }
+
+    @Override
+    public boolean damage(DamageSource source, float amount) {
         if (source.isOf(DamageTypes.INDIRECT_MAGIC)) {
             return false;
         }
 
-        Entity attacker =
-                source.getAttacker();
-
-
+        Entity attacker = source.getAttacker();
         brain.onDamaged(source);
 
         if (attacker != null) {
-
-            Vec3d bossLook =
-                    this.getRotationVec(1.0F)
-                            .multiply(1, 0, 1);
-
+            Vec3d bossLook = this.getRotationVec(1.0F).multiply(1, 0, 1);
             if (bossLook.lengthSquared() > 0.0001D) {
-
                 bossLook = bossLook.normalize();
-
-                Vec3d toAttacker =
-                        attacker.getPos()
-                                .subtract(this.getPos())
-                                .multiply(1, 0, 1);
-
+                Vec3d toAttacker = attacker.getPos().subtract(this.getPos()).multiply(1, 0, 1);
                 if (toAttacker.lengthSquared() > 0.0001D) {
-
                     toAttacker = toAttacker.normalize();
-
-                    double dot =
-                            bossLook.dotProduct(toAttacker);
-
+                    double dot = bossLook.dotProduct(toAttacker);
                     if (dot < -0.5D) {
-
-                        this.getWorld().playSound(
-                                null,
-                                this.getBlockPos(),
-                                SoundEvents.ENTITY_PLAYER_ATTACK_CRIT,
-                                SoundCategory.HOSTILE,
-                                1.5F,
-                                0.5F
-                        );
-
-                        return super.damage(
-                                source,
-                                amount * 2.0F
-                        );
+                        this.playSound(SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, 1.5F, 0.5F);
+                        return super.damage(source, amount * 2.0F);
                     }
                 }
             }
         }
 
         if (activeCastingSpell != null) {
-
-            var spell =
-                    activeCastingSpell.spell().getSpellType();
-
-            if ((spell == SpellTypes.FIRE
-                    && source.isOf(DamageTypes.FREEZE))
-                    ||
-                    (spell == SpellTypes.WATER
-                            && source.isOf(DamageTypes.ON_FIRE))) {
-
+            var spell = activeCastingSpell.spell().getSpellType();
+            if ((spell == SpellTypes.FIRE && source.isOf(DamageTypes.FREEZE))
+                    || (spell == SpellTypes.WATER && source.isOf(DamageTypes.ON_FIRE))) {
                 this.setGlobalCastDelay(100);
-
                 this.activeCastingSpell = null;
-
                 this.setCastTime(0);
                 this.setSpellEmpty();
-
-                return super.damage(
-                        source,
-                        amount * 2.0F
-                );
+                return super.damage(source, amount * 2.0F);
             }
         }
 
-        return super.damage(
-                source,
-                amount
-        );
+        return super.damage(source, amount);
     }
 
     private void setupAnimationStates() {
-        SpellDataStore data = getSpellDataStore(this);
-
         if (this.idleAnimationTimeout <= 0) {
             this.idleAnimationTimeout = this.random.nextInt(40) + 80;
             this.idleAnimationState.startIfNotRunning(this.age);
@@ -396,13 +324,11 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         }
     }
 
-
+    @Override
     protected void updateLimbs(float posDelta) {
         float f = this.getPose() == EntityPose.STANDING ? Math.min(posDelta * 6.0f, 1.0f) : 0.0f;
         this.limbAnimator.updateLimbs(f, 0.2F);
     }
-
-    private Vec3d[] illusionOffsets;
 
     public Vec3d[] getIllusionOffsets() {
         return illusionOffsets;
@@ -421,12 +347,10 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         d = Math.pow(d, 0.25);
 
         Vec3d[] vec3ds = new Vec3d[4];
-
         for (int i = 0; i < 4; ++i) {
             Vec3d interpolated = this.mirrorCopyOffsets[1][i]
                     .multiply(1.0 - d)
                     .add(this.mirrorCopyOffsets[0][i].multiply(d));
-
             vec3ds[i] = interpolated.multiply(d);
         }
 
@@ -445,9 +369,10 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         }
         return super.isInvisibleTo(player);
     }
+
     public void chorusTeleport() {
         double x = this.getX() + (this.random.nextDouble() - 0.5) * 16.0;
-        double y = this.getY() + (double)(this.random.nextInt(16) - 8);
+        double y = this.getY() + (double) (this.random.nextInt(16) - 8);
         double z = this.getZ() + (this.random.nextDouble() - 0.5) * 16.0;
 
         if (this.teleport(x, y, z, true)) {
@@ -460,47 +385,23 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         }
     }
 
-
     private void forceLookAtTarget() {
-        LivingEntity target = this.target;
-
-        if (target == null || !target.isAlive()) {
+        LivingEntity currentTarget = this.target;
+        if (currentTarget == null || !currentTarget.isAlive()) {
             return;
         }
 
-        Vec3d origin = this.getPos().add(
-                0.0D,
-                this.getStandingEyeHeight(),
-                0.0D
-        );
-
-        Vec3d targetPos = target.getPos().add(
-                0.0D,
-                target.getStandingEyeHeight() * 0.55D,
-                0.0D
-        );
-
+        Vec3d origin = this.getPos().add(0.0D, this.getStandingEyeHeight(), 0.0D);
+        Vec3d targetPos = currentTarget.getPos().add(0.0D, currentTarget.getStandingEyeHeight() * 0.55D, 0.0D);
         Vec3d delta = targetPos.subtract(origin);
 
-        double horizontalDistance =
-                Math.sqrt(delta.x * delta.x + delta.z * delta.z);
-
+        double horizontalDistance = Math.sqrt(delta.x * delta.x + delta.z * delta.z);
         if (horizontalDistance < 0.0001D) {
             horizontalDistance = 0.0001D;
         }
 
-        float yaw = (float) (
-                MathHelper.atan2(delta.z, delta.x)
-                        * (180.0D / Math.PI)
-                        - 90.0D
-        );
-
-        float pitch = (float) -(
-                MathHelper.atan2(
-                        delta.y,
-                        horizontalDistance
-                ) * (180.0D / Math.PI)
-        );
+        float yaw = (float) (MathHelper.atan2(delta.z, delta.x) * (180.0D / Math.PI) - 90.0D);
+        float pitch = (float) -(MathHelper.atan2(delta.y, horizontalDistance) * (180.0D / Math.PI));
 
         this.setYaw(yaw);
         this.setPitch(pitch);
@@ -513,12 +414,10 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
 
         if (!this.getWorld().isClient()) {
             brain.tick();
-
             forceLookAtTarget();
 
             if (this.isInsideWall()) {
                 this.chorusTeleport();
-
                 ((ServerWorld) this.getWorld()).spawnParticles(
                         ParticleTypes.PORTAL,
                         this.getX(),
@@ -539,70 +438,43 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             } else if (getIllusionTime() >= illusionTime) {
                 setIllusionTime(0);
             }
+
+            // Visual indicator so players can spot a SUPPORT Luminary in the group
+            if (this.getArchetype() == LuminaryArchetype.SUPPORT && !this.isInvisible() && this.age % 6 == 0) {
+                this.getWorld().addParticle(
+                        ParticleTypes.HAPPY_VILLAGER,
+                        this.getX() + (this.random.nextDouble() - 0.5D) * 0.8D,
+                        this.getY() + 1.3D + (this.random.nextDouble() - 0.5D) * 0.6D,
+                        this.getZ() + (this.random.nextDouble() - 0.5D) * 0.8D,
+                        0.0D,
+                        0.04D,
+                        0.0D
+                );
+            }
         }
 
-        SpellDataStore data = getSpellDataStore(this);
         Spell.InstancedSpell current = this.getCurrentSpellInstance();
 
-        if (!this.getWorld().isClient() && this.getCurrentSpell() != null && this.getCurrentArgs() != null) {
-//            System.out.println(
-//                       "Delay=" + getGlobalCastDelay() +
-//                            ", CastTime=" + getCastTime() +
-//                            ", Active=" + (activeCastingSpell != null) +
-//                            ", Target=" + (target != null) +
-//                            ", Cooldowns=" + data.getCooldown(this.getCurrentSpell().getCooldown(getCurrentArgs(), this))
-//            );
-        }
-
-
-        if (getGlobalCastDelay() > 0  && this.age % getCooldownMultiplier() == 0) {
+        if (getGlobalCastDelay() > 0 && this.age % getCooldownMultiplier() == 0) {
             setGlobalCastDelay(getGlobalCastDelay() - 1);
         }
 
-        boolean canPerformSpellAction =
-                this.target != null
-                        || brain.shouldActWithoutPlayer();
+        boolean canPerformSpellAction = this.target != null || brain.shouldActWithoutPlayer();
 
         if (canPerformSpellAction) {
-
             if (getGlobalCastDelay() <= 0) {
+                if (activeCastingSpell == null && getCastTime() <= 0) {
+                    activeCastingSpell = brain.chooseSpell();
 
-                if (activeCastingSpell == null
-                        && getCastTime() <= 0) {
-
-                    activeCastingSpell =
-                            brain.chooseSpell();
-
-                    if (activeCastingSpell != null
-                            && activeCastingSpell.spell()
-                            != ModSpells.EMPTY) {
-
-                        setCurrentSpellInstance(
-                                activeCastingSpell.spell(),
-                                activeCastingSpell.args()
-                        );
-
+                    if (activeCastingSpell != null && activeCastingSpell.spell() != ModSpells.EMPTY) {
+                        setCurrentSpellInstance(activeCastingSpell.spell(), activeCastingSpell.args());
                         setCastTime(1);
-
                         forceLookAtTarget();
                     }
-
-                } else if (
-                        activeCastingSpell != null
-                                && getCastTime() < castTime
-                ) {
-
+                } else if (activeCastingSpell != null && getCastTime() < castTime) {
                     forceLookAtTarget();
-
-                    setCastTime(
-                            getCastTime() + 1
-                    );
-
-                } else if (
-                        activeCastingSpell != null
-                                && getCastTime() >= castTime
-                ) {
-
+                    setCastTime(getCastTime() + 1);
+                } else if (activeCastingSpell != null && getCastTime() >= castTime) {
                     forceLookAtTarget();
 
                     if (target != null) {
@@ -611,40 +483,41 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                         castCurrentSpellAt();
                     }
 
-                    brain.onSpellCast(
-                            activeCastingSpell
-                    );
-
+                    brain.onSpellCast(activeCastingSpell);
                     activeCastingSpell = null;
-
                     setCastTime(0);
                     setSpellEmpty();
-
                     forceLookAtTarget();
                 }
             }
         } else {
             if (activeCastingSpell != null && getCastTime() >= castTime && (this.getHealth() / this.getMaxHealth()) * 100 <= 70) {
-                activeCastingSpell = new Spell.InstancedSpell(ModSpells.POTION, GrabBag.fromMap(new HashMap<>() {{
+                Spell.InstancedSpell regenSpell = new Spell.InstancedSpell(ModSpells.POTION, GrabBag.fromMap(new HashMap<>() {{
                     put("effect", "minecraft:regeneration");
                     put("duration", 150);
                     put("cooldown", 0);
                     put("amplifier", 4);
                 }}));
-                setCurrentSpellInstance(activeCastingSpell.spell(), activeCastingSpell.args());
-                castCurrentSpellAt();
-
-//                var cd = activeCastingSpell.spell().getCooldown(activeCastingSpell.args(), this);
-//                getSpellDataStore(this).setCooldown(cd);
-
+                if (brain.canUseSelfHealSpell(regenSpell)) {
+                    activeCastingSpell = regenSpell;
+                    setCurrentSpellInstance(activeCastingSpell.spell(), activeCastingSpell.args());
+                    castCurrentSpellAt();
+                    brain.onSpellCast(activeCastingSpell);
+                }
                 activeCastingSpell = null;
                 setCastTime(0);
                 setSpellEmpty();
             }
         }
 
-
-        if (this.getWorld().isClient() && current.spell() != ModSpells.EMPTY && current.spell() != null && !this.isInvisible() && getIllusionTime() <= 0 && getCastTime() > 0 && getCastTime() <= castTime && getGlobalCastDelay() <= 0) {
+        if (this.getWorld().isClient()
+                && current.spell() != ModSpells.EMPTY
+                && current.spell() != null
+                && !this.isInvisible()
+                && getIllusionTime() <= 0
+                && getCastTime() > 0
+                && getCastTime() <= castTime
+                && getGlobalCastDelay() <= 0) {
             int colorInt = current.spell().getColor(current.args());
             float r = ((colorInt >> 16) & 0xFF) / 255.0F;
             float g = ((colorInt >> 8) & 0xFF) / 255.0F;
@@ -683,7 +556,6 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             int requiredSupports = LUMINARIES_PER_SUPPORT > 0 ? (groupSize / LUMINARIES_PER_SUPPORT) : 0;
 
             LuminaryArchetype chosen;
-
             if (supportCount < requiredSupports) {
                 chosen = LuminaryArchetype.SUPPORT;
             } else {
@@ -717,13 +589,17 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             setupAnimationStates();
         }
         if (!this.getWorld().isClient() && this.age % getCooldownMultiplier() == 0) {
-            ((SpellHost<LivingEntity>) this).tickCooldowns(this);
+            this.tickCooldowns(this);
         }
     }
+
     private void applySupport() {
-        this.addUniversalSpells();
-
-
+        this.addSpell(new Spell.InstancedSpell(ModSpells.POTION, GrabBag.fromMap(new HashMap<>() {{
+            put("effect", "minecraft:regeneration");
+            put("duration", 80);
+            put("cooldown", getSpellWaitAmount(140));
+            put("globalCooldown", 140);
+        }})), 0, 15, 50, -1, -1, -1, 4f);
         this.addSpell(
                 new Spell.InstancedSpell(
                         ModSpells.LUMINARY_EMPOWER,
@@ -738,39 +614,24 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                                 }}
                         )
                 ),
-                0,
-                32,
-                -1,
-                -1,
-                -1,
-                -1,
-                3.0F
+                0, 32, -1, -1, -1, -1, 3.0F
         );
-
-
         this.addSpell(
                 new Spell.InstancedSpell(
                         ModSpells.TRIGGERED_POTION,
                         GrabBag.fromMap(
                                 new HashMap<>() {{
                                     put("effect", "minecraft:regeneration");
-                                    put("percentHealth", 0.60);
-                                    put("duration", 160);
+                                    put("percentHealth", 0.65);
+                                    put("duration", 180);
                                     put("amplifier", 1);
-                                    put("cooldown", getSpellWaitAmount(30));
-                                    put("globalCooldown", 60);
+                                    put("cooldown", getSpellWaitAmount(22));
+                                    put("globalCooldown", 50);
                                 }}
                         )
                 ),
-                0,
-                32,
-                60,
-                -1,
-                -1,
-                -1,
-                2.5F
+                0, 32, 75, -1, -1, -1, 3.0F
         );
-
 
         this.addSpell(
                 new Spell.InstancedSpell(
@@ -784,15 +645,8 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                                 }}
                         )
                 ),
-                0,
-                10,
-                -1,
-                -1,
-                -1,
-                -1,
-                2.0F
+                0, 10, -1, -1, -1, -1, 2.0F
         );
-
 
         this.addSpell(
                 new Spell.InstancedSpell(
@@ -804,13 +658,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                                 }}
                         )
                 ),
-                8,
-                24,
-                -1,
-                -1,
-                -1,
-                -1,
-                1.2F
+                8, 24, -1, -1, -1, -1, 1.2F
         );
 
         this.addSpell(
@@ -823,15 +671,10 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                                 }}
                         )
                 ),
-                0,
-                14,
-                -1,
-                -1,
-                -1,
-                -1,
-                1.0F
+                0, 14, -1, -1, -1, -1, 1.0F
         );
     }
+
     private void applyPyromancer() {
         this.addSpell(new Spell.InstancedSpell(ModSpells.FIREBALL, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(1));
@@ -950,7 +793,6 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             put("globalCooldown", 30);
         }})), 0, 16, -1, -1, -1, -1, 1.5f);
 
-
         this.addSpell(new Spell.InstancedSpell(ModSpells.PURGE_BOLT, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(4));
             put("globalCooldown", 30);
@@ -960,9 +802,8 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             put("cooldown", getSpellWaitAmount(12));
             put("globalCooldown", 80);
         }})), 0, 15, -1, -1, -1, -1, 1.5f);
-
-
     }
+
     private void addUniversalSpells() {
         this.addSpell(new Spell.InstancedSpell(ModSpells.ELDRITCH_ILLUSION, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(20));
@@ -992,10 +833,6 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             put("cooldown", getSpellWaitAmount(30));
             put("globalCooldown", 40);
         }})), 0, 15, 35, -1, -1, -1, 1.5f);
-//        this.addSpell(new Spell.InstancedSpell(ModSpells.TELEPORT_FREEZE, GrabBag.fromMap(new HashMap<>() {{
-//            put("cooldown", getSpellWaitAmount(24));
-//            put("globalCooldown", 40);
-//        }})), 0, 64, -1, 60, -1, -1, 1.5f);
     }
 
     private int getSpellWaitAmount(int amount) {
@@ -1012,120 +849,68 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
     }
 
     private void castCurrentSpellAt(LivingEntity target) {
-        SpellDataStore data =
-                getSpellDataStore(this);
-
-        Spell spell =
-                data.getSpell();
-
-        GrabBag args =
-                data.getArgs();
+        SpellDataStore data = getSpellDataStore(this);
+        Spell spell = data.getSpell();
+        GrabBag args = data.getArgs();
 
         if (spell == null || target == null) {
             return;
         }
 
-        setGlobalCastDelay(
-                args.getInt(
-                        "globalCooldown",
-                        0
-                )
-        );
-
+        setGlobalCastDelay(args.getInt("globalCooldown", 0));
         forceLookAtTarget();
 
-        Vec3d origin =
-                this.getPos().add(
-                        0.0D,
-                        this.getStandingEyeHeight(),
-                        0.0D
-                );
-
+        Vec3d origin = this.getPos().add(0.0D, this.getStandingEyeHeight(), 0.0D);
         Vec3d direction;
 
         if (spell == ModSpells.FIREBALL) {
-            Vec3d aimPoint =
-                    this.brain.getAimPoint(
-                            new Spell.InstancedSpell(
-                                    spell,
-                                    args
-                            ),
-                            target
-                    );
-
-            Vec3d difference =
-                    aimPoint.subtract(origin);
-
-            direction =
-                    difference.lengthSquared() > 0.0001D
-                            ? difference.normalize()
-                            : this.getRotationVector();
+            Vec3d aimPoint = this.brain.getAimPoint(new Spell.InstancedSpell(spell, args), target);
+            Vec3d difference = aimPoint.subtract(origin);
+            direction = difference.lengthSquared() > 0.0001D
+                    ? difference.normalize()
+                    : this.getRotationVector();
         } else {
-            direction =
-                    this.getRotationVector();
+            direction = this.getRotationVector();
         }
 
-        Spell.SpellContext ctx =
-                new Spell.SpellContext(
-                        this.getWorld(),
-                        origin,
-                        direction,
-                        data,
-                        this,
-                        target
-                );
-
-        spell.tryUse(
-                ctx,
-                args
+        Spell.SpellContext ctx = new Spell.SpellContext(
+                this.getWorld(),
+                origin,
+                direction,
+                data,
+                this,
+                target
         );
+
+        spell.tryUse(ctx, args);
     }
+
     private void castCurrentSpellAt() {
-        SpellDataStore data =
-                getSpellDataStore(this);
-
-        Spell spell =
-                data.getSpell();
-
-        GrabBag args =
-                data.getArgs();
+        SpellDataStore data = getSpellDataStore(this);
+        Spell spell = data.getSpell();
+        GrabBag args = data.getArgs();
 
         if (spell == null) {
             return;
         }
 
-        setGlobalCastDelay(
-                args.getInt(
-                        "globalCooldown",
-                        0
-                )
+        setGlobalCastDelay(args.getInt("globalCooldown", 0));
+
+        Vec3d origin = this.getPos().add(0.0D, this.getStandingEyeHeight(), 0.0D);
+        Vec3d direction = this.getRotationVector();
+
+        Spell.SpellContext ctx = new Spell.SpellContext(
+                this.getWorld(),
+                origin,
+                direction,
+                data,
+                this,
+                null
         );
 
-        Vec3d origin =
-                this.getPos().add(
-                        0.0D,
-                        this.getStandingEyeHeight(),
-                        0.0D
-                );
-
-        Vec3d direction =
-                this.getRotationVector();
-
-        Spell.SpellContext ctx =
-                new Spell.SpellContext(
-                        this.getWorld(),
-                        origin,
-                        direction,
-                        data,
-                        this,
-                        null
-                );
-
-        spell.tryUse(
-                ctx,
-                args
-        );
+        spell.tryUse(ctx, args);
     }
+
     public Spell.InstancedSpell getCurrentSpellInstance() {
         String spellIdString = this.dataTracker.get(CURRENT_SPELL);
         if (spellIdString == null || spellIdString.isEmpty()) {
@@ -1156,6 +941,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
 
     public boolean canUseSpell(Spell.InstancedSpell spellInstance) {
         if (spellInstance == null || spellInstance.spell() == ModSpells.EMPTY) return false;
+        if (brain != null && !brain.canUseSelfHealSpell(spellInstance)) return false;
 
         SpellDataStore data = getSpellDataStore(this);
         NbtCompound nbt = this.dataTracker.get(SPELLS);
@@ -1165,7 +951,6 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         if (id == null || !nbt.contains(id.toString())) return false;
 
         double distance = this.target != null ? this.distanceTo(this.target) : 0.0;
-
         if (spellInstance.spell() == ModSpells.LUMINARY_EMPOWER) {
             distance = 0.0D;
         }
@@ -1219,7 +1004,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             return new Spell.InstancedSpell(ModSpells.EMPTY, GrabBag.empty());
         }
 
-        double distance = this.getPos().distanceTo(target.getPos());
+        double distance = this.target != null ? this.getPos().distanceTo(this.target.getPos()) : 0.0;
         double selfHealthPercent = (this.getHealth() / this.getMaxHealth()) * 100.0;
         double targetHealthPercent = (this.target != null && this.target.getMaxHealth() > 0)
                 ? (this.target.getHealth() / this.target.getMaxHealth()) * 100.0
@@ -1248,25 +1033,32 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             put("cooldown", getSpellWaitAmount(5));
             put("globalCooldown", 20);
         }}));
-        if (target.hasStatusEffect(StatusEffects.REGENERATION) || target.hasStatusEffect(StatusEffects.RESISTANCE) || target.hasStatusEffect(StatusEffects.ABSORPTION)) {
+
+        if (this.target != null && (this.target.hasStatusEffect(StatusEffects.REGENERATION)
+                || this.target.hasStatusEffect(StatusEffects.RESISTANCE)
+                || this.target.hasStatusEffect(StatusEffects.ABSORPTION))) {
             if (canUseSpell(pb)) {
                 setCurrentSpellInstance(pb.spell(), pb.args());
                 return pb;
             }
         }
-        if (this.hasStatusEffect(StatusEffects.WEAKNESS) || target.hasStatusEffect(ModStatusEffects.FRAGILITY) || target.hasStatusEffect(StatusEffects.SLOWNESS)) {
+        if (this.hasStatusEffect(StatusEffects.WEAKNESS)
+                || (this.target != null && (this.target.hasStatusEffect(ModStatusEffects.FRAGILITY)
+                || this.target.hasStatusEffect(StatusEffects.SLOWNESS)))) {
             if (canUseSpell(ds)) {
                 setCurrentSpellInstance(ds.spell(), ds.args());
                 return ds;
             }
         }
+
         for (Spell.InstancedSpell spellInstance : spells) {
             Identifier id = ModRegistries.SPELL.getId(spellInstance.spell());
-
             if (id == null || nbt == null || !nbt.contains(id.toString())) continue;
+            if (brain != null && !brain.canUseSelfHealSpell(spellInstance)) continue;
 
             if (targetOnFire && (spellInstance.spell() == ModSpells.WATER_WAVE && spellInstance.spell() == ModSpells.WATER_BLAST)) continue;
-            if (target.hasStatusEffect(StatusEffects.FIRE_RESISTANCE) && spellInstance.spell().getSpellType() == SpellTypes.FIRE) {
+            if (this.target != null && this.target.hasStatusEffect(StatusEffects.FIRE_RESISTANCE)
+                    && spellInstance.spell().getSpellType() == SpellTypes.FIRE) {
                 if (canUseSpell(pb)) {
                     setCurrentSpellInstance(pb.spell(), pb.args());
                     return pb;
@@ -1274,6 +1066,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                     continue;
                 }
             }
+
             NbtCompound spellData = nbt.getCompound(id.toString());
             double belowLife = spellData.contains("belowLife") ? spellData.getDouble("belowLife") : 100.0;
             double aboveLife = spellData.contains("aboveLife") ? spellData.getDouble("aboveLife") : 0.0;
@@ -1309,7 +1102,6 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         for (float w : weights) totalWeight += w;
 
         float randomPoint = this.random.nextFloat() * totalWeight;
-
         for (int i = 0; i < validSpells.size(); i++) {
             randomPoint -= weights.get(i);
             if (randomPoint <= 0) {
@@ -1321,6 +1113,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
 
         return validSpells.getFirst();
     }
+
     public void setSpellEmpty() {
         Identifier id = ModRegistries.SPELL.getId(ModSpells.EMPTY);
         if (id != null) {
@@ -1333,13 +1126,16 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         return this.dataTracker.get(GLOBAL_CAST_DELAY);
     }
 
-
     public void setGlobalCastDelay(int ticks) {
         float healthPercent = this.getHealth() / this.getMaxHealth();
         int finalTicks = ticks;
 
         if (healthPercent < 0.6f) {
-            finalTicks = Math.round(ticks * 0.65f);
+            finalTicks = Math.round(ticks * 0.75f);
+        }
+
+        if (brain != null) {
+            finalTicks = Math.round(finalTicks * brain.getCastDelayScale());
         }
 
         this.dataTracker.set(GLOBAL_CAST_DELAY, finalTicks);
@@ -1373,7 +1169,6 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         setCurrentSpellInstance(spell, GrabBag.empty());
     }
 
-
     public void addSpell(Spell.InstancedSpell instance, double minDistance, double maxDistance, double belowLife, double aboveLife, double targetBelowLife, double targetAboveLife, float weight) {
         if (instance == null || instance.spell() == null) return;
 
@@ -1398,70 +1193,32 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         spellData.putFloat("weight", weight);
 
         nbt.put(id.toString(), spellData);
-
         this.dataTracker.set(SPELLS, nbt);
     }
 
-
-
     @Nullable
     public Spell.InstancedSpell getSpellInstance(int index) {
-        NbtCompound nbt =
-                this.dataTracker.get(SPELLS);
-
+        NbtCompound nbt = this.dataTracker.get(SPELLS);
         if (nbt == null || nbt.isEmpty()) {
-            return new Spell.InstancedSpell(
-                    ModSpells.EMPTY,
-                    GrabBag.empty()
-            );
+            return new Spell.InstancedSpell(ModSpells.EMPTY, GrabBag.empty());
         }
-        String spellId =
-                nbt.getKeys()
-                        .stream()
-                        .skip(index)
-                        .findFirst()
-                        .orElse(null);
+
+        String spellId = nbt.getKeys().stream().skip(index).findFirst().orElse(null);
         if (spellId == null) {
-            return new Spell.InstancedSpell(
-                    ModSpells.EMPTY,
-                    GrabBag.empty()
-            );
+            return new Spell.InstancedSpell(ModSpells.EMPTY, GrabBag.empty());
         }
-        Spell spell =
-                ModRegistries.SPELL.get(
-                        Identifier.tryParse(spellId)
-                );
 
+        Spell spell = ModRegistries.SPELL.get(Identifier.tryParse(spellId));
         if (spell == null) {
-            return new Spell.InstancedSpell(
-                    ModSpells.EMPTY,
-                    GrabBag.empty()
-            );
-        }
-        NbtCompound spellData =
-                nbt.getCompound(spellId);
-
-        GrabBag args;
-        if (spellData.contains(
-                "args",
-                NbtElement.COMPOUND_TYPE
-        )) {
-            args =
-                    GrabBag.fromNBT(
-                            spellData.getCompound("args")
-                    );
-
-        } else {
-            args =
-                    GrabBag.fromNBT(
-                            spellData
-                    );
+            return new Spell.InstancedSpell(ModSpells.EMPTY, GrabBag.empty());
         }
 
-        return new Spell.InstancedSpell(
-                spell,
-                args
-        );
+        NbtCompound spellData = nbt.getCompound(spellId);
+        GrabBag args = spellData.contains("args", NbtElement.COMPOUND_TYPE)
+                ? GrabBag.fromNBT(spellData.getCompound("args"))
+                : GrabBag.fromNBT(spellData);
+
+        return new Spell.InstancedSpell(spell, args);
     }
 
     public List<Spell.InstancedSpell> getAllSpellInstances() {
@@ -1470,23 +1227,20 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         if (nbt == null || nbt.isEmpty()) return list;
 
         for (String key : nbt.getKeys()) {
-
             Spell spell = ModRegistries.SPELL.get(Identifier.tryParse(key));
             if (spell == null) continue;
 
             NbtCompound spellData = nbt.getCompound(key);
-            GrabBag args;
-            if (spellData.contains("args", NbtElement.COMPOUND_TYPE)) {
-                args = GrabBag.fromNBT(spellData.getCompound("args"));
-            } else {
-                args = GrabBag.fromNBT(spellData);
-            }
+            GrabBag args = spellData.contains("args", NbtElement.COMPOUND_TYPE)
+                    ? GrabBag.fromNBT(spellData.getCompound("args"))
+                    : GrabBag.fromNBT(spellData);
 
             list.add(new Spell.InstancedSpell(spell, args));
         }
 
         return list;
     }
+
     public void removeSpell(Spell.InstancedSpell instance) {
         if (instance == null || instance.spell() == null) return;
 
@@ -1512,15 +1266,12 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             @Override
             public GrabBag getArgs() {
                 NbtCompound argsNbt = dataTracker.get(SPELL_ARGS);
-
                 if (argsNbt == null || argsNbt.isEmpty()) {
                     return GrabBag.empty();
                 }
-
                 if (argsNbt.contains("args", NbtElement.COMPOUND_TYPE)) {
                     argsNbt = argsNbt.getCompound("args");
                 }
-
                 return GrabBag.fromNBT(argsNbt);
             }
 
@@ -1529,16 +1280,15 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                 dataTracker.set(CURRENT_SPELL, Objects.requireNonNull(ModRegistries.SPELL.getId(spell)).toString());
                 dataTracker.set(SPELL_ARGS, args != null ? GrabBag.toNBT(args) : new NbtCompound());
             }
+
             @Override
             public int getCooldown(@Nullable Spell.SpellCooldown cooldown) {
                 if (cooldown == null) return 0;
-
                 NbtCompound cooldowns = dataTracker.get(SPELL_COOLDOWN);
                 return cooldowns.contains(cooldown.key().toString())
                         ? cooldowns.getInt(cooldown.key().toString())
                         : 0;
             }
-
 
             @Override
             public float getCooldownPercent(@Nullable Spell.SpellCooldown cooldown) {
@@ -1549,7 +1299,6 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             @Override
             public void setCooldown(@Nullable Spell.SpellCooldown cooldown) {
                 if (cooldown == null) return;
-
                 NbtCompound cooldowns = dataTracker.get(SPELL_COOLDOWN).copy();
                 cooldowns.putInt(cooldown.key().toString(), cooldown.ticks());
                 dataTracker.set(SPELL_COOLDOWN, cooldowns);
@@ -1578,7 +1327,6 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         }
     }
 
-
     @Override
     public int getAngerTime() {
         return 0;
@@ -1586,7 +1334,6 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
 
     @Override
     public void setAngerTime(int angerTime) {
-
     }
 
     @Nullable
@@ -1594,17 +1341,20 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
     public UUID getAngryAt() {
         return null;
     }
+
     @Nullable
+    @Override
     public LivingEntity getTarget() {
         return this.target;
     }
+
+    @Override
     public void setTarget(@Nullable LivingEntity target) {
         this.target = target;
     }
 
     @Override
     public void setAngryAt(@Nullable UUID angryAt) {
-
     }
 
     @Override

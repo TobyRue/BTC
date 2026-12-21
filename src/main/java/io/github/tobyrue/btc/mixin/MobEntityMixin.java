@@ -5,6 +5,7 @@ import io.github.tobyrue.btc.util.SummonableEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.goal.GoalSelector;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.mob.PillagerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Final;
@@ -32,6 +33,7 @@ public class MobEntityMixin implements SummonableEntity {
         ((MobOwnerAccess) this.goalSelector).btc$setOwner(self);
         ((MobOwnerAccess) this.targetSelector).btc$setOwner(self);
     }
+
     @Unique
     private UUID btc$spellOwnerUuid;
 

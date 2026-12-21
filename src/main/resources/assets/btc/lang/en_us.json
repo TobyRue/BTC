@@ -192,6 +192,7 @@
   "item.btc.rage_pepper": "Rage Pepper",
   "item.btc.butter": "Butter",
   "item.btc.corn": "Corn",
+  "item.btc.green_apple": "Green Apple",
 
   "item.btc.pet_charm": "Pet Charm",
   "item.btc.pet_charm.action.bind": "Pet Bound",
@@ -248,6 +249,7 @@
   "entity.btc.wind_tornado": "Wind Tornado",
   "entity.btc.super_happy_kill_ball": "Super Happy Kill Ball",
   "entity.btc.key_golem": "Key Golem",
+  "entity.btc.key_golem.release": "Shift Left Click to Release",
   "entity.btc.mine": "Mine",
   "entity.btc.trial_cube": "Trial Cube",
   "entity.btc.hugger": "Hugger",

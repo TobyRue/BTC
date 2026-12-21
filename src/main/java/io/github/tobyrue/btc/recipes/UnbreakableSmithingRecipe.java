@@ -3,6 +3,7 @@ package io.github.tobyrue.btc.recipes;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.tobyrue.btc.BTC;
+import io.github.tobyrue.btc.regestries.ModRecipes;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.UnbreakableComponent;
 import net.minecraft.item.ItemStack;
@@ -73,7 +74,7 @@ public class UnbreakableSmithingRecipe implements SmithingRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BTC.UNBREAKABLE_SMITHING;
+        return ModRecipes.UNBREAKABLE_SMITHING;
     }
 
     public boolean isEmpty() {

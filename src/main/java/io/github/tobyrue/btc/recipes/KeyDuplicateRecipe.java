@@ -4,6 +4,7 @@ import io.github.tobyrue.btc.BTC;
 import io.github.tobyrue.btc.item.BlockKeyItem;
 import io.github.tobyrue.btc.item.ModItems;
 import io.github.tobyrue.btc.regestries.ModComponents;
+import io.github.tobyrue.btc.regestries.ModRecipes;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.Ingredient;
@@ -67,6 +68,6 @@ public class KeyDuplicateRecipe extends ShapedRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BTC.KEY_DUPLICATE_SERIALIZER;
+        return ModRecipes.KEY_DUPLICATE_SERIALIZER;
     }
 }

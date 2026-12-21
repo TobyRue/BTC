@@ -1,11 +1,8 @@
 package io.github.tobyrue.btc.entity.ai;
 
-import io.github.tobyrue.btc.mixin.RangedWeaponMixin;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.TrackTargetGoal;
 import net.minecraft.entity.mob.MobEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.util.math.Box;
 
 import java.util.ArrayList;
@@ -99,9 +96,24 @@ public class WeightedActiveTargetGoal extends TrackTargetGoal {
     }
 
     @Override
+    public boolean shouldContinue() {
+        LivingEntity current = this.mob.getTarget();
+        if (current == null || !current.isAlive()) {
+            return false;
+        }
+        if (this.mustPredicate != null && !this.mustPredicate.test(current)) {
+            return false;
+        }
+        return super.shouldContinue();
+    }
+
+    @Override
     public void stop() {
         super.stop();
         this.target = null;
+        if (this.mob.getTarget() != null && this.mustPredicate != null && !this.mustPredicate.test(this.mob.getTarget())) {
+            this.mob.setTarget(null);
+        }
     }
 
     @Override

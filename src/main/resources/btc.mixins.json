@@ -33,6 +33,7 @@
     "MobEntityMixin",
     "NaturalRegenerationMixin",
     "PaperMixin",
+    "RaiderEntityMixin",
     "PistonBlockEntityMixin",
     "PistonBlockMixin",
     "PlayerEntityShieldMixin",

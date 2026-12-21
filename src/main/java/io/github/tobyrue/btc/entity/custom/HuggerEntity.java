@@ -8,7 +8,6 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.ai.pathing.EntityNavigation;
-import net.minecraft.entity.ai.pathing.SpiderNavigation;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.data.DataTracker;
@@ -19,7 +18,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
-import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
@@ -34,6 +32,10 @@ public class HuggerEntity extends HostileEntity {
             DataTracker.registerData(HuggerEntity.class, TrackedDataHandlerRegistry.FLOAT);
     private static final TrackedData<Float> SURFACE_NORMAL_Z =
             DataTracker.registerData(HuggerEntity.class, TrackedDataHandlerRegistry.FLOAT);
+
+    private static final List<Class<? extends LivingEntity>> CONTROLLABLE_CLASSES =
+            List.of(ZombieEntity.class, AbstractSkeletonEntity.class);
+
     private LurkerNavigation lurkerNavigation;
 
     public HuggerEntity(EntityType<? extends HostileEntity> entityType, World world) {
@@ -55,26 +57,46 @@ public class HuggerEntity extends HostileEntity {
                 ZombieEntity.class, 50,
                 AbstractSkeletonEntity.class, 50,
                 LivingEntity.class, 10
-        ), List.of(KeyGolemEntity.class), entity -> false, entity -> {
-            if (entity instanceof HuggerEntity
-                    || entity == this.getVehicle()
-                    || !entity.getPassengerList().isEmpty()
-                    || !entity.isAlive()) {
-                return false;
-            }
-            if (entity instanceof PlayerEntity player) {
-                if (player.isCreative() || player.isSpectator()) {
-                    return false;
-                }
-            }
-            return true;
-        }));
-        this.goalSelector.add(2, new ControlMountGoal(this, List.of(ZombieEntity.class, AbstractSkeletonEntity.class)));
-        this.goalSelector.add(3, new PounceAndRideGoal(this, 0.6F, List.of(ZombieEntity.class, AbstractSkeletonEntity.class)));
+        ), List.of(KeyGolemEntity.class), entity -> false, this::isValidTargetCandidate));
+        this.goalSelector.add(2, new ControlMountGoal(this, CONTROLLABLE_CLASSES));
+        this.goalSelector.add(3, new PounceAndRideGoal(this, 0.6F, CONTROLLABLE_CLASSES));
         this.goalSelector.add(4, new TemptGoal(this, 1.3D, Ingredient.ofItems(ModItems.TRIAL_JERKY), false));
 
-
         this.goalSelector.add(6, new LurkAboveGoal(this, this.lurkerNavigation, 1.0D, 10, 6, 40));
+    }
+
+    public boolean isControllableTarget(LivingEntity entity) {
+        if (entity == null) {
+            return false;
+        }
+        for (Class<? extends LivingEntity> clazz : CONTROLLABLE_CLASSES) {
+            if (clazz.isInstance(entity)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean isValidTargetCandidate(LivingEntity entity) {
+        if (entity == null
+                || entity instanceof HuggerEntity
+                || entity == this.getVehicle()
+                || !entity.getPassengerList().isEmpty()
+                || !entity.isAlive()) {
+            return false;
+        }
+
+        if (isControllableTarget(entity) && entity.hasVehicle()) {
+            return false;
+        }
+
+        if (entity instanceof PlayerEntity player) {
+            if (player.isCreative() || player.isSpectator()) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     @Override
@@ -159,7 +181,6 @@ public class HuggerEntity extends HostileEntity {
         return false;
     }
 
-
     @Override
     protected EntityNavigation createNavigation(World world) {
         this.lurkerNavigation = new LurkerNavigation(this, world);
@@ -170,12 +191,23 @@ public class HuggerEntity extends HostileEntity {
     public void tick() {
         super.tick();
         if (!this.getWorld().isClient) {
+            LivingEntity currentTarget = this.getTarget();
+            if (currentTarget != null) {
+                boolean gainedPassenger = !currentTarget.getPassengerList().isEmpty();
+                boolean invalidControllable = isControllableTarget(currentTarget)
+                        && (gainedPassenger || currentTarget.hasVehicle());
+                if (invalidControllable || !isValidTargetCandidate(currentTarget)) {
+                    this.setTarget(null);
+                }
+            }
+
             if (this.lurkerNavigation != null) {
                 this.lurkerNavigation.setLurkingMode(this.getTarget() == null);
             }
             this.setSurfaceNormal(this.computeSurfaceNormal());
         }
     }
+
     @Override
     public boolean isClimbing() {
         return this.horizontalCollision;

@@ -2,11 +2,11 @@ package io.github.tobyrue.btc.regestries;
 
 import io.github.tobyrue.btc.BTC;
 import io.github.tobyrue.btc.client.screen.recipe_book.ScrollTableRecipeInput;
-import io.github.tobyrue.btc.recipes.ScrollTableRecipe;
-import io.github.tobyrue.btc.recipes.SpellUpgradeRecipe;
+import io.github.tobyrue.btc.recipes.*;
 import net.minecraft.recipe.Recipe;
 import net.minecraft.recipe.RecipeSerializer;
 import net.minecraft.recipe.RecipeType;
+import net.minecraft.recipe.SpecialRecipeSerializer;
 import net.minecraft.recipe.book.RecipeBookCategory;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -38,6 +38,27 @@ public class ModRecipes {
                     BTC.identifierOf("scroll_upgrade"),
                     new SpellUpgradeRecipe.Serializer()
             );
+
+    public static final RecipeSerializer<PotionInfusedShapelessRecipe> POTION_INFUSED_SHAPELESS_SERIALIZER =
+            Registry.register(
+                    Registries.RECIPE_SERIALIZER,
+                    Identifier.of(BTC.MOD_ID, "potion_infused_shapeless"),
+                    new PotionInfusedShapelessRecipe.Serializer()
+            );
+
+    public static final RecipeSerializer<KeyDuplicateRecipe> KEY_DUPLICATE_SERIALIZER =
+            Registry.register(
+                    Registries.RECIPE_SERIALIZER,
+                    BTC.identifierOf("key_duplicate"),
+                    new SpecialRecipeSerializer<>(KeyDuplicateRecipe::new)
+            );
+    public static final RecipeSerializer<UnbreakableSmithingRecipe> UNBREAKABLE_SMITHING =
+            Registry.register(
+                    Registries.RECIPE_SERIALIZER,
+                    BTC.identifierOf("unbreakable_smithing"),
+                    new UnbreakableSmithingRecipe.Serializer()
+            );
+
     private static <T extends Recipe<?>> RecipeType<T> register(final String id) {
         return Registry.register(
                 Registries.RECIPE_TYPE,
@@ -50,6 +71,8 @@ public class ModRecipes {
                 }
         );
     }
+
+
     public static void registerRecipes() {
     }
 }

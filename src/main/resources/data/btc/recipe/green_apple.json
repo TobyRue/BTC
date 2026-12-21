@@ -1,0 +1,13 @@
+{
+  "type": "btc:potion_infused_shapeless",
+  "category": "food",
+  "ingredients": [
+    {
+      "item": "minecraft:apple"
+    }
+  ],
+  "result": {
+    "id": "btc:green_apple",
+    "count": 1
+  }
+}

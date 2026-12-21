@@ -112,6 +112,8 @@ public class WindTornadoEntity extends Entity {
                 if (e == (Entity) this || !e.isAlive()) return false;
 
                 if (user != null) {
+                    if (user instanceof EldritchLuminaryEntity && e instanceof EldritchLuminaryEntity) return false;
+
                     if (e.equals(user)) return false;
 
                     if (e.isTeammate(this.user)) return false;
