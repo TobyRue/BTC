@@ -56,10 +56,24 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
     private static final TrackedData<Boolean> COORDINATED = DataTracker.registerData(
             EldritchLuminaryEntity.class, TrackedDataHandlerRegistry.BOOLEAN
     );
+    private static final TrackedData<Integer> DEPARTURE_TICKS = DataTracker.registerData(
+            EldritchLuminaryEntity.class, TrackedDataHandlerRegistry.INTEGER
+    );
+
+    public static final int MAX_DEPARTURE_TICKS = 24;
+    private static final int MAX_GLOBAL_CAST_DELAY = 90;
+    private static final float HUGGER_DAMAGE_MULTIPLIER = 0.25F;
+    private static final float OTHER_NON_PLAYER_DAMAGE_MULTIPLIER = 0.45F;
+
     private int coordinationWarmupTicks = 40;
     private static final int LUMINARIES_PER_SUPPORT = 3;
     private static final double COORDINATION_RADIUS_XZ = 16.0D;
     private static final double COORDINATION_RADIUS_Y = 8.0D;
+
+    @Nullable
+    private UUID lastPlayerAttackerUuid;
+    private int recentPlayerHitTicks = 0;
+    private boolean departedByPlayer = false;
 
     private final EldritchLuminaryBrain brain;
 
@@ -137,7 +151,15 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         return LuminaryArchetype.fromId(this.dataTracker.get(ARCHETYPE_ID));
     }
 
-    private static final int GLOBAL_DELAY = 40;
+    public boolean isDeparting() {
+        return departedByPlayer || this.dataTracker.get(DEPARTURE_TICKS) > 0;
+    }
+
+    public int getDepartureTicksRemaining() {
+        return this.dataTracker.get(DEPARTURE_TICKS);
+    }
+
+    private static final int GLOBAL_DELAY = 35;
 
     private Spell.InstancedSpell activeCastingSpell = null;
 
@@ -179,7 +201,12 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         this.targetSelector.add(0, new TrackTargetGoal(this, true, false) {
             @Override
             public boolean canStart() {
-                return true;
+                return !isDeparting();
+            }
+
+            @Override
+            public boolean shouldContinue() {
+                return !isDeparting() && super.shouldContinue();
             }
         });
         this.goalSelector.add(5, new WanderAroundGoal(this, 1.0D));
@@ -209,6 +236,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         builder.add(GLOBAL_CAST_DELAY, 0);
         builder.add(ARCHETYPE_ID, 0);
         builder.add(COORDINATED, false);
+        builder.add(DEPARTURE_TICKS, 0);
     }
 
     public static DefaultAttributeContainer.Builder createEldritchLuminaryAttributes() {
@@ -232,7 +260,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
     }
 
     public boolean isCastingSpell() {
-        return activeCastingSpell != null;
+        return activeCastingSpell != null && !isDeparting();
     }
 
     public float getSpellWeight(Spell.InstancedSpell instance) {
@@ -264,14 +292,177 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         return ModRegistries.SPELL.getId(instance.spell());
     }
 
+    @Nullable
+    private PlayerEntity resolvePlayerFinisher(DamageSource source) {
+        if (source.getAttacker() instanceof PlayerEntity player) {
+            return player;
+        }
+        if (recentPlayerHitTicks > 0 && lastPlayerAttackerUuid != null && this.getWorld() instanceof ServerWorld serverWorld) {
+            Entity found = serverWorld.getEntity(lastPlayerAttackerUuid);
+            if (found instanceof PlayerEntity player && player.isAlive()) {
+                return player;
+            }
+        }
+        return null;
+    }
+
+    private float applySourceBalanceMultiplier(DamageSource source, float amount) {
+        Entity attacker = source.getAttacker();
+        Entity trueSource = source.getSource();
+
+        if (attacker instanceof HuggerEntity || trueSource instanceof HuggerEntity) {
+            return amount * HUGGER_DAMAGE_MULTIPLIER;
+        }
+
+        if (attacker != null && !(attacker instanceof PlayerEntity)) {
+            return amount * OTHER_NON_PLAYER_DAMAGE_MULTIPLIER;
+        }
+
+        return amount;
+    }
+
+    private boolean tryHandlePlayerPassedDeparture(DamageSource source, float amount) {
+        if (this.getWorld().isClient()) {
+            return false;
+        }
+
+        if (departedByPlayer) {
+            return true;
+        }
+
+        Entity directAttacker = source.getAttacker();
+        boolean nonPlayerEntityFinisher = directAttacker != null && !(directAttacker instanceof PlayerEntity);
+
+        if (directAttacker instanceof PlayerEntity player) {
+            this.lastPlayerAttackerUuid = player.getUuid();
+            this.recentPlayerHitTicks = 100;
+        }
+
+        float effectiveDamage = this.computeEffectiveDamagePreview(source, amount);
+        if (this.getHealth() - effectiveDamage > 0.0F) {
+            return false;
+        }
+
+        PlayerEntity finisher = nonPlayerEntityFinisher ? null : resolvePlayerFinisher(source);
+        if (finisher == null) {
+            return false;
+        }
+
+        departedByPlayer = true;
+        this.setHealth(0.0F);
+        this.activeCastingSpell = null;
+        this.setCastTime(0);
+        this.setSpellEmpty();
+        this.clearActiveItem();
+        this.setAttacking(false);
+        this.getNavigation().stop();
+        this.setNoGravity(true);
+        this.setVelocity(0.0D, 0.11D, 0.0D);
+        this.dataTracker.set(DEPARTURE_TICKS, MAX_DEPARTURE_TICKS);
+
+        this.playSound(SoundEvents.ENTITY_ILLUSIONER_MIRROR_MOVE, 1.2F, 1.15F);
+        return true;
+    }
+
+    private void tickDepartureSequence() {
+        int remaining = this.dataTracker.get(DEPARTURE_TICKS);
+        if (remaining <= 0) {
+            return;
+        }
+
+        this.setNoGravity(true);
+        this.getNavigation().stop();
+        this.setVelocity(0.0D, 0.10D + (remaining / (float) MAX_DEPARTURE_TICKS) * 0.04D, 0.0D);
+        this.move(MovementType.SELF, this.getVelocity());
+
+        if (!this.getWorld().isClient() && this.getWorld() instanceof ServerWorld serverWorld) {
+            serverWorld.spawnParticles(
+                    ParticleTypes.END_ROD,
+                    this.getX(),
+                    this.getY() + this.getHeight() * 0.5D,
+                    this.getZ(),
+                    4,
+                    0.35D,
+                    0.45D,
+                    0.35D,
+                    0.02D
+            );
+            serverWorld.spawnParticles(
+                    ParticleTypes.PORTAL,
+                    this.getX(),
+                    this.getY() + 0.8D,
+                    this.getZ(),
+                    4,
+                    0.3D,
+                    0.3D,
+                    0.3D,
+                    0.05D
+            );
+        }
+
+        int next = remaining - 1;
+        this.dataTracker.set(DEPARTURE_TICKS, next);
+
+        if (next <= 0) {
+            if (!this.getWorld().isClient() && this.getWorld() instanceof ServerWorld serverWorld) {
+                serverWorld.spawnParticles(
+                        ParticleTypes.POOF,
+                        this.getX(),
+                        this.getY() + this.getHeight() * 0.5D,
+                        this.getZ(),
+                        26,
+                        0.45D,
+                        0.55D,
+                        0.45D,
+                        0.08D
+                );
+                serverWorld.spawnParticles(
+                        ParticleTypes.END_ROD,
+                        this.getX(),
+                        this.getY() + this.getHeight() * 0.5D,
+                        this.getZ(),
+                        16,
+                        0.4D,
+                        0.5D,
+                        0.4D,
+                        0.06D
+                );
+            }
+            this.playSound(SoundEvents.ENTITY_GENERIC_EXTINGUISH_FIRE, 1.0F, 1.35F);
+            this.discard();
+        }
+    }
+
+    private float computeEffectiveDamagePreview(DamageSource source, float amount) {
+        if (amount <= 0.0F) {
+            return 0.0F;
+        }
+        if (this.isInvulnerableTo(source)) {
+            return 0.0F;
+        }
+        float armorFactor = Math.max(0.2F, 1.0F - Math.min(0.8F, (float) this.getArmor() / 40.0F));
+        return amount * armorFactor;
+    }
+
     @Override
     public boolean damage(DamageSource source, float amount) {
+        if (isDeparting()) {
+            return false;
+        }
+
+        brain.onDamaged(source);
+
         if (source.isOf(DamageTypes.INDIRECT_MAGIC)) {
             return false;
         }
 
+        float finalAmount = applySourceBalanceMultiplier(source, amount);
         Entity attacker = source.getAttacker();
-        brain.onDamaged(source);
+
+        if (attacker instanceof PlayerEntity player) {
+            this.lastPlayerAttackerUuid = player.getUuid();
+            this.recentPlayerHitTicks = 100;
+        }
 
         if (attacker != null) {
             Vec3d bossLook = this.getRotationVec(1.0F).multiply(1, 0, 1);
@@ -283,7 +474,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                     double dot = bossLook.dotProduct(toAttacker);
                     if (dot < -0.5D) {
                         this.playSound(SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, 1.5F, 0.5F);
-                        return super.damage(source, amount * 2.0F);
+                        finalAmount = finalAmount * 2.0F;
                     }
                 }
             }
@@ -293,15 +484,19 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             var spell = activeCastingSpell.spell().getSpellType();
             if ((spell == SpellTypes.FIRE && source.isOf(DamageTypes.FREEZE))
                     || (spell == SpellTypes.WATER && source.isOf(DamageTypes.ON_FIRE))) {
-                this.setGlobalCastDelay(100);
+                this.setGlobalCastDelay(60);
                 this.activeCastingSpell = null;
                 this.setCastTime(0);
                 this.setSpellEmpty();
-                return super.damage(source, amount * 2.0F);
+                finalAmount = finalAmount * 2.0F;
             }
         }
 
-        return super.damage(source, amount);
+        if (tryHandlePlayerPassedDeparture(source, finalAmount)) {
+            return true;
+        }
+
+        return super.damage(source, finalAmount);
     }
 
     private void setupAnimationStates() {
@@ -312,7 +507,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             --this.idleAnimationTimeout;
         }
 
-        if (getCastTime() > 0 && getCastTime() <= castTime && getGlobalCastDelay() <= 0) {
+        if (getCastTime() > 0 && getCastTime() <= castTime && getGlobalCastDelay() <= 0 && !isDeparting()) {
             this.attackAnimationTimeout = 20;
             this.attackAnimationState.startIfNotRunning(this.age);
         } else {
@@ -386,13 +581,16 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
     }
 
     private void forceLookAtTarget() {
-        LivingEntity currentTarget = this.target;
-        if (currentTarget == null || !currentTarget.isAlive()) {
+        LivingEntity lookEntity = this.target;
+        if ((lookEntity == null || !lookEntity.isAlive()) && this.getArchetype() == LuminaryArchetype.SUPPORT) {
+            lookEntity = brain.findAllyNeedingSupport();
+        }
+        if (lookEntity == null || !lookEntity.isAlive()) {
             return;
         }
 
         Vec3d origin = this.getPos().add(0.0D, this.getStandingEyeHeight(), 0.0D);
-        Vec3d targetPos = currentTarget.getPos().add(0.0D, currentTarget.getStandingEyeHeight() * 0.55D, 0.0D);
+        Vec3d targetPos = lookEntity.getPos().add(0.0D, lookEntity.getStandingEyeHeight() * 0.55D, 0.0D);
         Vec3d delta = targetPos.subtract(origin);
 
         double horizontalDistance = Math.sqrt(delta.x * delta.x + delta.z * delta.z);
@@ -406,13 +604,53 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         this.setYaw(yaw);
         this.setPitch(pitch);
         this.setHeadYaw(yaw);
+        this.setBodyYaw(yaw);
+    }
+
+    private void decrementGlobalCastDelayTick() {
+        int currentDelay = getGlobalCastDelay();
+        if (currentDelay > 0) {
+            this.dataTracker.set(GLOBAL_CAST_DELAY, currentDelay - 1);
+        }
     }
 
     @Override
     public void tick() {
+        if (isDeparting()) {
+            this.baseTick();
+            tickDepartureSequence();
+            if (this.getWorld().isClient()) {
+                setupAnimationStates();
+            }
+            return;
+        }
+
         super.tick();
 
         if (!this.getWorld().isClient()) {
+            if (getGlobalCastDelay() > 0) {
+                decrementGlobalCastDelayTick();
+            }
+
+            if (recentPlayerHitTicks > 0) {
+                recentPlayerHitTicks--;
+                if (recentPlayerHitTicks == 0) {
+                    lastPlayerAttackerUuid = null;
+                }
+            }
+
+            if (!this.isCoordinated()) {
+                if (this.coordinationWarmupTicks > 0) {
+                    this.coordinationWarmupTicks--;
+                } else {
+                    coordinateArchetype();
+                }
+            }
+
+            if (getAllSpellInstances().isEmpty() && this.getArchetype() != LuminaryArchetype.EMPTY && this.isCoordinated()) {
+                rebuildSpellLoadout();
+            }
+
             brain.tick();
             forceLookAtTarget();
 
@@ -439,7 +677,6 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                 setIllusionTime(0);
             }
 
-            // Visual indicator so players can spot a SUPPORT Luminary in the group
             if (this.getArchetype() == LuminaryArchetype.SUPPORT && !this.isInvisible() && this.age % 6 == 0) {
                 this.getWorld().addParticle(
                         ParticleTypes.HAPPY_VILLAGER,
@@ -455,10 +692,6 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
 
         Spell.InstancedSpell current = this.getCurrentSpellInstance();
 
-        if (getGlobalCastDelay() > 0 && this.age % getCooldownMultiplier() == 0) {
-            setGlobalCastDelay(getGlobalCastDelay() - 1);
-        }
-
         boolean canPerformSpellAction = this.target != null || brain.shouldActWithoutPlayer();
 
         if (canPerformSpellAction) {
@@ -470,6 +703,8 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                         setCurrentSpellInstance(activeCastingSpell.spell(), activeCastingSpell.args());
                         setCastTime(1);
                         forceLookAtTarget();
+                    } else {
+                        activeCastingSpell = null;
                     }
                 } else if (activeCastingSpell != null && getCastTime() < castTime) {
                     forceLookAtTarget();
@@ -535,56 +770,6 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                     this.getX() - j * d, this.getY() + e, this.getZ() - k * d, 0, 0, 0);
         }
 
-        if (!this.getWorld().isClient() && !this.isCoordinated()) {
-            if (this.coordinationWarmupTicks > 0) {
-                this.coordinationWarmupTicks--;
-                return;
-            }
-
-            Box searchBox = this.getBoundingBox().expand(COORDINATION_RADIUS_XZ, COORDINATION_RADIUS_Y, COORDINATION_RADIUS_XZ);
-            List<EldritchLuminaryEntity> nearbyLuminaries = this.getWorld().getEntitiesByClass(
-                    EldritchLuminaryEntity.class, searchBox, LivingEntity::isAlive
-            );
-
-            int groupSize = nearbyLuminaries.size();
-
-            long pyroCount = nearbyLuminaries.stream().filter(l -> l.getArchetype() == LuminaryArchetype.PYROMANCER).count();
-            long stormCount = nearbyLuminaries.stream().filter(l -> l.getArchetype() == LuminaryArchetype.STORM_WARDEN).count();
-            long shadowCount = nearbyLuminaries.stream().filter(l -> l.getArchetype() == LuminaryArchetype.SHADOW_SUMMONER).count();
-            long supportCount = nearbyLuminaries.stream().filter(l -> l.getArchetype() == LuminaryArchetype.SUPPORT).count();
-
-            int requiredSupports = LUMINARIES_PER_SUPPORT > 0 ? (groupSize / LUMINARIES_PER_SUPPORT) : 0;
-
-            LuminaryArchetype chosen;
-            if (supportCount < requiredSupports) {
-                chosen = LuminaryArchetype.SUPPORT;
-            } else {
-                long minCombat = Math.min(pyroCount, Math.min(stormCount, shadowCount));
-
-                List<LuminaryArchetype> deficientRoles = new ArrayList<>();
-                if (pyroCount == minCombat) deficientRoles.add(LuminaryArchetype.PYROMANCER);
-                if (stormCount == minCombat) deficientRoles.add(LuminaryArchetype.STORM_WARDEN);
-                if (shadowCount == minCombat) deficientRoles.add(LuminaryArchetype.SHADOW_SUMMONER);
-
-                chosen = deficientRoles.get(this.random.nextInt(deficientRoles.size()));
-            }
-
-            this.setArchetype(chosen);
-            this.setCoordinated(true);
-        }
-
-        if (getAllSpellInstances().isEmpty() && this.getArchetype() != LuminaryArchetype.EMPTY && this.isCoordinated()) {
-            this.addUniversalSpells();
-
-            switch (this.getArchetype()) {
-                case PYROMANCER -> applyPyromancer();
-                case STORM_WARDEN -> applyStormWarden();
-                case SHADOW_SUMMONER -> applyShadowSummoner();
-                case SUPPORT -> applySupport();
-                default -> applyPyromancer();
-            }
-        }
-
         if (this.getWorld().isClient()) {
             setupAnimationStates();
         }
@@ -593,44 +778,90 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         }
     }
 
+    private void coordinateArchetype() {
+        Box searchBox = this.getBoundingBox().expand(COORDINATION_RADIUS_XZ, COORDINATION_RADIUS_Y, COORDINATION_RADIUS_XZ);
+        List<EldritchLuminaryEntity> nearbyLuminaries = this.getWorld().getEntitiesByClass(
+                EldritchLuminaryEntity.class, searchBox, LivingEntity::isAlive
+        );
+
+        int groupSize = nearbyLuminaries.size();
+
+        long pyroCount = nearbyLuminaries.stream().filter(l -> l.getArchetype() == LuminaryArchetype.PYROMANCER).count();
+        long stormCount = nearbyLuminaries.stream().filter(l -> l.getArchetype() == LuminaryArchetype.STORM_WARDEN).count();
+        long shadowCount = nearbyLuminaries.stream().filter(l -> l.getArchetype() == LuminaryArchetype.SHADOW_SUMMONER).count();
+        long supportCount = nearbyLuminaries.stream().filter(l -> l.getArchetype() == LuminaryArchetype.SUPPORT).count();
+
+        int requiredSupports = LUMINARIES_PER_SUPPORT > 0 ? (groupSize / LUMINARIES_PER_SUPPORT) : 0;
+
+        LuminaryArchetype chosen;
+        if (supportCount < requiredSupports) {
+            chosen = LuminaryArchetype.SUPPORT;
+        } else {
+            long minCombat = Math.min(pyroCount, Math.min(stormCount, shadowCount));
+
+            List<LuminaryArchetype> deficientRoles = new ArrayList<>();
+            if (pyroCount == minCombat) deficientRoles.add(LuminaryArchetype.PYROMANCER);
+            if (stormCount == minCombat) deficientRoles.add(LuminaryArchetype.STORM_WARDEN);
+            if (shadowCount == minCombat) deficientRoles.add(LuminaryArchetype.SHADOW_SUMMONER);
+
+            chosen = deficientRoles.get(this.random.nextInt(deficientRoles.size()));
+        }
+
+        this.setArchetype(chosen);
+        this.setCoordinated(true);
+    }
+
+    private void rebuildSpellLoadout() {
+        this.addUniversalSpells();
+        switch (this.getArchetype()) {
+            case PYROMANCER -> applyPyromancer();
+            case STORM_WARDEN -> applyStormWarden();
+            case SHADOW_SUMMONER -> applyShadowSummoner();
+            case SUPPORT -> applySupport();
+            default -> applyPyromancer();
+        }
+    }
+
     private void applySupport() {
         this.addSpell(new Spell.InstancedSpell(ModSpells.POTION, GrabBag.fromMap(new HashMap<>() {{
             put("effect", "minecraft:regeneration");
             put("duration", 80);
-            put("cooldown", getSpellWaitAmount(140));
-            put("globalCooldown", 140);
-        }})), 0, 15, 50, -1, -1, -1, 4f);
+            put("cooldown", getSpellWaitAmount(120));
+            put("globalCooldown", 60);
+        }})), 0, 24, 65, -1, -1, -1, 4.5f);
+
         this.addSpell(
                 new Spell.InstancedSpell(
                         ModSpells.LUMINARY_EMPOWER,
                         GrabBag.fromMap(
                                 new HashMap<>() {{
-                                    put("radius", 18.0D);
-                                    put("duration", 140);
+                                    put("radius", 20.0D);
+                                    put("duration", 160);
                                     put("amplifier", 0);
                                     put("maxTargets", 4);
-                                    put("cooldown", getSpellWaitAmount(18));
-                                    put("globalCooldown", 80);
+                                    put("cooldown", getSpellWaitAmount(12));
+                                    put("globalCooldown", 45);
                                 }}
                         )
                 ),
-                0, 32, -1, -1, -1, -1, 3.0F
+                0, 36, -1, -1, -1, -1, 4.5F
         );
+
         this.addSpell(
                 new Spell.InstancedSpell(
                         ModSpells.TRIGGERED_POTION,
                         GrabBag.fromMap(
                                 new HashMap<>() {{
                                     put("effect", "minecraft:regeneration");
-                                    put("percentHealth", 0.65);
+                                    put("percentHealth", 0.70);
                                     put("duration", 180);
                                     put("amplifier", 1);
-                                    put("cooldown", getSpellWaitAmount(22));
-                                    put("globalCooldown", 50);
+                                    put("cooldown", getSpellWaitAmount(18));
+                                    put("globalCooldown", 40);
                                 }}
                         )
                 ),
-                0, 32, 75, -1, -1, -1, 3.0F
+                0, 36, 80, -1, -1, -1, 4.0F
         );
 
         this.addSpell(
@@ -641,7 +872,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                                     put("shootStrength", 2.0D);
                                     put("verticalMultiplier", 1.5D);
                                     put("cooldown", getSpellWaitAmount(4));
-                                    put("globalCooldown", 40);
+                                    put("globalCooldown", 35);
                                 }}
                         )
                 ),
@@ -654,7 +885,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                         GrabBag.fromMap(
                                 new HashMap<>() {{
                                     put("cooldown", getSpellWaitAmount(12));
-                                    put("globalCooldown", 90);
+                                    put("globalCooldown", 60);
                                 }}
                         )
                 ),
@@ -667,7 +898,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                         GrabBag.fromMap(
                                 new HashMap<>() {{
                                     put("cooldown", getSpellWaitAmount(8));
-                                    put("globalCooldown", 50);
+                                    put("globalCooldown", 40);
                                 }}
                         )
                 ),
@@ -679,160 +910,163 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         this.addSpell(new Spell.InstancedSpell(ModSpells.FIREBALL, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(1));
             put("level", 2);
-            put("globalCooldown", 40);
-        }})), 6, 32, -1, -1, -1, -1, 1.0f);
+            put("globalCooldown", 30);
+        }})), 0, 32, -1, -1, -1, -1, 1.8f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.FLAME_BURST, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(12));
-            put("globalCooldown", 160);
-        }})), 0, 10, -1, -1, -1, -1, 1.2f);
+            put("globalCooldown", 60);
+        }})), 0, 12, -1, -1, -1, -1, 1.5f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.BLAZE_STORM, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(15));
-        }})), 0, 12, -1, -1, -1, -1, 1.1f);
+            put("globalCooldown", 50);
+        }})), 0, 16, -1, -1, -1, -1, 1.4f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.FIRE_STORM, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(25));
-            put("globalCooldown", 80);
-        }})), 0, 15, -1, -1, -1, -1, 1.5f);
+            put("globalCooldown", 60);
+        }})), 0, 20, -1, -1, -1, -1, 1.6f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.DRAGONS_BREATH, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(12));
-            put("globalCooldown", 160);
-        }})), 0, 8, -1, -1, -1, -1, 2.0f);
+            put("globalCooldown", 60);
+        }})), 0, 12, -1, -1, -1, -1, 2.0f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.LOCALIZED_STORM_PUSH, GrabBag.fromMap(new HashMap<>() {{
             put("shootStrength", 2.0d);
             put("verticalMultiplier", 1.5d);
             put("cooldown", getSpellWaitAmount(3));
-            put("globalCooldown", 40);
-        }})), 0, 10, -1, -1, -1, -1, 1.4f);
+            put("globalCooldown", 35);
+        }})), 0, 10, -1, -1, -1, -1, 1.2f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.GEYSER_STEP, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(6));
-            put("globalCooldown", 50);
-        }})), 0, 12, -1, -1, -1, -1, 1.0f);
+            put("globalCooldown", 40);
+        }})), 0, 12, -1, -1, -1, -1, 0.6f);
     }
 
     private void applyStormWarden() {
         this.addSpell(new Spell.InstancedSpell(ModSpells.ICE_BLOCK, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(6));
-            put("globalCooldown", 70);
+            put("globalCooldown", 55);
         }})), 8, 24, -1, -1, -1, -1, 1.1f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.EARTH_SPIKE_LINE, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(4));
-            put("globalCooldown", 60);
-        }})), 4, 16, -1, -1, -1, -1, 1.0f);
+            put("globalCooldown", 45);
+        }})), 0, 18, -1, -1, -1, -1, 1.5f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.WIND_TORNADO, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(8));
-            put("globalCooldown", 80);
-        }})), 0, 12, -1, -1, -1, -1, 1.2f);
+            put("globalCooldown", 55);
+        }})), 0, 16, -1, -1, -1, -1, 1.4f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.LOCALIZED_STORM_PUSH, GrabBag.fromMap(new HashMap<>() {{
             put("shootStrength", 2.0d);
             put("verticalMultiplier", 1.5d);
             put("cooldown", getSpellWaitAmount(3));
-            put("globalCooldown", 40);
-        }})), 0, 10, -1, -1, -1, -1, 1.5f);
+            put("globalCooldown", 35);
+        }})), 0, 10, -1, -1, -1, -1, 1.3f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.LIGHTNING_STRIKE, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(10));
-            put("globalCooldown", 50);
-        }})), 0, 32, -1, -1, -1, -1, 1.3f);
+            put("globalCooldown", 45);
+        }})), 0, 32, -1, -1, -1, -1, 1.6f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.WATER_BLAST, GrabBag.fromMap(new HashMap<>() {{
             put("noGravity", true);
             put("cooldown", getSpellWaitAmount(5));
-            put("globalCooldown", 50);
-        }})), 6, 24, -1, -1, -1, -1, 1.0f);
+            put("globalCooldown", 40);
+        }})), 0, 24, -1, -1, -1, -1, 1.4f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.TEMPESTS_CALL, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(30));
-            put("globalCooldown", 130);
+            put("globalCooldown", 65);
         }})), 0, 32, -1, -1, -1, -1, 1.6f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.FROST_REFLEX, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(32));
             put("activeTicks", getSpellWaitAmount(24));
             put("globalCooldown", 30);
-        }})), 0, 32, -1, -1, 85, -1, 2.0f);
+        }})), 0, 32, -1, -1, 85, -1, 1.5f);
     }
 
     private void applyShadowSummoner() {
-        this.addUniversalSpells();
         this.addSpell(new Spell.InstancedSpell(ModSpells.ELDRITCH_TETHER, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(15));
             put("tetherRadius", 5.0d);
             put("globalCooldown", 30);
-        }})), 4, 32, -1, -1, -1, -1, 1.8f);
+        }})), 0, 32, -1, -1, -1, -1, 1.8f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.ABYSSAL_SHARDS, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(10));
             put("damage", 1.0d);
-            put("globalCooldown", 50);
+            put("globalCooldown", 40);
         }})), 0, 32, -1, -1, -1, -1, 2.0f);
+
         this.addSpell(new Spell.InstancedSpell(ModSpells.RAISE_UNDEAD_INSTANT, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(15));
-            put("globalCooldown", 60);
-        }})), 0, 32, -1, -1, -1, -1, 1.8f);
+            put("globalCooldown", 50);
+        }})), 0, 32, -1, -1, -1, -1, 1.5f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.SHULKER_BULLET, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(3));
-            put("globalCooldown", 20);
-        }})), 8, 48, -1, -1, -1, -1, 1.2f);
+            put("globalCooldown", 25);
+        }})), 0, 48, -1, -1, -1, -1, 1.6f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.LIFE_STEAL, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(8));
-            put("globalCooldown", 40);
+            put("globalCooldown", 35);
         }})), 0, 20, 80, -1, -1, -1, 1.6f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.SHADOW_STEP, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(5));
             put("globalCooldown", 30);
-        }})), 0, 16, -1, -1, -1, -1, 1.5f);
+        }})), 0, 16, -1, -1, -1, -1, 1.2f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.PURGE_BOLT, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(4));
             put("globalCooldown", 30);
-        }})), 4, 32, -1, -1, -1, -1, 1.1f);
+        }})), 0, 32, -1, -1, -1, -1, 1.2f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.CREEPER_WALL_EXPLOSIVE_TRAP, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(12));
-            put("globalCooldown", 80);
-        }})), 0, 15, -1, -1, -1, -1, 1.5f);
+            put("globalCooldown", 55);
+        }})), 0, 18, -1, -1, -1, -1, 1.5f);
     }
 
     private void addUniversalSpells() {
         this.addSpell(new Spell.InstancedSpell(ModSpells.ELDRITCH_ILLUSION, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(20));
-            put("globalCooldown", 60);
+            put("globalCooldown", 50);
         }})), 0, 32, -1, -1, -1, -1, 0.8f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.PURGE_BOLT, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(5));
             put("globalCooldown", 20);
         }})), 0, 64, -1, -1, -1, -1, 0f);
+
         this.addSpell(new Spell.InstancedSpell(ModSpells.DISSOLUTION, GrabBag.fromMap(new HashMap<>() {{
             put("cooldown", getSpellWaitAmount(5));
             put("globalCooldown", 20);
         }})), 0, 64, -1, -1, -1, -1, 0.0f);
+
         this.addSpell(new Spell.InstancedSpell(ModSpells.TRIGGERED_POTION, GrabBag.fromMap(new HashMap<>() {{
             put("effect", "minecraft:regeneration");
             put("percentHealth", 0.5);
             put("duration", 200);
             put("amplifier", 1);
             put("cooldown", getSpellWaitAmount(40));
-            put("globalCooldown", 40);
+            put("globalCooldown", 35);
         }})), 0, 48, 50, -1, -1, -1, 2.0f);
 
         this.addSpell(new Spell.InstancedSpell(ModSpells.POTION, GrabBag.fromMap(new HashMap<>() {{
             put("effect", "minecraft:invisibility");
             put("duration", 200);
             put("cooldown", getSpellWaitAmount(30));
-            put("globalCooldown", 40);
-        }})), 0, 15, 35, -1, -1, -1, 1.5f);
+            put("globalCooldown", 35);
+        }})), 0, 15, 35, -1, -1, -1, 1.2f);
     }
 
     private int getSpellWaitAmount(int amount) {
@@ -857,8 +1091,8 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             return;
         }
 
-        setGlobalCastDelay(args.getInt("globalCooldown", 0));
         forceLookAtTarget();
+        setGlobalCastDelay(Math.max(15, args.getInt("globalCooldown", 25)));
 
         Vec3d origin = this.getPos().add(0.0D, this.getStandingEyeHeight(), 0.0D);
         Vec3d direction;
@@ -870,7 +1104,11 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
                     ? difference.normalize()
                     : this.getRotationVector();
         } else {
-            direction = this.getRotationVector();
+            Vec3d targetCenter = target.getPos().add(0.0D, target.getStandingEyeHeight() * 0.55D, 0.0D);
+            Vec3d difference = targetCenter.subtract(origin);
+            direction = difference.lengthSquared() > 0.0001D
+                    ? difference.normalize()
+                    : this.getRotationVector();
         }
 
         Spell.SpellContext ctx = new Spell.SpellContext(
@@ -894,7 +1132,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
             return;
         }
 
-        setGlobalCastDelay(args.getInt("globalCooldown", 0));
+        setGlobalCastDelay(Math.max(15, args.getInt("globalCooldown", 25)));
 
         Vec3d origin = this.getPos().add(0.0D, this.getStandingEyeHeight(), 0.0D);
         Vec3d direction = this.getRotationVector();
@@ -1128,16 +1366,17 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
 
     public void setGlobalCastDelay(int ticks) {
         float healthPercent = this.getHealth() / this.getMaxHealth();
-        int finalTicks = ticks;
+        int finalTicks = Math.max(0, ticks);
 
         if (healthPercent < 0.6f) {
-            finalTicks = Math.round(ticks * 0.75f);
+            finalTicks = Math.round(finalTicks * 0.8f);
         }
 
         if (brain != null) {
             finalTicks = Math.round(finalTicks * brain.getCastDelayScale());
         }
 
+        finalTicks = Math.min(MAX_GLOBAL_CAST_DELAY, finalTicks);
         this.dataTracker.set(GLOBAL_CAST_DELAY, finalTicks);
     }
 
@@ -1373,6 +1612,10 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         nbt.putInt("IllusionTime", this.dataTracker.get(ILLUSION_TIME));
         nbt.putInt("GlobalCastDelay", this.dataTracker.get(GLOBAL_CAST_DELAY));
         nbt.putBoolean("Coordinated", this.dataTracker.get(COORDINATED));
+        nbt.putInt("RecentPlayerHitTicks", this.recentPlayerHitTicks);
+        if (this.lastPlayerAttackerUuid != null) {
+            nbt.putUuid("LastPlayerAttacker", this.lastPlayerAttackerUuid);
+        }
     }
 
     @Override
@@ -1404,6 +1647,12 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         }
         if (nbt.contains("Coordinated")) {
             this.dataTracker.set(COORDINATED, nbt.getBoolean("Coordinated"));
+        }
+        if (nbt.contains("RecentPlayerHitTicks")) {
+            this.recentPlayerHitTicks = nbt.getInt("RecentPlayerHitTicks");
+        }
+        if (nbt.containsUuid("LastPlayerAttacker")) {
+            this.lastPlayerAttackerUuid = nbt.getUuid("LastPlayerAttacker");
         }
     }
 }

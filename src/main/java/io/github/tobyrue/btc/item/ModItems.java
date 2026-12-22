@@ -184,6 +184,14 @@ public class ModItems {
             new SpawnEggItem(ModEntities.TUFF_GOLEM, 0x636C6D, 0xC6881B, new Item.Settings()),
             "tuff_golem_spawn_egg"
     );
+    public static final Item KEY_GOLEM_SPAWN_EGG = register(
+            new SpawnEggItem(ModEntities.KEY_GOLEM, 0xFFAB00, 0xFF9C00, new Item.Settings()),
+            "key_golem_spawn_egg"
+    );
+    public static final Item HUGGER_SPAWN_EGG = register(
+            new SpawnEggItem(ModEntities.HUGGER_ENTITY, 0xF48686, 0xF29696, new Item.Settings()),
+            "hugger_spawn_egg"
+    );
     public static final Item WATER_BLAST = register(
             new WaterBlastItem(new Item.Settings().rarity(Rarity.UNCOMMON)),
             "water_blast"

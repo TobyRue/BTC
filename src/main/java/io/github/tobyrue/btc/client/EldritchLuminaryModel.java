@@ -157,6 +157,22 @@ public class EldritchLuminaryModel<T extends EldritchLuminaryEntity> extends Sin
 		} else {
 			this.animateMovement(LuminaryAnimations.LUMINARY_WALK, limbSwing, limbSwingAmount, 2f, 2.5f);
 		}
+		if (entity.isDeparting()) {
+			int rem = entity.getDepartureTicksRemaining();
+			float progress = MathHelper.clamp(
+					(EldritchLuminaryEntity.MAX_DEPARTURE_TICKS - rem) / (float) EldritchLuminaryEntity.MAX_DEPARTURE_TICKS,
+					0.0F,
+					1.0F
+			);
+			this.root.pivotY = 24.0F - (progress * 10.0F);
+			this.root.pitch = -0.18F * progress;
+			float scale = Math.max(0.05F, 1.0F - (progress * 0.85F));
+			this.root.xScale = scale;
+			this.root.yScale = scale;
+			this.root.zScale = scale;
+			this.right_arm.pitch = -0.9F * progress;
+			this.left_arm.pitch = -0.9F * progress;
+		}
 	}
 
 	private void setHeadAngles(float headYaw, float headPitch) {
