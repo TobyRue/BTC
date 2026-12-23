@@ -10,10 +10,16 @@ import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.ai.pathing.EntityNavigation;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.mob.*;
+import net.minecraft.entity.passive.CatEntity;
+import net.minecraft.entity.passive.HorseEntity;
+import net.minecraft.entity.passive.OcelotEntity;
+import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.util.math.BlockPos;
@@ -60,10 +66,15 @@ public class HuggerEntity extends HostileEntity {
         ), List.of(KeyGolemEntity.class), entity -> false, this::isValidTargetCandidate));
         this.goalSelector.add(2, new ControlMountGoal(this, CONTROLLABLE_CLASSES));
         this.goalSelector.add(3, new PounceAndRideGoal(this, 0.6F, CONTROLLABLE_CLASSES));
+
+        this.goalSelector.add(3, new FleeEntityGoal<>(this, OcelotEntity.class, 6.0F, (double)1.0F, 1.2));
+        this.goalSelector.add(3, new FleeEntityGoal<>(this, CatEntity.class, 6.0F, (double)1.0F, 1.2));
+
         this.goalSelector.add(4, new TemptGoal(this, 1.3D, Ingredient.ofItems(ModItems.TRIAL_JERKY), false));
 
         this.goalSelector.add(6, new LurkAboveGoal(this, this.lurkerNavigation, 1.0D, 10, 6, 40));
     }
+
 
     public boolean isControllableTarget(LivingEntity entity) {
         if (entity == null) {
@@ -83,6 +94,10 @@ public class HuggerEntity extends HostileEntity {
                 || entity == this.getVehicle()
                 || !entity.getPassengerList().isEmpty()
                 || !entity.isAlive()) {
+            return false;
+        }
+
+        if (entity instanceof TameableEntity || entity instanceof OcelotEntity) {
             return false;
         }
 
@@ -174,6 +189,14 @@ public class HuggerEntity extends HostileEntity {
                 .add(EntityAttributes.GENERIC_STEP_HEIGHT, 1)
                 .add(EntityAttributes.GENERIC_WATER_MOVEMENT_EFFICIENCY, 1)
                 .add(EntityAttributes.GENERIC_ATTACK_SPEED, 0.75f);
+    }
+
+    @Override
+    public boolean damage(DamageSource source, float amount) {
+        if (source.isOf(DamageTypes.FALL)) {
+            return super.damage(source, amount*0.25f);
+        }
+        return super.damage(source, amount);
     }
 
     @Override

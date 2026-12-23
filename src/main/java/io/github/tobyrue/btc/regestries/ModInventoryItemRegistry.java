@@ -27,6 +27,7 @@ public class ModInventoryItemRegistry {
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> {
             content.addAfter(Items.CALCITE, ModBlocks.SALTY_CALCITE, ModBlocks.SALT_BLOCK, ModBlocks.SALT_BUD, ModBlocks.SALT_CRYSTAL, ModBlocks.SALT_CLUSTER);
+            content.addAfter(Blocks.SCULK_SENSOR, ModBlocks.GLOOM, ModBlocks.GLOOM_VEIN, ModBlocks.GLOOMSHROOM);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.OPERATOR).register(content -> {

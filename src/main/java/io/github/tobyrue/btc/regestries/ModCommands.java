@@ -6,10 +6,7 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import io.github.tobyrue.btc.BTC;
 import io.github.tobyrue.btc.client.screen.SpellScreenInventoryHandler;
-import io.github.tobyrue.btc.commands.ApplyRandomNameCommand;
-import io.github.tobyrue.btc.commands.SetStatusEffectCommand;
-import io.github.tobyrue.btc.commands.TellTranslatedCommand;
-import io.github.tobyrue.btc.commands.WrenchCommand;
+import io.github.tobyrue.btc.commands.*;
 import io.github.tobyrue.btc.player_data.PlayerSpellData;
 import io.github.tobyrue.btc.player_data.SpellPersistentState;
 import io.github.tobyrue.btc.spell.*;
@@ -58,11 +55,17 @@ public class ModCommands {
             WrenchCommand.register(dispatcher);
             TellTranslatedCommand.register(dispatcher);
             ApplyRandomNameCommand.register(dispatcher);
+            IfRandomCommand.register(dispatcher);
         });
         ArgumentTypeRegistry.registerArgumentType(
                 BTC.identifierOf("spell"),
                 SpellArgumentType.class,
                 ConstantArgumentSerializer.of(SpellArgumentType::new)
+        );
+        ArgumentTypeRegistry.registerArgumentType(
+                BTC.identifierOf("function_or_list"),
+                FunctionOrListArgumentType.class,
+                ConstantArgumentSerializer.of(context -> FunctionOrListArgumentType.functionOrList())
         );
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
                     literal("selectspell")

@@ -520,6 +520,29 @@ public class ModBlocks {
             "hugger_egg",
             true
     );
+    public static final Block GLOOM = register(
+            new Block(AbstractBlock.Settings.copy(Blocks.SCULK).mapColor(MapColor.PINK).sounds(BlockSoundGroup.SLIME)),
+            "gloom",
+            true
+    );
+    public static final Block GLOOM_VEIN = register(
+            new GloomVeinBlock(AbstractBlock.Settings.copy(Blocks.SCULK_VEIN).mapColor(MapColor.PINK).sounds(BlockSoundGroup.SLIME)),
+            "gloom_vein",
+            true
+    );
+
+    public static final Block GLOOMSHROOM = register(
+            new SimpleMushroomBlock(AbstractBlock.Settings.copy(Blocks.BROWN_MUSHROOM).mapColor(MapColor.PINK).sounds(BlockSoundGroup.SLIME)),
+            "gloomshroom",
+            true
+    );
+    public static final Block POTTED_GLOOMSHROOM = register(
+            createFlowerPotBlock(GLOOMSHROOM),
+            "potted_gloomshroom",
+            false
+    );
+
+
 
     public static final Block DUNGEON_FLAME = register(
             new DungeonFlameBlock(AbstractBlock.Settings.create().mapColor(MapColor.STONE_GRAY).requiresTool().strength(4.5F, 6.0F).sounds(BlockSoundGroup.POLISHED_DEEPSLATE).emissiveLighting((state, blockView, pos) -> DungeonFlameBlock.getLuminance(state) > 0).luminance(DungeonFlameBlock::getLuminance), new DungeonFlameBlock.Config() {
@@ -833,5 +856,10 @@ public class ModBlocks {
         Registries.BLOCK.addAlias(BTC.identifierOf("fan"), BTC.identifierOf("waxed_copper_fan"));
         Registries.ITEM.addAlias(BTC.identifierOf("fan"), BTC.identifierOf("waxed_copper_fan"));
         Registries.ITEM.addAlias(BTC.identifierOf("key_dispenser"), BTC.identifierOf("item_pedestal"));
+    }
+
+
+    public static Block createFlowerPotBlock(Block flower) {
+        return new FlowerPotBlock(flower, AbstractBlock.Settings.create().breakInstantly().nonOpaque().pistonBehavior(PistonBehavior.DESTROY));
     }
 }

@@ -87,6 +87,10 @@
   "block.btc.fpga_wire": "FPGA",
   "block.btc.fpga_wire.set_face": "Set Face '%s' to '%s'",
   "block.btc.hugger_egg": "Hugger Egg",
+  "block.btc.gloom": "Gloom",
+  "block.btc.gloom_vein": "Gloom Vein",
+  "block.btc.gloomshroom": "Gloomshroom",
+  "block.btc.potted_gloomshroom": "Potted Gloomshroom",
 
   "container.btc.spell_inventory": "Spell Inventory",
   "hud.btc.cancel.crouch": "Crouch",

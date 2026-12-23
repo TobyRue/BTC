@@ -110,7 +110,7 @@ public class LuminaryEmpowerSpell extends Spell {
 
 
             if (ally.getHealth()
-                    < ally.getMaxHealth() * 0.65F) {
+                    < ally.getMaxHealth() * 0.75F) {
 
                 ally.addStatusEffect(
                         new StatusEffectInstance(
