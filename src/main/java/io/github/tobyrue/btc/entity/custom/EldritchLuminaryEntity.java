@@ -350,7 +350,7 @@ public class EldritchLuminaryEntity extends HostileEntity implements Angerable, 
         }
 
         departedByPlayer = true;
-        this.setHealth(0.0F);
+        this.setHealth(1.0F);
         this.activeCastingSpell = null;
         this.setCastTime(0);
         this.setSpellEmpty();
