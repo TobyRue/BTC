@@ -1,6 +1,5 @@
-package io.github.tobyrue.btc;
+package io.github.tobyrue.btc.util;
 
-import io.github.tobyrue.btc.util.AdvancementUtils;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
 

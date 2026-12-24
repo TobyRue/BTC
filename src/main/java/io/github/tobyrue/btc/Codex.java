@@ -1,6 +1,6 @@
 package io.github.tobyrue.btc;
 
-import io.github.tobyrue.btc.item.ModItems;
+import io.github.tobyrue.btc.util.AdvancementParser;
 import io.github.tobyrue.xml.*;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.entity.EntityType;
@@ -9,7 +9,6 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.ClickEvent;
 import net.minecraft.text.HoverEvent;
 import net.minecraft.text.MutableText;
-import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 

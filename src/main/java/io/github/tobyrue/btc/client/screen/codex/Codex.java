@@ -1,8 +1,7 @@
 package io.github.tobyrue.btc.client.screen.codex;
 
 import com.mojang.brigadier.StringReader;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import io.github.tobyrue.btc.AdvancementParser;
+import io.github.tobyrue.btc.util.AdvancementParser;
 import io.github.tobyrue.btc.client.screen.codex.style.Color;
 import io.github.tobyrue.btc.client.screen.codex.style.Margins;
 import io.github.tobyrue.btc.client.screen.codex.style.UnitValue;
