@@ -135,6 +135,9 @@ public class ModItems {
     public static final Item COPPER_WRENCH = register(new WrenchItem(new Item.Settings().maxCount(1).rarity(Rarity.COMMON).component(ModComponents.WRENCH_TYPE, WrenchType.ROTATE).component(ModComponents.WRENCH_SUBTYPE, WrenchType.WireSubtype.CONNECTION).component(ModComponents.WRENCH_CONNECTION, "null").component(ModComponents.WRENCH_OPERATOR, "null").component(ModComponents.WRENCH_DELAY, -1)),
             "copper_wrench"
     );
+    public static final Item KILL_STICK = register(new KillStickItem(new Item.Settings().maxCount(1).rarity(Rarity.COMMON)),
+            "kill_stick"
+    );
 //    public static final Item IRON_WRENCH = register(new IronWrenchItem(new Item.Settings().maxCount(1).rarity(Rarity.COMMON)),
 //        "iron_wrench"
 //    );

@@ -162,7 +162,7 @@ public class FPGABlockEntity extends BlockEntity implements BlockEntityTicker<FP
                            if (args.size() < 1 || args.size() > 3) {
                                throw new ScriptException("Function 'sl' expects one to three arguments, got %d", args.size());
                            }
-                           if (!(args.get(0) instanceof BitString)) {
+                           if (!(args.get(0) instanceof Expression)) {
                                throw new ScriptException("Function 'sl' expected first argument of type bitstring");
                            }
                            if (args.size() > 1) {
@@ -175,7 +175,7 @@ public class FPGABlockEntity extends BlockEntity implements BlockEntityTicker<FP
                                    throw new ScriptException("Function 'sl' expected optional third argument of \"c\", \"s\", \"0\", \"1\"");
                                }
                            }
-                           return ((BitString) args.get(0)).size();
+                           return ((Expression) args.get(0)).size();
                         },  (script, ctx, args) -> {
                             BitString value = ((Expression) args.get(0)).evaluate(ctx);
                             if (value.size() == 0) {
@@ -207,6 +207,55 @@ public class FPGABlockEntity extends BlockEntity implements BlockEntityTicker<FP
                             }
                             return value;
                         }),
+                        new ScriptFunction("sr", (script, args) -> {
+                            if (args.size() < 1 || args.size() > 3) {
+                                throw new ScriptException("Function 'sr' expects one to three arguments, got %d", args.size());
+                            }
+                            if (!(args.get(0) instanceof Expression)) {
+                                throw new ScriptException("Function 'sr' expected first argument of type bitstring");
+                            }
+                            if (args.size() > 1) {
+                                if (!(args.get(1) instanceof Integer)) {
+                                    throw new ScriptException("Function 'sr' expected optional second argument of type integer");
+                                }
+                            }
+                            if (args.size() > 2) {
+                                if (!(args.get(2) instanceof String s && s.length() == 1 && "cs10".contains(s))) {
+                                    throw new ScriptException("Function 'sr' expected optional third argument of \"c\", \"s\", \"0\", \"1\"");
+                                }
+                            }
+                            return ((Expression) args.get(0)).size();
+                        },  (script, ctx, args) -> {
+                            BitString value = ((Expression) args.get(0)).evaluate(ctx);
+                            if (value.size() == 0) {
+                                return value;
+                            }
+
+                            final int steps = args.size() > 1 ? ((Integer) args.get(1)) : 1;
+                            final String mode = args.size() > 2 ? ((String) args.get(2)) : "c";
+
+                            for (int step = 0; step < steps; step++) {
+                                final boolean fill = switch (mode) {
+                                    case "c" -> value.get(0);
+                                    case "s" -> value.get(value.size() - 1);
+                                    case "0" -> false;
+                                    case "1" -> true;
+                                    default -> throw new IllegalStateException("Unexpected value: " + mode);
+                                };
+
+                                final BitString result = new BitString(value.size());
+                                if (fill) {
+                                    result.set(result.size() - 1);
+                                }
+                                for (int i = result.size() - 2; i >= 0; i--) {
+                                    if (value.get(i + 1)) {
+                                        result.set(i);
+                                    }
+                                }
+                                value = result;
+                            }
+                            return value;
+                        }),
                         new ScriptFunction("excc", (script, args) -> {
                             if (args.size() == 1 && args.getFirst() instanceof String) {
                                 return 0;
@@ -223,9 +272,7 @@ public class FPGABlockEntity extends BlockEntity implements BlockEntityTicker<FP
                                         for (Map.Entry<Direction, String> entry : faces.entrySet()) {
                                             Direction dir = entry.getKey();
                                             if (entry.getValue().equals(stateName)) {
-                                                System.out.println("Dir: " + dir);
                                                 float yaw = dir.asRotation();
-                                                System.out.println("Yaw: " + yaw);
 
                                                 if (this.getWorld() instanceof ServerWorld serverWorld) {
                                                     ServerCommandSource source = serverWorld.getServer().getCommandSource()

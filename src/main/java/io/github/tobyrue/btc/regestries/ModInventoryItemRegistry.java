@@ -33,6 +33,7 @@ public class ModInventoryItemRegistry {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.OPERATOR).register(content -> {
             content.addAfter(Items.STRUCTURE_BLOCK, ModBlocks.STRUCTURE_CORE);
             content.addAfter(Items.LIGHT, ModItems.SPELLSTONE);
+            content.addAfter(Items.DEBUG_STICK, ModItems.KILL_STICK);
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK).register(content -> {
             content.addAfter(Items.DRIED_KELP, ModItems.RAW_MEAT_CLUB, ModItems.COOKED_MEAT_CLUB);

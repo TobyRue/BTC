@@ -7,6 +7,7 @@ import io.github.tobyrue.btc.client.HuggerEntityRenderer;
 import io.github.tobyrue.btc.config.BTCConfig;
 import io.github.tobyrue.btc.entity.ModEntities;
 import io.github.tobyrue.btc.entity.custom.*;
+import io.github.tobyrue.btc.item.HeroicSwordItem;
 import io.github.tobyrue.btc.item.ModItems;
 import io.github.tobyrue.btc.packets.ModPackets;
 import io.github.tobyrue.btc.processors.ModStructureProcessors;
@@ -17,6 +18,7 @@ import io.github.tobyrue.btc.util.UnlockScrollManager;
 import io.github.tobyrue.btc.worldgen.GenMaker;
 import io.github.tobyrue.btc.worldgen.biome.ModOverworldRegion;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -31,6 +33,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Tameable;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.passive.TameableEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.*;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.particle.ParticleTypes;
@@ -41,6 +44,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.server.command.RideCommand;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.property.Properties;
@@ -203,6 +207,14 @@ public class BTC implements ModInitializer, TerraBlenderApi {
                 }
             }
             return ActionResult.PASS;
+        });
+
+        AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+             if (player.isCreativeLevelTwoOp() && player.getStackInHand(hand).isOf(ModItems.KILL_STICK) && !(entity instanceof PlayerEntity) && world instanceof ServerWorld serverWorld) {
+                 entity.discard();
+                 return ActionResult.SUCCESS;
+             }
+             return ActionResult.PASS;
         });
 
         UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
