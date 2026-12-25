@@ -1,9 +1,11 @@
 package io.github.tobyrue.btc.wires.circuit;
 
+import io.github.sianabeeblebrox.rhdl.BitString;
 import io.github.tobyrue.btc.block.entities.ModBlockEntities;
 import io.github.tobyrue.btc.block.entities.ModBlockEntityProvider;
 import io.github.tobyrue.btc.block.entities.ModTickBlockEntityProvider;
 import io.github.tobyrue.btc.wires.IDungeonWire;
+import io.github.tobyrue.btc.wires.IExtraDataDungeonWire;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.player.PlayerEntity;
@@ -22,7 +24,7 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class FPGABlock extends Block implements ModBlockEntityProvider<FPGABlockEntity>, ModTickBlockEntityProvider<FPGABlockEntity>, IDungeonWire /*, , IWireConnectionHelper*/ {
+public class FPGABlock extends Block implements ModBlockEntityProvider<FPGABlockEntity>, ModTickBlockEntityProvider<FPGABlockEntity>, IDungeonWire, IExtraDataDungeonWire /*, , IWireConnectionHelper*/ {
     public static final DirectionProperty FACING = HorizontalFacingBlock.FACING;
     public static final EnumProperty<BlockMirror> MIRRORED = EnumProperty.of("mirrored", BlockMirror.class);
 
@@ -104,6 +106,14 @@ public class FPGABlock extends Block implements ModBlockEntityProvider<FPGABlock
             return fpgaBlockEntity.isEmittingDungeonWirePower(state, world, pos, face);
         }
         return false;
+    }
+
+    @Override
+    public BitString getExtraDataPower(BlockState state, World world, BlockPos pos, Direction face) {
+        if (world.getBlockEntity(pos) instanceof FPGABlockEntity fpgaBlockEntity) {
+            return fpgaBlockEntity.getExtraDataPower(state, world, pos, face);
+        }
+        return BitString.zero();
     }
 
     /*@Override

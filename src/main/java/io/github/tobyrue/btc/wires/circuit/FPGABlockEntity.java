@@ -5,6 +5,7 @@ import io.github.sianabeeblebrox.rhdl.*;
 import io.github.tobyrue.btc.block.MobDetectorBlock;
 import io.github.tobyrue.btc.block.entities.ModBlockEntities;
 import io.github.tobyrue.btc.wires.IDungeonWire;
+import io.github.tobyrue.btc.wires.IExtraDataDungeonWire;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.CommandBlock;
@@ -40,7 +41,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class FPGABlockEntity extends BlockEntity implements BlockEntityTicker<FPGABlockEntity>, IDungeonWire /* , IWireConnectionHelper */ {
+public class FPGABlockEntity extends BlockEntity implements BlockEntityTicker<FPGABlockEntity>, IDungeonWire, IExtraDataDungeonWire /* , IWireConnectionHelper */ {
 
     public static final Codec<BitString> BIT_STRING_CODEC =
             Codec.STRING.xmap(
@@ -458,9 +459,13 @@ public class FPGABlockEntity extends BlockEntity implements BlockEntityTicker<FP
                     BitString newValue;
                     if (valueState.size() == 1) {
                         newValue = IDungeonWire.isReceivingDungeonWirePower(state, world, pos, direction) ? BitString.one() : BitString.zero();
-                    } else {
+                    } else if (valueState.size() == 4 && !getBitString(world.getEmittedRedstonePower(pos.offset(direction), direction.getOpposite())).isEmpty()) {
                         int power = world.getEmittedRedstonePower(pos.offset(direction), direction.getOpposite());
                         newValue = getBitString(power);
+                    } else if (valueState.size() == IExtraDataDungeonWire.getReceivingExtraDataPower(state, world, pos, direction).size()) {
+                        newValue = IExtraDataDungeonWire.getReceivingExtraDataPower(state, world, pos, direction);
+                    } else {
+                        newValue = BitString.zero(valueState.size());
                     }
 
                     if (!valueState.get().equals(newValue)) {
@@ -500,6 +505,16 @@ public class FPGABlockEntity extends BlockEntity implements BlockEntityTicker<FP
             }
         }
         return false;
+    }
+
+    @Override
+    public BitString getExtraDataPower(BlockState state, World world, BlockPos pos, Direction face) {
+        if (this.script != null && !world.isClient) {
+            if (getFaceType(face) == State.Type.OUT && getState(face) instanceof State.ValueBackedState valueState) {
+                return valueState.get();
+            }
+        }
+        return BitString.zero();
     }
 
     protected int getWeakRedstonePower(BlockState state, BlockView world, BlockPos pos, Direction face) {
@@ -619,6 +634,7 @@ public class FPGABlockEntity extends BlockEntity implements BlockEntityTicker<FP
     public void setFaceIndex(Direction dir, Integer index) {
         this.perFaceIndex.put(dir, index);
     }
+
 
 
     /*@Override public boolean isEmittingDungeonWirePower(BlockState state, World world, BlockPos pos, Direction face) { return false; }
