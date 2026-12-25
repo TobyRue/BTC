@@ -13,6 +13,7 @@ import net.minecraft.util.Identifier;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
@@ -23,32 +24,35 @@ public abstract class ItemRendererMixin {
     @Final
     private ItemModels models;
 
-    @Shadow
-    public abstract ItemModels getModels();
+    @Unique
+    private boolean btc$isHandheld(ModelTransformationMode mode) {
+        return mode.isFirstPerson()
+                || mode == ModelTransformationMode.THIRD_PERSON_LEFT_HAND
+                || mode == ModelTransformationMode.THIRD_PERSON_RIGHT_HAND;
+    }
 
-    @ModifyVariable(
-            method = "renderItem(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/json/ModelTransformationMode;ZLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;IILnet/minecraft/client/render/model/BakedModel;)V",
-            at = @At(value = "HEAD"),
-            argsOnly = true
-    )
-    public BakedModel renderItem(BakedModel bakedModel, @Local(argsOnly = true) ItemStack stack, @Local(argsOnly = true) ModelTransformationMode renderMode) {
-        if (stack.getItem() == ModItems.SPELL_BOOK && (renderMode == ModelTransformationMode.GUI || renderMode == ModelTransformationMode.GROUND || renderMode == ModelTransformationMode.FIXED)) {
-            return getModels().getModelManager().getModel(ModelIdentifier.ofInventoryVariant(Identifier.of(BTC.MOD_ID, "spell_book_item")));
-        }
-
-        return bakedModel;
+    @Unique
+    private BakedModel btc$getModel(String path) {
+        return this.models.getModelManager()
+                .getModel(ModelIdentifier.ofInventoryVariant(Identifier.of(BTC.MOD_ID, path)));
     }
 
     @ModifyVariable(
-            method = "getModel",
-            at = @At(value = "STORE"),
-            ordinal = 1
+            method = "renderItem(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/json/ModelTransformationMode;ZLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;IILnet/minecraft/client/render/model/BakedModel;)V",
+            at = @At("HEAD"),
+            argsOnly = true
     )
-    public BakedModel getHeldItemModelMixin(BakedModel bakedModel, @Local(argsOnly = true) ItemStack stack) {
-        if (stack.getItem() == ModItems.SPELL_BOOK) {
-            return this.models.getModelManager().getModel(ModelIdentifier.ofInventoryVariant(Identifier.of(BTC.MOD_ID, "spell_book")));
+    private BakedModel btc$swapModelByMode(
+            BakedModel bakedModel,
+            @Local(argsOnly = true) ItemStack stack,
+            @Local(argsOnly = true) ModelTransformationMode renderMode
+    ) {
+        if (!stack.isOf(ModItems.SPELL_BOOK)) {
+            return bakedModel;
         }
 
-        return bakedModel;
+        String targetModel = btc$isHandheld(renderMode) ? "spell_book" : "spell_book_item";
+        BakedModel replacement = btc$getModel(targetModel);
+        return replacement != null ? replacement : bakedModel;
     }
 }

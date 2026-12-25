@@ -7,6 +7,8 @@ import io.github.tobyrue.btc.regestries.ModInventoryItemRegistry;
 import io.github.tobyrue.btc.wires.IDungeonWire;
 import net.minecraft.block.*;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.fluid.FluidState;
+import net.minecraft.fluid.Fluids;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
@@ -27,6 +29,8 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldAccess;
+import net.minecraft.world.WorldView;
 import net.minecraft.world.event.GameEvent;
 import net.minecraft.world.explosion.Explosion;
 import org.jetbrains.annotations.Nullable;
@@ -34,10 +38,10 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Random;
 import java.util.function.BiConsumer;
 
-public class DungeonButtonBlock extends FacingBlock implements IDungeonWire {
+public class DungeonButtonBlock extends FacingBlock implements IDungeonWire, Waterloggable {
     public static final BooleanProperty POWERED = Properties.POWERED;
     public static final DirectionProperty FACING = Properties.FACING;
-
+    public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
 
     private static final VoxelShape DOWN_SHAPE = VoxelShapes.union(createCuboidShape(4, 0, 4, 12, 1, 12), createCuboidShape(5, 1, 5, 11, 2, 11));
     private static final VoxelShape DOWN_PRESSED = VoxelShapes.union(createCuboidShape(4, 0, 4, 12, 1, 12), createCuboidShape(5, 1, 5, 11, 1.5, 11));
@@ -68,27 +72,58 @@ public class DungeonButtonBlock extends FacingBlock implements IDungeonWire {
         super(settings.sounds(blockSetType.soundType()));
         this.blockSetType = blockSetType;
         this.pressTicks = pressTicks;
-        this.setDefaultState(this.stateManager.getDefaultState().with(FACING, Direction.NORTH).with(POWERED, false));
+        this.setDefaultState(this.stateManager.getDefaultState().with(FACING, Direction.NORTH).with(POWERED, false).with(WATERLOGGED, false));
+    }
+
+    @Override
+    protected boolean canPlaceAt(BlockState state, WorldView world, BlockPos pos) {
+        Direction direction = state.get(FACING);
+        BlockPos blockPos = pos.offset(direction);
+        return world.getBlockState(blockPos).isSideSolidFullSquare(world, blockPos, direction);
     }
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(FACING, POWERED);
+        builder.add(FACING, POWERED, WATERLOGGED);
+    }
+
+    @Override
+    protected FluidState getFluidState(BlockState state) {
+        return state.get(WATERLOGGED) ? Fluids.WATER.getStill(false) : super.getFluidState(state);
     }
 
     @Nullable
     @Override
     public BlockState getPlacementState(ItemPlacementContext ctx) {
+        WorldAccess worldAccess = ctx.getWorld();
+        BlockPos blockPos = ctx.getBlockPos();
+        FluidState fluidState = worldAccess.getFluidState(blockPos);
+        boolean isWater = fluidState.getFluid() == Fluids.WATER || fluidState.getFluid() == Fluids.FLOWING_WATER;
         return this.getDefaultState()
                 .with(POWERED, false)
-                .with(FACING, ctx.getSide().getAxis() == Direction.Axis.Y ? ctx.getSide().getOpposite() : ctx.getSide());
+                .with(FACING, ctx.getSide().getAxis() == Direction.Axis.Y ? ctx.getSide().getOpposite() : ctx.getSide())
+                .with(WATERLOGGED, isWater);
     }
 
-//    @Override
-//    protected void neighborUpdate(BlockState state, World world, BlockPos pos, Block sourceBlock, BlockPos sourcePos, boolean notify) {
-//        world.updateNeighborsAlways(pos, this);
-//        world.updateNeighborsAlways(pos.offset(state.get(FACING).getOpposite()), this);
-//    }
+    @Override
+    protected BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos) {
+        if (direction == state.get(FACING) && !state.canPlaceAt(world, pos)) {
+            return Blocks.AIR.getDefaultState();
+        }
+
+        FluidState currentFluidState = world.getFluidState(pos);
+        FluidState currentFluidStateUp = world.getFluidState(pos.up());
+        boolean isWaterlogged = state.get(WATERLOGGED);
+
+        if (!isWaterlogged && ((currentFluidState.getFluid() == Fluids.WATER || currentFluidState.getFluid() == Fluids.FLOWING_WATER) || (currentFluidStateUp.getFluid() == Fluids.WATER || currentFluidStateUp.getFluid() == Fluids.FLOWING_WATER))) {
+            state = state.with(WATERLOGGED, true);
+            world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+        } else if (isWaterlogged) {
+            world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+        }
+
+        return super.getStateForNeighborUpdate(state, direction, neighborState, world, pos, neighborPos);
+    }
 
     protected void onExploded(BlockState state, World world, BlockPos pos, Explosion explosion, BiConsumer<ItemStack, BlockPos> stackMerger) {
         if (explosion.canTriggerBlocks() && !state.get(POWERED)) {
@@ -97,16 +132,6 @@ public class DungeonButtonBlock extends FacingBlock implements IDungeonWire {
 
         super.onExploded(state, world, pos, explosion, stackMerger);
     }
-
-//    @Override
-//    protected void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
-//        if (!moved && !state.isOf(newState.getBlock())) {
-//            if (state.get(POWERED)) {
-//                this.updateNeighbors(state, world, pos);
-//            }
-//            super.onStateReplaced(state, world, pos, newState, moved);
-//        }
-//    }
 
     @Override
     protected VoxelShape getOutlineShape(BlockState state, net.minecraft.world.BlockView world, BlockPos pos, ShapeContext context) {
@@ -189,17 +214,17 @@ public class DungeonButtonBlock extends FacingBlock implements IDungeonWire {
 
     @Override
     protected int getWeakRedstonePower(BlockState state, net.minecraft.world.BlockView world, BlockPos pos, Direction direction) {
-        return state.get(POWERED) ? 15 : 0;
+        return 0;
     }
 
     @Override
     protected int getStrongRedstonePower(BlockState state, net.minecraft.world.BlockView world, BlockPos pos, Direction direction) {
-        return state.get(POWERED) && ((state.get(FACING).getAxis() == Direction.Axis.Y ? state.get(FACING) : state.get(FACING).getOpposite()) == direction.getOpposite()) ? 15 : 0;
+        return 0;
     }
 
     @Override
     protected boolean emitsRedstonePower(BlockState state) {
-        return true;
+        return false;
     }
 
     @Override
