@@ -30,7 +30,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Map;
 
 public class SaltCrystalBlock extends Block implements Waterloggable {
-    public static final DirectionProperty FACING = Properties.FACING;
+    public static final DirectionProperty FACING = FacingBlock.FACING;
     public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
     public static final BooleanProperty LIT = Properties.LIT;
     private final int level;

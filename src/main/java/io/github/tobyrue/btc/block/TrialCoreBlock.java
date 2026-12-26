@@ -6,6 +6,7 @@ import io.github.tobyrue.btc.block.entities.TrialCoreBlockEntity;
 import io.github.tobyrue.btc.wires.IDungeonWire;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.FacingBlock;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.server.world.ServerWorld;
@@ -22,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class TrialCoreBlock extends Block implements ModBlockEntityProvider<TrialCoreBlockEntity> {
     public static final BooleanProperty POWERED = Properties.POWERED;
-    public static final DirectionProperty FACING = Properties.FACING;
+    public static final DirectionProperty FACING = FacingBlock.FACING;
 
     public TrialCoreBlock(Settings settings) {
         super(settings);

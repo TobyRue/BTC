@@ -9,6 +9,7 @@ import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
+import net.minecraft.state.property.DirectionProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.BlockMirror;
 import net.minecraft.util.BlockRotation;
@@ -24,6 +25,7 @@ import org.jetbrains.annotations.Nullable;
 public class PilasterBlock extends HorizontalConnectingBlock {
     public static final BooleanProperty OTHER_BLOCKS = BooleanProperty.of("other_blocks");
     public static final BooleanProperty CONNECTS = BooleanProperty.of("connects");
+    public static final DirectionProperty FACING = FacingBlock.FACING;
 
     //VALUES FROM HorizontalConnectingBlock are not just n-e-s-w, if it is vertical then it is up down left right according to how is looks like facing the tip of the pilaster
     //FACING is the direction that the back is on. UP : NORTH, RIGHT : EAST, DOWN : SOUTH, LEFT : WEST
@@ -138,7 +140,7 @@ public class PilasterBlock extends HorizontalConnectingBlock {
 
     protected PilasterBlock(Settings settings) {
         super(0, 0, 0, 0, 0, settings);
-        this.setDefaultState((this.stateManager.getDefaultState()).with(FacingBlock.FACING, Direction.DOWN).with(NORTH, false).with(EAST, false).with(SOUTH, false).with(WEST, false).with(WATERLOGGED, false).with(OTHER_BLOCKS, true).with(CONNECTS, true));
+        this.setDefaultState((this.stateManager.getDefaultState()).with(FACING, Direction.DOWN).with(NORTH, false).with(EAST, false).with(SOUTH, false).with(WEST, false).with(WATERLOGGED, false).with(OTHER_BLOCKS, true).with(CONNECTS, true));
     }
 
     @Nullable
@@ -151,12 +153,12 @@ public class PilasterBlock extends HorizontalConnectingBlock {
         FluidState fluidState = ctx.getWorld().getFluidState(blockPos);
         return this.getDefaultState()
                 .with(Properties.WATERLOGGED, fluidState.getFluid() == Fluids.WATER)
-                .with(FacingBlock.FACING, direction)
+                .with(FACING, direction)
                 .with(
                         NORTH,
                         canConnect(
                                 world,
-                                this.getDefaultState().with(FacingBlock.FACING, direction),
+                                this.getDefaultState().with(FACING, direction),
                                 blockPos, world.getBlockState(getDirectionalOffset(blockPos, direction, RelativePointDirection.ONE)),
                                 getDirectionalOffset(blockPos, direction, RelativePointDirection.ONE),
                                 Direction.SOUTH)
@@ -165,7 +167,7 @@ public class PilasterBlock extends HorizontalConnectingBlock {
                         EAST,
                         canConnect(
                                 world,
-                                this.getDefaultState().with(FacingBlock.FACING, direction),
+                                this.getDefaultState().with(FACING, direction),
                                 blockPos,
                                 world.getBlockState(getDirectionalOffset(blockPos, direction, RelativePointDirection.TWO)),
                                 getDirectionalOffset(blockPos, direction, RelativePointDirection.TWO),
@@ -175,7 +177,7 @@ public class PilasterBlock extends HorizontalConnectingBlock {
                         SOUTH,
                         canConnect(
                                 world,
-                                this.getDefaultState().with(FacingBlock.FACING, direction),
+                                this.getDefaultState().with(FACING, direction),
                                 blockPos,
                                 world.getBlockState(getDirectionalOffset(blockPos, direction, RelativePointDirection.THREE)),
                                 getDirectionalOffset(blockPos, direction, RelativePointDirection.THREE),
@@ -186,7 +188,7 @@ public class PilasterBlock extends HorizontalConnectingBlock {
                         WEST,
                         canConnect(
                                 world,
-                                this.getDefaultState().with(FacingBlock.FACING, direction),
+                                this.getDefaultState().with(FACING, direction),
                                 blockPos,
                                 world.getBlockState(getDirectionalOffset(blockPos, direction, RelativePointDirection.FOUR)),
                                 getDirectionalOffset(blockPos, direction, RelativePointDirection.FOUR),
@@ -204,7 +206,7 @@ public class PilasterBlock extends HorizontalConnectingBlock {
             BlockPos pos,
             BlockPos neighborPos
     ) {
-        var facing = state.get(FacingBlock.FACING);
+        var facing = state.get(FACING);
 
         if (state.get(WATERLOGGED)) {
             world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
@@ -216,7 +218,7 @@ public class PilasterBlock extends HorizontalConnectingBlock {
     }
 
     public boolean canConnect(WorldAccess world, BlockState state, BlockPos pos, BlockState neighborState, BlockPos neighborPos, Direction dir) {
-        var facing = state.get(FacingBlock.FACING);
+        var facing = state.get(FACING);
         if (state.get(CONNECTS)) {
             if (facing.getAxis().isVertical()) {
                 if (dir.getAxis().isHorizontal()) {
@@ -454,7 +456,7 @@ public class PilasterBlock extends HorizontalConnectingBlock {
 
     @Override
     protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        var facing = state.get(FacingBlock.FACING);
+        var facing = state.get(FACING);
         if (facing == Direction.DOWN) {
             return VoxelShapes.union(BOTTOM_MAIN, (state.get(NORTH) ? BOTTOM_NORTH : EMPTY), (state.get(EAST) ? BOTTOM_EAST : EMPTY), (state.get(SOUTH) ? BOTTOM_SOUTH : EMPTY), (state.get(WEST) ? BOTTOM_WEST : EMPTY));
         } else if (facing == Direction.UP) {
@@ -472,7 +474,7 @@ public class PilasterBlock extends HorizontalConnectingBlock {
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        var facing = state.get(FacingBlock.FACING);
+        var facing = state.get(FACING);
         if (facing == Direction.DOWN) {
             return VoxelShapes.union(BOTTOM_MAIN, (state.get(NORTH) ? BOTTOM_NORTH : EMPTY), (state.get(EAST) ? BOTTOM_EAST : EMPTY), (state.get(SOUTH) ? BOTTOM_SOUTH : EMPTY), (state.get(WEST) ? BOTTOM_WEST : EMPTY));
         } else if (facing == Direction.UP) {
@@ -490,7 +492,7 @@ public class PilasterBlock extends HorizontalConnectingBlock {
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(NORTH, EAST, WEST, SOUTH, FacingBlock.FACING, WATERLOGGED, OTHER_BLOCKS, CONNECTS);
+        builder.add(NORTH, EAST, WEST, SOUTH, FACING, WATERLOGGED, OTHER_BLOCKS, CONNECTS);
         super.appendProperties(builder);
     }
 
@@ -509,11 +511,11 @@ public class PilasterBlock extends HorizontalConnectingBlock {
 
     @Override
     protected BlockState rotate(BlockState state, BlockRotation rotation) {
-        Direction currentFacing = state.get(FacingBlock.FACING);
+        Direction currentFacing = state.get(FACING);
         Direction newFacing = rotation.rotate(currentFacing);
 
         BlockState newState = this.getDefaultState()
-                .with(FacingBlock.FACING, newFacing)
+                .with(FACING, newFacing)
                 .with(Properties.WATERLOGGED, state.get(Properties.WATERLOGGED))
                 .with(CONNECTS, state.get(CONNECTS))
                 .with(OTHER_BLOCKS, state.get(OTHER_BLOCKS));
@@ -533,11 +535,11 @@ public class PilasterBlock extends HorizontalConnectingBlock {
 
     @Override
     protected BlockState mirror(BlockState state, BlockMirror mirror) {
-        Direction currentFacing = state.get(FacingBlock.FACING);
+        Direction currentFacing = state.get(FACING);
         Direction newFacing = mirror.apply(currentFacing);
 
         BlockState newState = this.getDefaultState()
-                .with(FacingBlock.FACING, newFacing)
+                .with(FACING, newFacing)
                 .with(Properties.WATERLOGGED, state.get(Properties.WATERLOGGED))
                 .with(CONNECTS, state.get(CONNECTS))
                 .with(OTHER_BLOCKS, state.get(OTHER_BLOCKS));

@@ -9,6 +9,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.FacingBlock;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
@@ -28,7 +29,7 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 public class StructureCoreBlock extends Block implements ModBlockEntityProvider<StructureCoreBlockEntity> {
-    public static final DirectionProperty FACING = Properties.FACING;
+    public static final DirectionProperty FACING = FacingBlock.FACING;
 
     public StructureCoreBlock(Settings settings) {
         super(settings);

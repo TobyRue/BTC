@@ -34,7 +34,7 @@ public class GunpowderBarrelBlock extends Block implements PistonReactable {
     public static final IntProperty LEVEL =  IntProperty.of("level", 1, 8);
     public static final IntProperty FUSE = IntProperty.of("fuse", 0, 10);
     public static final BooleanProperty BURNING = BooleanProperty.of("burning");
-    public static final DirectionProperty FACING = Properties.FACING;
+    public static final DirectionProperty FACING = FacingBlock.FACING;
 
     public GunpowderBarrelBlock(Settings settings) {
         super(settings);

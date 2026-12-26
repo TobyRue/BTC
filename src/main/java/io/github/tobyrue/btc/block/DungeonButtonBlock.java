@@ -40,7 +40,7 @@ import java.util.function.BiConsumer;
 
 public class DungeonButtonBlock extends FacingBlock implements IDungeonWire, Waterloggable {
     public static final BooleanProperty POWERED = Properties.POWERED;
-    public static final DirectionProperty FACING = Properties.FACING;
+    public static final DirectionProperty FACING = FacingBlock.FACING;
     public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
 
     private static final VoxelShape DOWN_SHAPE = VoxelShapes.union(createCuboidShape(4, 0, 4, 12, 1, 12), createCuboidShape(5, 1, 5, 11, 2, 11));
@@ -78,8 +78,13 @@ public class DungeonButtonBlock extends FacingBlock implements IDungeonWire, Wat
     @Override
     protected boolean canPlaceAt(BlockState state, WorldView world, BlockPos pos) {
         Direction direction = state.get(FACING);
-        BlockPos blockPos = pos.offset(direction);
-        return world.getBlockState(blockPos).isSideSolidFullSquare(world, blockPos, direction);
+        BlockPos blockPos = direction.getAxis() == Direction.Axis.Y ? pos.offset(direction) : pos.offset(direction.getOpposite());
+        return world.getBlockState(blockPos).isSideSolid(world, blockPos, direction.getAxis() == Direction.Axis.Y ? direction.getOpposite() : direction, SideShapeType.FULL) ||
+                (world.getBlockState(blockPos).getBlock() instanceof PowerPillarBlock && state.get(FACING).getAxis() == world.getBlockState(blockPos).get(PowerPillarBlock.FACING).getAxis()) ||
+                (world.getBlockState(blockPos).getBlock() instanceof PowerPilasterBlock && state.get(FACING).getAxis() == world.getBlockState(blockPos).get(PowerPilasterBlock.FACING).getAxis()) ||
+                (world.getBlockState(blockPos).getBlock() instanceof PillarBlock && state.get(FACING).getAxis() == world.getBlockState(blockPos).get(PillarBlock.AXIS) ||
+                (world.getBlockState(blockPos).getBlock() instanceof PilasterBlock && state.get(FACING).getAxis() == world.getBlockState(blockPos).get(PilasterBlock.FACING).getAxis()));
+
     }
 
     @Override
