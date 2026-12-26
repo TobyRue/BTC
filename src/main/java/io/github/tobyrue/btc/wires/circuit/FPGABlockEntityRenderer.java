@@ -39,7 +39,9 @@ public class FPGABlockEntityRenderer implements BlockEntityRenderer<FPGABlockEnt
             new SpriteIdentifier(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE, BTC.identifierOf("block/wire_redstone_input")),     // 10
             new SpriteIdentifier(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE, BTC.identifierOf("block/wire_redstone_output")),    // 11
             new SpriteIdentifier(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE, BTC.identifierOf("block/wire_connection_redstone_input")), // 12
-            new SpriteIdentifier(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE, BTC.identifierOf("block/wire_connection_redstone_output")) // 13
+            new SpriteIdentifier(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE, BTC.identifierOf("block/wire_connection_redstone_output")), // 13
+            new SpriteIdentifier(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE, BTC.identifierOf("block/wire_data_input")),     // 14
+            new SpriteIdentifier(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE, BTC.identifierOf("block/wire_data_output"))    // 15
     };
 
     public FPGABlockEntityRenderer(BlockEntityRendererFactory.Context ctx) {}
@@ -81,12 +83,16 @@ public class FPGABlockEntityRenderer implements BlockEntityRenderer<FPGABlockEnt
                                 renderFace(entity, matrices, vertexConsumers, SPRITE_IDS[6], white, overlay, getLayer(1), direction);
                             } else if (valueBackedState.size() == 4) {
                                 renderFace(entity, matrices, vertexConsumers, SPRITE_IDS[10], white, overlay, getLayer(1), direction);
+                            } else {
+                                renderFace(entity, matrices, vertexConsumers, SPRITE_IDS[14], white, overlay, getLayer(1), direction);
                             }
                         } else if (valueBackedState.getType() == State.Type.OUT) {
                             if (valueBackedState.size() == 1) {
                                 renderFace(entity, matrices, vertexConsumers, SPRITE_IDS[7], white, overlay, getLayer(1), direction);
                             } else if (valueBackedState.size() == 4) {
                                 renderFace(entity, matrices, vertexConsumers, SPRITE_IDS[11], white, overlay, getLayer(1), direction);
+                            } else {
+                                renderFace(entity, matrices, vertexConsumers, SPRITE_IDS[15], white, overlay, getLayer(1), direction);
                             }
                         }
                     }
