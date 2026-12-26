@@ -76,6 +76,8 @@ public class FPGABlockEntityRenderer implements BlockEntityRenderer<FPGABlockEnt
                             renderFace(entity, matrices, vertexConsumers, SPRITE_IDS[1], powerWireColor, overlay, getLayer(1), direction);
                         } else if (valueBackedState.size() == 4) {
                             renderFace(entity, matrices, vertexConsumers, SPRITE_IDS[1], powerRedstoneColor, overlay, getLayer(1), direction);
+                        } else if (valueBackedState.size() != 0) {
+                            renderFace(entity, matrices, vertexConsumers, SPRITE_IDS[1], !valueBackedState.get().isEmpty() ? 0xFFE50000 : 0xFF990000, overlay, getLayer(1), direction);
                         }
 
                         if (valueBackedState.getType() == State.Type.IN) {
@@ -84,7 +86,7 @@ public class FPGABlockEntityRenderer implements BlockEntityRenderer<FPGABlockEnt
                             } else if (valueBackedState.size() == 4) {
                                 renderFace(entity, matrices, vertexConsumers, SPRITE_IDS[10], white, overlay, getLayer(1), direction);
                             } else {
-                                renderFace(entity, matrices, vertexConsumers, SPRITE_IDS[14], white, overlay, getLayer(1), direction);
+                                renderFace(entity, matrices, vertexConsumers, SPRITE_IDS[14 ], white, overlay, getLayer(1), direction);
                             }
                         } else if (valueBackedState.getType() == State.Type.OUT) {
                             if (valueBackedState.size() == 1) {
