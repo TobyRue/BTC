@@ -1,6 +1,5 @@
 package io.github.tobyrue.btc.recipes;
 
-import com.mojang.logging.LogUtils;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.tobyrue.btc.client.screen.recipe_book.ScrollTableRecipeInput;
@@ -23,17 +22,13 @@ import net.minecraft.recipe.Recipe;
 import net.minecraft.recipe.RecipeSerializer;
 import net.minecraft.recipe.RecipeType;
 import net.minecraft.recipe.book.RecipeBookCategory;
-import net.minecraft.recipe.input.CraftingRecipeInput;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Pair;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.world.World;
-import org.slf4j.Logger;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class SpellUpgradeRecipe implements Recipe<ScrollTableRecipeInput> {
@@ -41,11 +36,22 @@ public class SpellUpgradeRecipe implements Recipe<ScrollTableRecipeInput> {
     private final RawShapedRecipe rawPattern;
     private final Identifier upgradeId;
     private final ItemStack result;
+    private final ScrollTableRecipe.ExperienceRequirement experience;
 
-    public SpellUpgradeRecipe(RawShapedRecipe rawPattern, Identifier upgradeId, ItemStack result) {
+    public SpellUpgradeRecipe(
+            RawShapedRecipe rawPattern,
+            Identifier upgradeId,
+            ItemStack result,
+            ScrollTableRecipe.ExperienceRequirement experience
+    ) {
         this.rawPattern = rawPattern;
         this.upgradeId = upgradeId;
         this.result = result;
+        this.experience = experience;
+    }
+
+    public ScrollTableRecipe.ExperienceRequirement getExperience() {
+        return this.experience;
     }
 
     public RawShapedRecipe getRawPattern() {
@@ -58,7 +64,6 @@ public class SpellUpgradeRecipe implements Recipe<ScrollTableRecipeInput> {
 
     @Override
     public boolean matches(ScrollTableRecipeInput input, World world) {
-
         ItemStack scrollStack = input.getStackInSlot(4);
         if (scrollStack.isEmpty() || !(scrollStack.getItem() instanceof UnlockScrollItem)) {
             return false;
@@ -94,13 +99,11 @@ public class SpellUpgradeRecipe implements Recipe<ScrollTableRecipeInput> {
         GrabBag args = GrabBag.fromNBT(component.argsAsNbt());
         HashMap<Identifier, Pair<String, ?>> availableUpgrades = upgradableSpell.getUpgradeOptions(args);
 
-
         return availableUpgrades.containsKey(this.upgradeId);
     }
 
     @Override
     public ItemStack craft(ScrollTableRecipeInput input, RegistryWrapper.WrapperLookup registries) {
-
         ItemStack scrollStack = input.getStackInSlot(4).copy();
         if (scrollStack.isEmpty() || !(scrollStack.getItem() instanceof UnlockScrollItem)) {
             return ItemStack.EMPTY;
@@ -201,7 +204,8 @@ public class SpellUpgradeRecipe implements Recipe<ScrollTableRecipeInput> {
                 instance.group(
                         RawShapedRecipe.CODEC.forGetter(SpellUpgradeRecipe::getRawPattern),
                         Identifier.CODEC.fieldOf("upgrade").forGetter(SpellUpgradeRecipe::getUpgradeId),
-                        ItemStack.VALIDATED_UNCOUNTED_CODEC.fieldOf("result").forGetter(recipe -> recipe.result)
+                        ItemStack.VALIDATED_UNCOUNTED_CODEC.fieldOf("result").forGetter(recipe -> recipe.result),
+                        ScrollTableRecipe.ExperienceRequirement.CODEC.fieldOf("experience").forGetter(SpellUpgradeRecipe::getExperience)
                 ).apply(instance, SpellUpgradeRecipe::new)
         );
 
@@ -210,11 +214,13 @@ public class SpellUpgradeRecipe implements Recipe<ScrollTableRecipeInput> {
                     RawShapedRecipe.PACKET_CODEC.encode(buf, recipe.rawPattern);
                     Identifier.PACKET_CODEC.encode(buf, recipe.upgradeId);
                     ItemStack.PACKET_CODEC.encode(buf, recipe.result);
+                    ScrollTableRecipe.ExperienceRequirement.PACKET_CODEC.encode(buf, recipe.experience);
                 },
                 buf -> new SpellUpgradeRecipe(
                         RawShapedRecipe.PACKET_CODEC.decode(buf),
                         Identifier.PACKET_CODEC.decode(buf),
-                        ItemStack.PACKET_CODEC.decode(buf)
+                        ItemStack.PACKET_CODEC.decode(buf),
+                        ScrollTableRecipe.ExperienceRequirement.PACKET_CODEC.decode(buf)
                 )
         );
 

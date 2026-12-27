@@ -106,6 +106,7 @@ public class ModSpells {
     public static final Spell PURGE_BOLT = register("purge_bolt", new PurgeBoltSpell());
     public static final Spell DISSOLUTION = register("dissolution", new SpellOfDissolution());
     public static final Spell KILL_BALL = register("kill_ball", new KillBallSpell());
+    public static final Spell ARROW = register("arrow", new ArrowSpell());
 
     public static void initialize() {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(content -> {

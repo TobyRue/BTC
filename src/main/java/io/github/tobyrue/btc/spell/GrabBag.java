@@ -295,7 +295,7 @@ public interface GrabBag {
                     case Float v -> Float.class;
                     case Double v -> Double.class;
                     case String string -> String.class;
-                    case Boolean b -> Byte.class;
+                    case Boolean b -> Boolean.class;
                     case GrabBag grabBag -> GrabBag.class;
                     default -> null;
                 };

@@ -3,8 +3,10 @@ package io.github.tobyrue.btc.client.screen;
 import io.github.tobyrue.btc.client.screen.recipe_book.ScrollTableRecipeInput;
 import io.github.tobyrue.btc.item.ModItems;
 import io.github.tobyrue.btc.recipes.ScrollTableRecipe;
+import io.github.tobyrue.btc.recipes.SpellUpgradeRecipe;
 import io.github.tobyrue.btc.regestries.ModRecipes;
 import io.github.tobyrue.btc.regestries.ModScreens;
+import io.github.tobyrue.xml.util.Nullable;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
@@ -73,8 +75,7 @@ public class ScrollTableScreenHandler extends AbstractRecipeScreenHandler<Scroll
                         .getFirstMatch(ModRecipes.SCROLL_TABLE_RECIPE_TYPE, input, world);
 
                 if (match.isPresent()) {
-                    ScrollTableRecipe recipe = (ScrollTableRecipe) match.get().value();
-                    var expReq = recipe.getExperience();
+                    var expReq = getExperienceRequirement(match.get().value());
                     if (expReq != null) {
                         if (expReq.type() == ScrollTableRecipe.ExperienceType.LEVELS) {
                             return player.isCreativeLevelTwoOp() || player.experienceLevel >= expReq.amount();
@@ -97,8 +98,7 @@ public class ScrollTableScreenHandler extends AbstractRecipeScreenHandler<Scroll
                         .getFirstMatch(ModRecipes.SCROLL_TABLE_RECIPE_TYPE, input, world);
 
                 if (match.isPresent()) {
-                    ScrollTableRecipe recipe = (ScrollTableRecipe) match.get().value();
-                    if (!hasAndDeductExperience(player, recipe)) {
+                    if (!hasAndDeductExperience(player, getExperienceRequirement(match.get().value()))) {
                         return;
                     }
                 }
@@ -133,8 +133,7 @@ public class ScrollTableScreenHandler extends AbstractRecipeScreenHandler<Scroll
         }
     }
 
-    private boolean hasAndDeductExperience(PlayerEntity player, ScrollTableRecipe recipe) {
-        var expReq = recipe.getExperience();
+    private boolean hasAndDeductExperience(PlayerEntity player, ScrollTableRecipe.ExperienceRequirement expReq) {
         if (expReq == null) return true;
 
         boolean meetsRequirement = false;
@@ -157,6 +156,14 @@ public class ScrollTableScreenHandler extends AbstractRecipeScreenHandler<Scroll
         return meetsRequirement;
     }
 
+    private static @Nullable ScrollTableRecipe.ExperienceRequirement getExperienceRequirement(Recipe<?> recipe) {
+        if (recipe instanceof ScrollTableRecipe scrollRecipe) {
+            return scrollRecipe.getExperience();
+        } else if (recipe instanceof SpellUpgradeRecipe upgradeRecipe) {
+            return upgradeRecipe.getExperience();
+        }
+        return null;
+    }
 
     private void updateResult() {
         if (this.world.isClient) return;

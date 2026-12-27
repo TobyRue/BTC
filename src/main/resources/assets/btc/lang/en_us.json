@@ -388,11 +388,15 @@
   "advancements.btc.adventure.get_storm_surge_scroll.title": "Storm's Edge",
   "advancements.btc.adventure.get_storm_surge_scroll.description": "Release the built-up fury of a raging tempest in a single devastating discharge.",
   "spell.btc.storm_surge.description": "Release the built-up fury of a raging tempest in a single devastating discharge.",
+  "advancements.btc.adventure.get_arrow_scroll.title": "Just an Arrow",
+  "advancements.btc.adventure.get_arrow_scroll.description": "It's an arrow, what else did you expect?",
+  "spell.btc.arrow.description": "Launch an arrow at your target, no bow required.",
 
 
-  "advancements.btc.spells.dissolution_scroll.title": "Spell of Dissolution",
-  "advancements.btc.adventure.dissolution_scroll.description": "Channel arcane energy to transform harmful effects into helpful ones over time.",
+  "advancements.btc.spells.get_dissolution_scroll.title": "Spell of Dissolution",
+  "advancements.btc.adventure.get_dissolution_scroll.description": "Channel arcane energy to transform harmful effects into helpful ones over time.",
   "spell.btc.dissolution.description": "Channel arcane energy to transform harmful effects into helpful ones over time.",
+
 
   "enchantment.btc.infusion": "Infusion",
   "enchantment.btc.precision": "Precision",
@@ -635,6 +639,7 @@
   "scroll_upgrade.btc.description.increase_spread_factor": "Increases the '\u00A77\u00A7lSpread Factor\u00A7r' of the projectiles",
   "scroll_upgrade.btc.description.decrease_spread_factor": "Decreases the '\u00A77\u00A7lSpread Factor\u00A7r' of the projectiles",
   "scroll_upgrade.btc.description.increase_velocity": "Increases the '\u00A77\u00A7lVelocity\u00A7r' of the projectiles",
+  "scroll_upgrade.btc.description.increase_velocity_singular": "Increases the '\u00A77\u00A7lVelocity\u00A7r' of the projectile",
   "scroll_upgrade.btc.description.increase_range": "Increases the '\u00A77\u00A7lRange\u00A7r' of the Spell",
   "scroll_upgrade.btc.description.increase_damage": "Increases the '\u00A77\u00A7lDamage\u00A7r' of the Spell",
   "scroll_upgrade.btc.description.increase_cast_time":  "Increases the '\u00A77\u00A7lCast Time\u00A7r' of the Spell",
@@ -673,6 +678,10 @@
   "scroll_upgrade.btc.description.increase_freeze_duration": "Increases the '\u00A77\u00A7lFreeze Duration\u00A7r' of the Spell",
   "scroll_upgrade.btc.description.increase_duration": "Increases the '\u00A77\u00A7lDuration\u00A7r' of the Spell",
   "scroll_upgrade.btc.description.increase_step_distance": "Increases the '\u00A77\u00A7lStep Distance\u00A7r' between spikes",
+  "scroll_upgrade.btc.description.enable_flame": "Enables the '\u00A77\u00A7lFlame\u00A7r' of the projectiles",
+  "scroll_upgrade.btc.description.disable_flame": "Disables the '\u00A77\u00A7lFlame\u00A7r' of the projectiles",
+  "scroll_upgrade.btc.description.enable_flame_singular": "Enables the '\u00A77\u00A7lFlame\u00A7r' of the projectile",
+  "scroll_upgrade.btc.description.disable_flame_singular": "Disables the '\u00A77\u00A7lFlame\u00A7r' of the projectile",
 
   "command.btc.common.no_such_spell": "No such spell!",
   "command.btc.common.bad_nbt": "Invalid NBT data!",
@@ -745,6 +754,7 @@
   "spell.btc.purge_bolt": "Purge Bolt",
   "spell.btc.dissolution": "Dissolution",
   "spell.btc.kill_ball": "Kill Ball",
+  "spell.btc.arrow": "Arrow",
 
   "radial.btc.spell.select_spell": "Select Spell",
   "radial.btc.spell.select_slot": "Select Slot",

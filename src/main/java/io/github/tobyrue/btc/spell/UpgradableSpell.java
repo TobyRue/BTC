@@ -40,4 +40,13 @@ public interface UpgradableSpell {
             upgrades.put(id, new Pair<>(name, newVal));
         }
     }
+
+    static void withBooleanUpgrade(final GrabBag args, final HashMap<Identifier, Pair<String, ?>> upgrades, final String name, final boolean defaultVal, final boolean newVal, final Identifier id) {
+        boolean currentVal = args.getBoolean(name, defaultVal);
+
+        if (currentVal != newVal) {
+//            System.out.println("Added: " + name + " + " + newVal + ", Old: " + currentVal);
+            upgrades.put(id, new Pair<>(name, newVal));
+        }
+    }
 }

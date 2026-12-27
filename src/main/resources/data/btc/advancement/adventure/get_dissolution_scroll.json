@@ -2,8 +2,8 @@
   "parent": "btc:adventure/obtain_spell_book_advancment",
   "display": {
     "icon": { "id": "btc:unlock_scroll", "count": 1 },
-    "title": { "translate": "advancements.btc.spells.dissolution_scroll.title" },
-    "description": { "translate": "advancements.btc.adventure.dissolution_scroll.description" },
+    "title": { "translate": "advancements.btc.spells.get_dissolution_scroll.title" },
+    "description": { "translate": "advancements.btc.adventure.get_dissolution_scroll.description" },
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false

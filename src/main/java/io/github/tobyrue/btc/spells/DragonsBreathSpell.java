@@ -48,10 +48,10 @@ public class DragonsBreathSpell extends ChanneledSpell implements UpgradableSpel
 
         World world = ctx.world();
 
-        int ticksPerShot = args.getInt("rate", 4);       // how often to “pulse” flame
-        double range = args.getDouble("range", 8.0d);     // cone length
-        double angle = args.getDouble("angle", 20.0d);    // cone half-angle (degrees)
-        double damage = args.getDouble("damage", 1.0d);   // damage per tick
+        int ticksPerShot = args.getInt("rate", 4);
+        double range = args.getDouble("range", 8.0d);
+        double angle = args.getDouble("angle", 20.0d);
+        double damage = args.getDouble("damage", 1.0d);
 
         Vec3d look = user.getRotationVec(1).normalize();
 

@@ -1,0 +1,31 @@
+{
+  "type": "btc:scroll_crafting",
+  "key": {
+    "a": { "item": "minecraft:flint" },
+    "b": { "item": "btc:empty_scroll" },
+    "c": { "item": "minecraft:stick" },
+    "d": { "item": "minecraft:feather" },
+    "e": { "item": "minecraft:wind_charge" }
+  },
+  "pattern": [
+    "aea",
+    "cbc",
+    "ded"
+  ],
+  "result": {
+    "count": 1,
+    "id": "btc:unlock_scroll",
+    "components": {
+      "btc:unlock_spell": {
+        "advancement": "btc:adventure/get_arrow_scroll",
+        "texture_int": 0,
+        "id": "btc:arrow",
+        "args": "{velocity:1f, flame:false, cooldown:200}"
+      }
+    }
+  },
+  "experience": {
+    "type": "levels",
+    "amount": 1
+  }
+}

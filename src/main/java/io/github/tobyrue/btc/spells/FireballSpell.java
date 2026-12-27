@@ -51,7 +51,7 @@ public class FireballSpell extends Spell implements UpgradableSpell {
 
     @Override
     public Spell.SpellCooldown getCooldown(final GrabBag args, @Nullable final LivingEntity user) {
-        return new Spell.SpellCooldown(args.getInt("cooldown", Math.max(80, 60 * args.getInt("level", 1))), BTC.identifierOf("fireball"));
+        return new Spell.SpellCooldown(args.getInt("cooldown", Math.max(200, 60 * args.getInt("level", 1))), BTC.identifierOf("fireball"));
     }
 
     @Override
