@@ -10,7 +10,9 @@ import io.github.tobyrue.xml.util.Nullable;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.particle.BlockStateParticleEffect;
 import net.minecraft.particle.DustParticleEffect;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -68,17 +70,16 @@ public class ButterSpell extends Spell {
                     }
 
                     Vec3d pos = start.add(dir.multiply(distanceTraveled));
-
                     if (!world.isClient) {
                         ((ServerWorld) world).spawnParticles(
-                                BUTTER_PARTICLE,
+                                new BlockStateParticleEffect(ParticleTypes.BLOCK, ModBlocks.BUTTER.getDefaultState()),
                                 pos.x, pos.y, pos.z,
                                 2,
                                 0.05, 0.05, 0.05,
                                 0.0
                         );
                     } else {
-                        world.addParticle(BUTTER_PARTICLE, pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
+                        world.addParticle(new BlockStateParticleEffect(ParticleTypes.BLOCK, ModBlocks.BUTTER.getDefaultState()), pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
                     }
 
                     if (!world.isClient) {
