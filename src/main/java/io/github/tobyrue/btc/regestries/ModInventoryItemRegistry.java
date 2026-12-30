@@ -28,6 +28,7 @@ public class ModInventoryItemRegistry {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> {
             content.addAfter(Items.CALCITE, ModBlocks.SALTY_CALCITE, ModBlocks.SALT_BLOCK, ModBlocks.SALT_BUD, ModBlocks.SALT_CRYSTAL, ModBlocks.SALT_CLUSTER);
             content.addAfter(Blocks.SCULK_SENSOR, ModBlocks.GLOOM, ModBlocks.GLOOM_VEIN, ModBlocks.GLOOMSHROOM);
+            content.addAfter(Blocks.SLIME_BLOCK, ModBlocks.SLIME_LAYER);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.OPERATOR).register(content -> {
@@ -102,6 +103,7 @@ public class ModInventoryItemRegistry {
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(content -> {
             content.addAfter(Items.EVOKER_SPAWN_EGG, ModItems.ELDRITCH_LUMINARY_SPAWN_EGG, ModItems.COPPER_GOLEM_SPAWN_EGG, ModItems.TUFF_GOLEM_SPAWN_EGG, ModItems.KEY_GOLEM_SPAWN_EGG, ModItems.HUGGER_SPAWN_EGG);
+            content.addAfter(Blocks.TRIAL_SPAWNER, ModBlocks.TRIAL_SHROUD);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(content -> {

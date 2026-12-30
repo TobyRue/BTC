@@ -1,11 +1,14 @@
 package io.github.tobyrue.btc.mixin;
 
 import io.github.tobyrue.btc.block.entities.BonfireBlockEntity;
+import io.github.tobyrue.btc.ducks.OnLandedOnAdder;
 import io.github.tobyrue.btc.packets.BonfireSyncPayload;
 import io.github.tobyrue.btc.spell.*;
 import io.github.tobyrue.btc.util.BonfirePlayerData;
 import io.github.tobyrue.btc.util.LivingEntityMixinAccessor;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.block.BlockState;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
@@ -19,7 +22,9 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.TeleportTarget;
+import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -28,7 +33,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ServerPlayerEntity.class)
 public abstract class ServerPlayerEntityMixin {
-
 
     @Inject(method = "onDisconnect", at = @At("HEAD"))
     private void btc$clearTickersOnDisconnect(CallbackInfo ci) {
@@ -192,6 +196,21 @@ public abstract class ServerPlayerEntityMixin {
                     me.experienceProgress = player.experienceProgress;
                     me.setScore(player.getScore());
                 }
+            }
+        }
+    }
+
+
+    @Inject(method = "fall", at = @At("HEAD"))
+    protected void fall(double heightDifference, boolean onGround, BlockState state, BlockPos landedPosition, CallbackInfo ci) {
+        World world = ((ServerPlayerEntity) (Object) this).getWorld();
+        float fallDistance = ((ServerPlayerEntity) (Object) this).fallDistance;
+        if (onGround && fallDistance > 0.0F) {
+            BlockState upState = world.getBlockState(landedPosition.up());
+            if (upState.getBlock() instanceof OnLandedOnAdder landedOnAdder) {
+                landedOnAdder.onLandedOn(world, upState, landedPosition.up(), ((Entity) (Object) this), fallDistance);
+            } else if (world.getBlockState(landedPosition).getBlock() instanceof OnLandedOnAdder landedOnAdder) {
+                landedOnAdder.onLandedOn(world, state, landedPosition, ((Entity) (Object) this), fallDistance);
             }
         }
     }

@@ -1,5 +1,6 @@
 package io.github.tobyrue.btc.entity.custom;
 
+import io.github.tobyrue.btc.BTC;
 import io.github.tobyrue.btc.block.KillBallReceptorBlock;
 import io.github.tobyrue.btc.entity.ModEntities;
 import net.minecraft.block.Block;
@@ -14,6 +15,7 @@ import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.tag.TagKey;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
@@ -376,12 +378,18 @@ public class SuperHappyKillBallEntity extends ProjectileEntity {
 
             this.setVelocity(newX, newY, newZ);
             this.velocityDirty = true;
+
+            boolean preventShrink = !this.getWorld().isClient()
+                    && hitsBlockInTag(this.getBoundingBox().stretch(movement), BTC.KILL_BALL_DOESNT_SHRINK_ON);
+
             if (this.getBounces() > 0) {
                 this.dataTracker.set(BOUNCES, this.getBounces() - 1);
-                float remainingRatio = (float) getBounces() / (float) getMaxBounces();
+                if (!preventShrink) {
+                    float remainingRatio = (float) getBounces() / (float) getMaxBounces();
 
-                float targetSize = Math.max(0.2f, getMaxSize() * remainingRatio);
-                this.setSize(targetSize);
+                    float targetSize = Math.max(0.2f, getMaxSize() * remainingRatio);
+                    this.setSize(targetSize);
+                }
             }
         }
 
@@ -392,7 +400,31 @@ public class SuperHappyKillBallEntity extends ProjectileEntity {
 
         this.getWorld().getProfiler().pop();
     }
+    private boolean hitsBlockInTag(Box sweepBox, TagKey<Block> tag) {
+        World world = this.getWorld();
+        Box checkBox = sweepBox.expand(0.05);
 
+        int minX = MathHelper.floor(checkBox.minX);
+        int minY = MathHelper.floor(checkBox.minY);
+        int minZ = MathHelper.floor(checkBox.minZ);
+        int maxX = MathHelper.floor(checkBox.maxX);
+        int maxY = MathHelper.floor(checkBox.maxY);
+        int maxZ = MathHelper.floor(checkBox.maxZ);
+
+        BlockPos.Mutable mutablePos = new BlockPos.Mutable();
+        for (int x = minX; x <= maxX; x++) {
+            for (int y = minY; y <= maxY; y++) {
+                for (int z = minZ; z <= maxZ; z++) {
+                    mutablePos.set(x, y, z);
+                    BlockState state = world.getBlockState(mutablePos);
+                    if (state.isIn(tag)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
     private Vec3d adjustMovementForCollisions(Vec3d movement) {
         Box box = this.getBoundingBox();
         List<VoxelShape> list = this.getWorld().getEntityCollisions(this, box.stretch(movement));

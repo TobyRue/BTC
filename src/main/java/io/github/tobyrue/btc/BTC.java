@@ -81,6 +81,7 @@ public class BTC implements ModInitializer, TerraBlenderApi {
     public static final TagKey<EntityType<?>> PET_CHARM_WHITELIST = TagKey.of(RegistryKeys.ENTITY_TYPE,  Identifier.of(MOD_ID, "pet_charm_whitelist"));
     public static final TagKey<EntityType<?>> UNSTABLE_BLOCK_WHITELIST = TagKey.of(RegistryKeys.ENTITY_TYPE,  Identifier.of(MOD_ID, "unstable_block_whitelist"));
     public static final TagKey<Block> PISTONS_CAN_MOVE_BLOCK_ENTITY = TagKey.of(RegistryKeys.BLOCK, identifierOf("pistons_can_move_block_entity"));
+    public static final TagKey<Block> KILL_BALL_DOESNT_SHRINK_ON = TagKey.of(RegistryKeys.BLOCK, identifierOf("kill_ball_doesnt_shrink_on"));
 
     public static final StructureProcessorType<BookshelfProcessor> BOOKSHELF_PROCESSOR =
             Registry.register(Registries.STRUCTURE_PROCESSOR, Identifier.of("btc", "bookshelf_processor"), () -> BookshelfProcessor.CODEC);
@@ -271,6 +272,35 @@ public class BTC implements ModInitializer, TerraBlenderApi {
                             world.setBlockState(pos, state, Block.NOTIFY_ALL);
 
                             world.playSound(null, pos, SoundEvents.BLOCK_BONE_BLOCK_PLACE, SoundCategory.BLOCKS, 1.0f, 1.0f);
+                            stack.decrementUnlessCreative(1, player);
+                        }
+                        return ActionResult.success(world.isClient);
+                    }
+                }
+            } else if (stack.isOf(Items.SLIME_BALL) && BTCConfig.placableSlimeBall) {
+                BlockPos pos;
+
+                if (world.getBlockState(hitResult.getBlockPos()).isReplaceable()) {
+                    pos = hitResult.getBlockPos();
+                } else {
+                    pos = hitResult.getBlockPos().offset(hitResult.getSide());
+                }
+
+                if (world.getBlockState(pos).isReplaceable()) {
+                    BlockState state;
+
+                    if (world.getBlockState(pos).isOf(Blocks.WATER)) {
+                        state = ModBlocks.SLIME_LAYER.getDefaultState().with(Properties.WATERLOGGED, true);
+                    } else {
+                        state = ModBlocks.SLIME_LAYER.getDefaultState();
+                    }
+
+                    if (state.getBlock() instanceof SlimeLayerBlock slimeLayerBlock && slimeLayerBlock.canPlace(state, world, pos)) {
+                        if (!world.isClient) {
+
+                            world.setBlockState(pos, state, Block.NOTIFY_ALL);
+
+                            world.playSound(null, pos, SoundEvents.BLOCK_SLIME_BLOCK_PLACE, SoundCategory.BLOCKS, 1.0f, 1.0f);
                             stack.decrementUnlessCreative(1, player);
                         }
                         return ActionResult.success(world.isClient);

@@ -83,6 +83,7 @@
   "block.btc.salt_cluster": "Salt Cluster",
   "block.btc.corn_stalk": "Corn Stalk",
   "block.btc.butter": "Butter",
+  "block.btc.slime_layer": "Slime Layer",
   "block.btc.trial_shroud": "Trial Shroud",
   "block.btc.fpga_wire": "FPGA",
   "block.btc.fpga_wire.set_face": "Set Face '%s' to '%s'",

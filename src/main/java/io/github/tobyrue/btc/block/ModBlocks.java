@@ -61,6 +61,12 @@ public class ModBlocks {
             false
     );
 
+    public static final Block SLIME_LAYER = register(
+            new SlimeLayerBlock(AbstractBlock.Settings.copy(Blocks.SLIME_BLOCK).noCollision()),
+            "slime_layer",
+            true
+    );
+
     public static final Block REINFORCED_DUNGEON_TILES = register(
             new Block(AbstractBlock.Settings.create().mapColor(MapColor.DEEPSLATE_GRAY).strength(-1.0F, 3600000.0F).sounds(BlockSoundGroup.METAL).instrument(NoteBlockInstrument.BASEDRUM)),
             "reinforced_dungeon_tiles",
