@@ -12,6 +12,8 @@ import net.minecraft.block.*;
 import net.minecraft.block.enums.NoteBlockInstrument;
 import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.fluid.FlowableFluid;
+import net.minecraft.fluid.WaterFluid;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.particle.ParticleEffect;
@@ -62,7 +64,7 @@ public class ModBlocks {
     );
 
     public static final Block SLIME_LAYER = register(
-            new SlimeLayerBlock(AbstractBlock.Settings.copy(Blocks.SLIME_BLOCK).noCollision()),
+            new SlimeLayerBlock(AbstractBlock.Settings.create().mapColor(MapColor.PALE_GREEN).slipperiness(0.8F).sounds(BlockSoundGroup.SLIME).notSolid().breakInstantly()),
             "slime_layer",
             true
     );

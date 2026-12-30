@@ -25,14 +25,6 @@ import java.util.concurrent.ThreadLocalRandom;
 public class ButterSpell extends Spell {
 
     private static final int BUTTER_ARGB = 0xFFF4DCB0;
-    private static final DustParticleEffect BUTTER_PARTICLE = new DustParticleEffect(
-            new Vector3f(
-                    ((BUTTER_ARGB >> 16) & 0xFF) / 255.0f,
-                    ((BUTTER_ARGB >> 8) & 0xFF) / 255.0f,
-                    (BUTTER_ARGB & 0xFF) / 255.0f
-            ),
-            1.15f
-    );
 
     public ButterSpell() {
         super(SpellTypes.GENERIC);
@@ -124,7 +116,7 @@ public class ButterSpell extends Spell {
 
     private static boolean isSolidGround(World world, BlockPos pos) {
         BlockState state = world.getBlockState(pos);
-        return !state.isAir() && !state.isOf(ModBlocks.BUTTER) && state.isSolidBlock(world, pos);
+        return !state.isAir() && !state.isOf(ModBlocks.SLIME_LAYER) && !state.isOf(ModBlocks.BUTTER) && state.isSolidBlock(world, pos);
     }
 
     private static boolean hasSolidFloorBelow(World world, Vec3d pos, double maxDrop) {
@@ -192,7 +184,7 @@ public class ButterSpell extends Spell {
 
     private static boolean canPlaceButterAt(World world, BlockPos pos) {
         BlockState current = world.getBlockState(pos);
-        return current.isAir() || current.isReplaceable() || current.isOf(ModBlocks.BUTTER);
+        return current.isAir() || current.isReplaceable() || current.isOf(ModBlocks.SLIME_LAYER) || current.isOf(ModBlocks.BUTTER);
     }
 
     @Override

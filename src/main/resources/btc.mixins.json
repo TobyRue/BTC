@@ -44,7 +44,6 @@
     "RecipeBookCategoryMixin",
     "RecipeBookOptionsMixin",
     "ServerPlayerEntityMixin",
-    "EntityOnLandUponMixin",
     "SlotAccessor",
     "TridentEntityMixin",
     "TuffGolemSpawnMixin"

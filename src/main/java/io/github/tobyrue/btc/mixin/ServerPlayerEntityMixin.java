@@ -1,7 +1,6 @@
 package io.github.tobyrue.btc.mixin;
 
 import io.github.tobyrue.btc.block.entities.BonfireBlockEntity;
-import io.github.tobyrue.btc.ducks.OnLandedOnAdder;
 import io.github.tobyrue.btc.packets.BonfireSyncPayload;
 import io.github.tobyrue.btc.spell.*;
 import io.github.tobyrue.btc.util.BonfirePlayerData;
@@ -200,18 +199,17 @@ public abstract class ServerPlayerEntityMixin {
         }
     }
 
-
-    @Inject(method = "fall", at = @At("HEAD"))
-    protected void fall(double heightDifference, boolean onGround, BlockState state, BlockPos landedPosition, CallbackInfo ci) {
-        World world = ((ServerPlayerEntity) (Object) this).getWorld();
-        float fallDistance = ((ServerPlayerEntity) (Object) this).fallDistance;
-        if (onGround && fallDistance > 0.0F) {
-            BlockState upState = world.getBlockState(landedPosition.up());
-            if (upState.getBlock() instanceof OnLandedOnAdder landedOnAdder) {
-                landedOnAdder.onLandedOn(world, upState, landedPosition.up(), ((Entity) (Object) this), fallDistance);
-            } else if (world.getBlockState(landedPosition).getBlock() instanceof OnLandedOnAdder landedOnAdder) {
-                landedOnAdder.onLandedOn(world, state, landedPosition, ((Entity) (Object) this), fallDistance);
-            }
-        }
-    }
+//    @Inject(method = "fall", at = @At("HEAD"))
+//    protected void fall(double heightDifference, boolean onGround, BlockState state, BlockPos landedPosition, CallbackInfo ci) {
+//        World world = ((ServerPlayerEntity) (Object) this).getWorld();
+//        float fallDistance = ((ServerPlayerEntity) (Object) this).fallDistance;
+//        if (onGround && fallDistance > 0.0F) {
+//            BlockState upState = world.getBlockState(landedPosition.up());
+//            if (upState.getBlock() instanceof OnLandedOnAdder landedOnAdder) {
+//                landedOnAdder.onLandedOn(world, upState, landedPosition.up(), ((Entity) (Object) this), fallDistance);
+//            } else if (world.getBlockState(landedPosition).getBlock() instanceof OnLandedOnAdder landedOnAdder) {
+//                landedOnAdder.onLandedOn(world, state, landedPosition, ((Entity) (Object) this), fallDistance);
+//            }
+//        }
+//    }
 }

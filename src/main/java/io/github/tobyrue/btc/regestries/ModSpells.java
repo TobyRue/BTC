@@ -108,6 +108,7 @@ public class ModSpells {
     public static final Spell KILL_BALL = register("kill_ball", new KillBallSpell());
     public static final Spell ARROW = register("arrow", new ArrowSpell());
     public static final Spell BUTTER = register("butter", new ButterSpell());
+    public static final Spell SLIME = register("slime", new SlimeSpell());
 
     public static void initialize() {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(content -> {
