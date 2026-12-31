@@ -24,94 +24,13 @@ import net.minecraft.world.World;
 
 public class BonfireBlock extends Block implements ModBlockEntityProvider<BonfireBlockEntity> {
 
-    private static final VoxelShape SHAPE =  VoxelShapes.union(
-            VoxelShapes.cuboid(0.75, 0, 0.375, 0.9375, 0.125, 0.5),
-            VoxelShapes.cuboid(0.375, 0, 0.0625, 0.5, 0.125, 0.1875),
-            VoxelShapes.cuboid(0.75, 0, 0.25, 0.875, 0.0625, 0.375),
-            VoxelShapes.cuboid(0.0625, 0, 0.375, 0.1875, 0.125, 0.4375),
-            VoxelShapes.cuboid(0.625, 0, 0.125, 0.8125, 0.125, 0.25),
-            VoxelShapes.cuboid(0.125, 0, 0.1875, 0.25, 0.125, 0.375),
-            VoxelShapes.cuboid(0.5, 0, 0.0625, 0.625, 0.1875, 0.25),
-            VoxelShapes.cuboid(0.25, 0, 0.125, 0.375, 0.1875, 0.25),
-            VoxelShapes.cuboid(0.375, 0, 0.8125, 0.5, 0.125, 0.9375),
-            VoxelShapes.cuboid(0.0625, 0, 0.4375, 0.25, 0.0625, 0.625),
-            VoxelShapes.cuboid(0.5, 0, 0.8125, 0.625, 0.125, 1),
-            VoxelShapes.cuboid(0.125, 0, 0.625, 0.25, 0.125, 0.75),
-            VoxelShapes.cuboid(0.75, 0, 0.5, 0.9375, 0.1875, 0.625),
-            VoxelShapes.cuboid(0.25, 0, 0.6875, 0.375, 0.1875, 0.875),
-            VoxelShapes.cuboid(0.75, 0, 0.625, 0.9375, 0.125, 0.8125),
-            VoxelShapes.cuboid(0.625, 0, 0.75, 0.75, 0.1875, 0.9375),
-            VoxelShapes.cuboid(0.0625, 0, 0.3125, 0.125, 0.0625, 0.375),
-            VoxelShapes.cuboid(0.1875, 0, 0.75, 0.25, 0.0625, 0.8125),
-            VoxelShapes.cuboid(0.5625, 0.125, 0.8125, 0.625, 0.1875, 0.9375),
-            VoxelShapes.cuboid(0.8125, 0.125, 0.625, 0.875, 0.1875, 0.6875),
-            VoxelShapes.cuboid(0.75, 0.0625, 0.3125, 0.8125, 0.125, 0.375),
-            VoxelShapes.cuboid(0.4375, 0.125, 0.125, 0.5, 0.1875, 0.1875),
-            VoxelShapes.cuboid(0.625, 0, 0.0625, 0.6875, 0.0625, 0.125),
-            VoxelShapes.cuboid(0.1875, 0, 0.125, 0.25, 0.0625, 0.1875),
-            VoxelShapes.cuboid(0.125, 0.0625, 0.4375, 0.25, 0.125, 0.5),
-            VoxelShapes.cuboid(0.1875, 0.0625, 0.5, 0.25, 0.125, 0.5625),
-            VoxelShapes.cuboid(0.375, 0, 0.6875, 0.4375, 0.0625, 0.8125),
-            VoxelShapes.cuboid(0.375, 0.0625, 0.75, 0.4375, 0.125, 0.8125),
-            VoxelShapes.cuboid(0.6875, 0, 0.25, 0.75, 0.0625, 0.3125),
-            VoxelShapes.cuboid(0.6875, 0, 0.5625, 0.75, 0.0625, 0.625),
-            VoxelShapes.cuboid(0.5, 0, 0.4375, 0.5625, 0.037500000000000006, 0.5),
-            VoxelShapes.cuboid(0.5625, 0, 0.4375, 0.625, 0.018750000000000003, 0.5),
-            VoxelShapes.cuboid(0.5625, 0, 0.5, 0.625, 0.00625, 0.5625),
-            VoxelShapes.cuboid(0.6875, 0, 0.4375, 0.75, 0.025, 0.5625),
-            VoxelShapes.cuboid(0.625, 0, 0.4375, 0.6875, 0, 0.5625),
-            VoxelShapes.cuboid(0.5625, 0, 0.5625, 0.625, 0.0125, 0.625),
-            VoxelShapes.cuboid(0.5625, 0, 0.625, 0.625, 0.00625, 0.6875),
-            VoxelShapes.cuboid(0.5625, 0, 0.75, 0.625, 0.03125, 0.8125),
-            VoxelShapes.cuboid(0.5625, 0, 0.6875, 0.625, 0.0125, 0.75),
-            VoxelShapes.cuboid(0.6875, 0, 0.625, 0.75, 0.0125, 0.6875),
-            VoxelShapes.cuboid(0.625, 0, 0.5625, 0.6875, 0.00625, 0.625),
-            VoxelShapes.cuboid(0.625, 0, 0.625, 0.6875, 0, 0.6875),
-            VoxelShapes.cuboid(0.625, 0, 0.6875, 0.6875, 0.00625, 0.75),
-            VoxelShapes.cuboid(0.5, 0, 0.5625, 0.5625, 0.00625, 0.625),
-            VoxelShapes.cuboid(0.5, 0, 0.625, 0.5625, 0.018750000000000003, 0.6875),
-            VoxelShapes.cuboid(0.5, 0, 0.5, 0.5625, 0, 0.5625),
-            VoxelShapes.cuboid(0.4375, 0, 0.5, 0.5, 0.00625, 0.5625),
-            VoxelShapes.cuboid(0.3125, 0, 0.5, 0.375, 0.00625, 0.5625),
-            VoxelShapes.cuboid(0.375, 0, 0.5, 0.4375, 0, 0.5625),
-            VoxelShapes.cuboid(0.4375, 0, 0.5625, 0.5, 0, 0.625),
-            VoxelShapes.cuboid(0.25, 0, 0.625, 0.3125, 0.00625, 0.6875),
-            VoxelShapes.cuboid(0.3125, 0, 0.625, 0.375, 0.0125, 0.6875),
-            VoxelShapes.cuboid(0.25, 0, 0.5625, 0.3125, 0.025, 0.625),
-            VoxelShapes.cuboid(0.3125, 0, 0.5625, 0.375, 0.00625, 0.625),
-            VoxelShapes.cuboid(0.375, 0, 0.5625, 0.4375, 0.0125, 0.625),
-            VoxelShapes.cuboid(0.375, 0, 0.625, 0.4375, 0.018750000000000003, 0.6875),
-            VoxelShapes.cuboid(0.4375, 0, 0.625, 0.5, 0.037500000000000006, 0.6875),
-            VoxelShapes.cuboid(0.4375, 0, 0.75, 0.5625, 0.0125, 0.8125),
-            VoxelShapes.cuboid(0.6875, 0, 0.6875, 0.75, 0.025, 0.75),
-            VoxelShapes.cuboid(0.4375, 0, 0.4375, 0.5, 0.0125, 0.5),
-            VoxelShapes.cuboid(0.375, 0, 0.4375, 0.4375, 0.00625, 0.5),
-            VoxelShapes.cuboid(0.3125, 0, 0.4375, 0.375, 0, 0.5),
-            VoxelShapes.cuboid(0.25, 0, 0.4375, 0.3125, 0.0125, 0.5625),
-            VoxelShapes.cuboid(0.1875, 0, 0.375, 0.25, 0.00625, 0.4375),
-            VoxelShapes.cuboid(0.25, 0, 0.25, 0.3125, 0.025, 0.3125),
-            VoxelShapes.cuboid(0.25, 0, 0.3125, 0.3125, 0.03125, 0.375),
-            VoxelShapes.cuboid(0.25, 0, 0.375, 0.3125, 0.018750000000000003, 0.4375),
-            VoxelShapes.cuboid(0.3125, 0, 0.25, 0.375, 0.037500000000000006, 0.3125),
-            VoxelShapes.cuboid(0.375, 0, 0.1875, 0.4375, 0.03125, 0.25),
-            VoxelShapes.cuboid(0.4375, 0, 0.1875, 0.5, 0.0125, 0.25),
-            VoxelShapes.cuboid(0.375, 0, 0.25, 0.4375, 0.0625, 0.3125),
-            VoxelShapes.cuboid(0.5625, 0, 0.25, 0.625, 0.0125, 0.3125),
-            VoxelShapes.cuboid(0.625, 0, 0.25, 0.6875, 0.025, 0.3125),
-            VoxelShapes.cuboid(0.6875, 0, 0.3125, 0.75, 0.00625, 0.375),
-            VoxelShapes.cuboid(0.625, 0, 0.3125, 0.6875, 0, 0.375),
-            VoxelShapes.cuboid(0.6875, 0, 0.375, 0.75, 0.018750000000000003, 0.4375),
-            VoxelShapes.cuboid(0.625, 0, 0.375, 0.6875, 0.00625, 0.4375),
-            VoxelShapes.cuboid(0.5625, 0, 0.375, 0.625, 0.0125, 0.4375),
-            VoxelShapes.cuboid(0.4375, 0, 0.375, 0.5, 0.00625, 0.4375),
-            VoxelShapes.cuboid(0.5, 0, 0.375, 0.5625, 0.018750000000000003, 0.4375),
-            VoxelShapes.cuboid(0.375, 0, 0.375, 0.4375, 0.0125, 0.4375),
-            VoxelShapes.cuboid(0.3125, 0, 0.375, 0.375, 0.018750000000000003, 0.4375),
-            VoxelShapes.cuboid(0.5, 0, 0.3125, 0.5625, 0.0125, 0.375),
-            VoxelShapes.cuboid(0.5625, 0, 0.3125, 0.625, 0, 0.375),
-            VoxelShapes.cuboid(0.375, 0, 0.3125, 0.4375, 0, 0.375),
-            VoxelShapes.cuboid(0.3125, 0, 0.3125, 0.375, 0.00625, 0.375),
-            VoxelShapes.cuboid(0.4375, 0, 0.3125, 0.5, 0.018750000000000003, 0.375)
+    private static final VoxelShape COLLISION_SHAPE = VoxelShapes.union(
+            VoxelShapes.cuboid(0, 0, 0, 1, 0.1875, 1)
+    );
+
+    private static final VoxelShape OUTLINE_SHAPE = VoxelShapes.union(
+            VoxelShapes.cuboid(0, 0, 0, 1, 0.1875, 1),
+            VoxelShapes.cuboid(0.3125, 0.1875, 0.3125, 0.6875, 0.625, 0.6875)
     );
 
     public BonfireBlock(Settings settings) {
@@ -120,12 +39,12 @@ public class BonfireBlock extends Block implements ModBlockEntityProvider<Bonfir
 
     @Override
     public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return SHAPE;
+        return OUTLINE_SHAPE;
     }
 
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return SHAPE;
+        return COLLISION_SHAPE;
     }
 
     @Override

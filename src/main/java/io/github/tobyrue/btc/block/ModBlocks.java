@@ -291,7 +291,7 @@ public class ModBlocks {
     );
 
     public static final Block BONFIRE = register(
-            new BonfireBlock(AbstractBlock.Settings.create().mapColor(MapColor.OAK_TAN).strength(1000000.0F, 3600000.0F).sounds(BlockSoundGroup.WOOD).instrument(NoteBlockInstrument.BASS)),
+            new BonfireBlock(AbstractBlock.Settings.create().mapColor(MapColor.OAK_TAN).strength(1000000.0F, 3600000.0F).sounds(BlockSoundGroup.WOOD).instrument(NoteBlockInstrument.BASS).nonOpaque()),
             "bonfire",
             true
     );

@@ -20,9 +20,9 @@ import java.util.List;
 
 @Environment(EnvType.CLIENT)
 public class MobDetectorBlockRenderer implements BlockEntityRenderer<MobDetectorBlockEntity> {
-    private static ItemStack eye = new ItemStack(Items.ENDER_EYE, 1);
-    private static final int SWITCH_INTERVAL = 40; // ticks (2 seconds)
-    private static final float TURN_SPEED = 0.05f; // smoothing factor
+    private static final ItemStack EYE = new ItemStack(Items.ENDER_EYE, 1);
+    private static final int SWITCH_INTERVAL = 40;
+    private static final float TURN_SPEED = 0.05f;
 
     public MobDetectorBlockRenderer(BlockEntityRendererFactory.Context ctx) {}
 
@@ -52,7 +52,7 @@ public class MobDetectorBlockRenderer implements BlockEntityRenderer<MobDetector
         }
 
         if (targets.isEmpty()) {
-            renderItem(entity, eye, tickDelta, matrices, vertexConsumers, light, overlay);
+            renderItem(entity, EYE, tickDelta, matrices, vertexConsumers, light, overlay);
             return;
         }
 
@@ -75,7 +75,6 @@ public class MobDetectorBlockRenderer implements BlockEntityRenderer<MobDetector
         float desiredYaw = (float) angles[0];
         float desiredPitch = (float) angles[1];
 
-
         float currentYaw = entity.getEyeYaw();
         float yawDelta = MathHelper.wrapDegrees(desiredYaw - currentYaw);
         currentYaw += yawDelta * TURN_SPEED;
@@ -86,20 +85,17 @@ public class MobDetectorBlockRenderer implements BlockEntityRenderer<MobDetector
         currentPitch += pitchDelta * TURN_SPEED;
         entity.setEyePitch(currentPitch);
 
-        float timeWrapped = (entity.getWorld().getTime() % 360) + tickDelta;
+        float timeWrapped = (world.getTime() % 360) + tickDelta;
         float bob = MathHelper.sin(timeWrapped * 0.1F) * 0.025F;
+        int lightAbove = WorldRenderer.getLightmapCoordinates(world, entity.getPos().up());
 
         matrices.push();
-        matrices.translate(0.5, 0.5 + bob, 0.5);
-
+        matrices.translate(0.5, 0.42 + bob, 0.5);
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(entity.getEyeYaw()));
-
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(entity.getEyePitch()));
 
-        int lightAbove = WorldRenderer.getLightmapCoordinates(entity.getWorld(), entity.getPos().up());
-
         MinecraftClient.getInstance().getItemRenderer().renderItem(
-                eye,
+                EYE,
                 ModelTransformationMode.GROUND,
                 lightAbove,
                 OverlayTexture.DEFAULT_UV,
@@ -109,8 +105,24 @@ public class MobDetectorBlockRenderer implements BlockEntityRenderer<MobDetector
                 0
         );
 
-        matrices.pop();
+        OutlineVertexConsumerProvider outlineProvider = MinecraftClient.getInstance()
+                .getBufferBuilders()
+                .getOutlineVertexConsumers();
+        outlineProvider.setColor(255, 255, 255, 255);
 
+        MinecraftClient.getInstance().getItemRenderer().renderItem(
+                EYE,
+                ModelTransformationMode.GROUND,
+                LightmapTextureManager.MAX_LIGHT_COORDINATE,
+                OverlayTexture.DEFAULT_UV,
+                matrices,
+                outlineProvider,
+                world,
+                0
+        );
+
+        outlineProvider.draw();
+        matrices.pop();
     }
 
     public void renderItem(MobDetectorBlockEntity blockEntity, ItemStack stack, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
@@ -129,10 +141,10 @@ public class MobDetectorBlockRenderer implements BlockEntityRenderer<MobDetector
     ) {
         matrices.push();
 
-        float timeWrapped = (blockEntity.getWorld().getTime() % 360) + tickDelta; // wrap every 360 ticks
+        float timeWrapped = (blockEntity.getWorld().getTime() % 360) + tickDelta;
         float bob = MathHelper.sin(timeWrapped * 0.1F) * 0.025F;
 
-        matrices.translate(0.5, 0.5 + bob, 0.5);
+        matrices.translate(0.5, 0.42 + bob, 0.5);
 
         matrices.multiply(
                 RotationAxis.POSITIVE_Y.rotationDegrees(
@@ -159,5 +171,3 @@ public class MobDetectorBlockRenderer implements BlockEntityRenderer<MobDetector
         matrices.pop();
     }
 }
-
-
