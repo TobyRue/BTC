@@ -257,13 +257,13 @@ public class FPGABlockEntity extends BlockEntity implements BlockEntityTicker<FP
                             }
                             return value;
                         }),
-                        new ScriptFunction("excc", (script, args) -> {
+                        new ScriptFunction("exec", (script, args) -> {
                             if (args.size() == 1 && args.getFirst() instanceof String) {
                                 return 0;
                             } else if (args.size() == 2 && args.getFirst() instanceof String && args.get(1) instanceof String) {
                                 return 0;
                             } else {
-                                throw new ScriptException("Function 'excc' expects one or two string values");
+                                throw new ScriptException("Function 'exec' expects one or two string values");
                             }
                         }, (script, ctx, args) -> {
                             if (this.getWorld() != null && this.getWorld().getServer() != null) {
