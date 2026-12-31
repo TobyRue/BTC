@@ -59,8 +59,8 @@ public class ModBlocks {
 
     public static final Block BUTTER = register(
             new EffectLayerBlock(AbstractBlock.Settings.create(), new StatusEffectInstance(ModStatusEffects.ACCELERATION, 20, 1, true, true), () -> ModItems.BUTTER),
-            "butter",
-            false
+            "butter_layer",
+            true
     );
 
     public static final Block SLIME_LAYER = register(
@@ -162,7 +162,7 @@ public class ModBlocks {
                     VoxelShapes.cuboid(0.25, 0, 0.25, 0.75, 0.0625, 0.75)
             ), true),
             "nautilus_shell",
-            false
+            true
     );
 
     public static final Block COPPER_TRIAL_FAN = register(

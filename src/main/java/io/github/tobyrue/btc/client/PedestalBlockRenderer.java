@@ -5,14 +5,13 @@ import io.github.tobyrue.btc.block.entities.PedestalBlockEntity;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.render.OverlayTexture;
-import net.minecraft.client.render.VertexConsumerProvider;
-import net.minecraft.client.render.WorldRenderer;
+import net.minecraft.client.render.*;
 import net.minecraft.client.render.block.entity.BlockEntityRenderer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
 import net.minecraft.client.render.model.json.ModelTransformationMode;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.RotationAxis;
 
 @Environment(EnvType.CLIENT)
@@ -64,6 +63,51 @@ public class PedestalBlockRenderer implements BlockEntityRenderer<PedestalBlockE
                 renderItem(blockEntity, new ItemStack(ModItems.RUBY_TRIAL_KEY), tickDelta, matrices, vertexConsumers, light, overlay, 0.8, 0.8, 0.75f);
             case 1:
                 renderItem(blockEntity, new ItemStack(ModItems.RUBY_TRIAL_KEY), tickDelta, matrices, vertexConsumers, light, overlay, 0.8, 0.2, 0f);
+        }
+        VertexConsumerProvider translucentProvider = layer -> {
+            VertexConsumer base = vertexConsumers.getBuffer(layer);
+            return new VertexConsumer() {
+                @Override
+                public VertexConsumer vertex(float x, float y, float z) {
+                    return base.vertex(x, y, z);
+                }
+
+                @Override
+                public VertexConsumer color(int red, int green, int blue, int alpha) {
+                    return base.color(red, green, blue, alpha / 2);
+                }
+
+                @Override
+                public VertexConsumer texture(float u, float v) {
+                    return base.texture(u, v);
+                }
+
+                @Override
+                public VertexConsumer overlay(int u, int v) {
+                    return base.overlay(u, v);
+                }
+
+                @Override
+                public VertexConsumer light(int u, int v) {
+                    return base.light(u, v);
+                }
+
+                @Override
+                public VertexConsumer normal(float x, float y, float z) {
+                    return base.normal(x, y, z);
+                }
+            };
+        };
+
+        switch (c) {
+            case 0:
+                renderItem(blockEntity, new ItemStack(ModItems.RUBY_TRIAL_KEY), tickDelta, matrices, translucentProvider, light, overlay, 0.8, 0.2, 0f);
+            case 1:
+                renderItem(blockEntity, new ItemStack(ModItems.RUBY_TRIAL_KEY), tickDelta, matrices, translucentProvider, light, overlay, 0.8, 0.8, 0.75f);
+            case 2:
+                renderItem(blockEntity, new ItemStack(ModItems.RUBY_TRIAL_KEY), tickDelta, matrices, translucentProvider, light, overlay, 0.2, 0.8, 0.5f);
+            case 3:
+                renderItem(blockEntity, new ItemStack(ModItems.RUBY_TRIAL_KEY), tickDelta, matrices, translucentProvider, light, overlay, 0.2, 0.2, 0.25f);
         }
         matrices.pop();
     }

@@ -7,6 +7,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.OverlayTexture;
+import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.client.render.block.entity.BlockEntityRenderer;
@@ -29,14 +30,54 @@ public class KeyAcceptorBlockRenderer implements BlockEntityRenderer<KeyAcceptor
         if (blockEntity.getWorld() == null) return;
 
         BlockState state = blockEntity.getWorld().getBlockState(blockEntity.getPos());
-        if (!state.contains(KeyAcceptorBlock.POWERED) || !state.get(KeyAcceptorBlock.POWERED)) {
-            return;
-        }
 
         boolean isOminous = state.contains(KeyAcceptorBlock.IS_OMINOUS) && state.get(KeyAcceptorBlock.IS_OMINOUS);
         ItemStack keyToRender = isOminous ? OMINOUS_KEY : REGULAR_KEY;
 
         float currentDelay = blockEntity.delay;
+
+        if (!state.contains(KeyAcceptorBlock.POWERED) || !state.get(KeyAcceptorBlock.POWERED)) {
+            VertexConsumerProvider translucentProvider = layer -> {
+                VertexConsumer base = vertexConsumers.getBuffer(layer);
+                return new VertexConsumer() {
+                    @Override
+                    public VertexConsumer vertex(float x, float y, float z) {
+                        return base.vertex(x, y, z);
+                    }
+
+                    @Override
+                    public VertexConsumer color(int red, int green, int blue, int alpha) {
+                        return base.color(red, green, blue, alpha / 2);
+                    }
+
+                    @Override
+                    public VertexConsumer texture(float u, float v) {
+                        return base.texture(u, v);
+                    }
+
+                    @Override
+                    public VertexConsumer overlay(int u, int v) {
+                        return base.overlay(u, v);
+                    }
+
+                    @Override
+                    public VertexConsumer light(int u, int v) {
+                        return base.light(u, v);
+                    }
+
+                    @Override
+                    public VertexConsumer normal(float x, float y, float z) {
+                        return base.normal(x, y, z);
+                    }
+                };
+            };
+
+            renderItem(blockEntity, keyToRender, tickDelta, matrices, translucentProvider, light, overlay, 1.1, currentDelay * 0.12f);
+
+            return;
+        }
+
+
         if (state.contains(KeyAcceptorBlock.STAYS_POWERED) && state.get(KeyAcceptorBlock.STAYS_POWERED)) {
             double time = (blockEntity.getWorld().getTime() + tickDelta) * 0.1;
             double bobOffset = Math.sin(time) * 0.05;

@@ -24,6 +24,7 @@ public class ModInventoryItemRegistry {
             content.addAfter(Items.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE, ModItems.ELDRITCH_ARMOR_TRIM, ModItems.SUN_ARMOR_TRIM);
             content.addAll(UnlockScrollManager.UNLOCK_SCROLLS);
             content.addAfter(Items.SUGAR, ModItems.SALT);
+            content.addAfter(Items.NAUTILUS_SHELL, ModBlocks.NAUTILUS_SHELL);
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> {
             content.addAfter(Items.CALCITE, ModBlocks.SALTY_CALCITE, ModBlocks.SALT_BLOCK, ModBlocks.SALT_BUD, ModBlocks.SALT_CRYSTAL, ModBlocks.SALT_CLUSTER);
@@ -40,6 +41,7 @@ public class ModInventoryItemRegistry {
             content.addAfter(Items.DRIED_KELP, ModItems.RAW_MEAT_CLUB, ModItems.COOKED_MEAT_CLUB);
             content.addAfter(Items.ROTTEN_FLESH, ModItems.TRIAL_JERKY, ModItems.RAGE_PEPPER);
             content.addAfter(Items.APPLE, ModItems.GREEN_APPLE);
+            content.addAfter(Items.MILK_BUCKET, ModItems.BUTTER, ModBlocks.BUTTER);
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(content -> {
             content.addAfter(Items.MUSIC_DISC_PIGSTEP, ModItems.CRYSTAL_FOREST_MUSIC_DISC);
@@ -53,7 +55,7 @@ public class ModInventoryItemRegistry {
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(content -> {
-            content.addAfter(Blocks.BEACON, ModBlocks.OMINOUS_BEACON, ModBlocks.OMINOUS_REFLECTOR, ModBlocks.OMINOUS_SPLITTER);
+            content.addAfter(Blocks.BEACON, ModBlocks.OMINOUS_BEACON, ModBlocks.OMINOUS_REFLECTOR, ModBlocks.OMINOUS_SPLITTER, ModBlocks.REINFORCED_DUNGEON_PLATE);
             content.addAfter(Blocks.ENCHANTING_TABLE, ModBlocks.DUNGEON_WIRE, ModBlocks.FPGA_BLOCK,
                     ModBlocks.PEDESTAL, ModBlocks.ITEM_PEDESTAL,
                     ModBlocks.KEY_ACCEPTOR, ModBlocks.POTION_PILLAR, ModBlocks.ANCIENT_POTION_PILLAR,

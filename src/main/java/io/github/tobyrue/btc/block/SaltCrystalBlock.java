@@ -2,6 +2,7 @@ package io.github.tobyrue.btc.block;
 
 import io.github.tobyrue.btc.util.VoxelShapeRotator;
 import net.minecraft.block.*;
+import net.minecraft.entity.ai.pathing.NavigationType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
@@ -62,6 +63,11 @@ public class SaltCrystalBlock extends Block implements Waterloggable {
         super(settings);
         this.setDefaultState(this.getDefaultState().with(WATERLOGGED, false).with(FACING, Direction.UP).with(LIT, false));
         this.level = level;
+    }
+
+    @Override
+    protected boolean canPathfindThrough(BlockState state, NavigationType type) {
+        return false;
     }
 
     @Override

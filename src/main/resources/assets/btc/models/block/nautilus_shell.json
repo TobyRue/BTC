@@ -1,4 +1,5 @@
 {
+	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"textures": {
 		"0": "btc:block/nautilus_shell",
@@ -44,23 +45,26 @@
 			"translation": [0, -1.5, -7.25]
 		},
 		"firstperson_righthand": {
-			"rotation": [90, 0, 0],
-			"translation": [1.5, 3.75, 8.25]
+			"rotation": [45, 0, 32],
+			"translation": [-6.5, 8.5, 8.5],
+			"scale": [0.65, 0.65, 0.65]
 		},
 		"firstperson_lefthand": {
-			"rotation": [90, 0, -180],
-			"translation": [1.5, 3.75, -6.75]
+			"rotation": [45, 0, 32],
+			"translation": [-6.5, 8.5, 8.5],
+			"scale": [0.65, 0.65, 0.65]
 		},
 		"ground": {
 			"translation": [0, 6, 0]
 		},
 		"gui": {
-			"rotation": [90, 0, 0],
+			"rotation": [54, -135, 0],
+			"translation": [0, 7.75, 0],
 			"scale": [2, 2, 2]
 		},
 		"head": {
 			"rotation": [90, 0, 90],
-			"translation": [-5.125, 0, 0],
+			"translation": [-5.125, -0.25, 0],
 			"scale": [1.625, 1.65, 1.625]
 		},
 		"fixed": {
