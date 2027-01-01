@@ -87,6 +87,7 @@
   "block.btc.trial_shroud": "Trial Shroud",
   "block.btc.fpga_wire": "FPGA",
   "block.btc.fpga_wire.set_face": "Set Face '%s' to '%s'",
+  "block.btc.fpga_wire.update_book": "Updated FPGA Script",
   "block.btc.hugger_egg": "Hugger Egg",
   "block.btc.gloom": "Gloom",
   "block.btc.gloom_vein": "Gloom Vein",

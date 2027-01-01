@@ -63,7 +63,9 @@
     "PlayerRendererMixin",
     "RecipeBookGroupGroupingsMixin",
     "RecipeBookGroupMixin",
-    "RecipeBookWidgetTabMixin"
+    "RecipeBookWidgetTabMixin",
+    ,
+    "WorldRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

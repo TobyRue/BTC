@@ -16,6 +16,7 @@ import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.item.WritableBookItem;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.listener.ClientPlayPacketListener;
@@ -106,43 +107,49 @@ public class FPGABlockEntity extends BlockEntity implements BlockEntityTicker<FP
     }
 
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-        if (player.isCreativeLevelTwoOp() && !getBlockApplicableStateNames().isEmpty()) {
-            Direction direction = player.isSneaking() ? hit.getSide().getOpposite() : hit.getSide();
-            perFaceIndex.putIfAbsent(direction, getBlockApplicableStateNames().isEmpty() ? 0 : 1);
-            int numb = getFaceIndex(direction) % (getBlockApplicableStateNames().size() + 1);
-            if (numb == 0) {
-                faces.remove(direction);
-                setFaceIndex(direction, 0);
-                player.sendMessage(Text.translatable("block.btc.fpga_wire.set_face", Text.translatable("block.btc.wire.face." + (player.isSneaking() ? hit.getSide().getOpposite().asString() : hit.getSide().asString())), "null"), true);
-                this.markDirty();
-                if (world != null) {
-                    world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+        if (!player.getMainHandStack().isOf(Items.WRITABLE_BOOK)) {
+            if (player.isCreativeLevelTwoOp() && !getBlockApplicableStateNames().isEmpty()) {
+                Direction direction = player.isSneaking() ? hit.getSide().getOpposite() : hit.getSide();
+                perFaceIndex.putIfAbsent(direction, getBlockApplicableStateNames().isEmpty() ? 0 : 1);
+                int numb = getFaceIndex(direction) % (getBlockApplicableStateNames().size() + 1);
+                if (numb == 0) {
+                    faces.remove(direction);
+                    setFaceIndex(direction, 0);
+                    player.sendMessage(Text.translatable("block.btc.fpga_wire.set_face", Text.translatable("block.btc.wire.face." + (player.isSneaking() ? hit.getSide().getOpposite().asString() : hit.getSide().asString())), "null"), true);
+                    this.markDirty();
+                    if (world != null) {
+                        world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+                    }
+                } else {
+                    String face = getBlockApplicableStateNames().get(numb - 1);
+                    player.sendMessage(Text.translatable("block.btc.fpga_wire.set_face", Text.translatable("block.btc.wire.face." + (player.isSneaking() ? hit.getSide().getOpposite().asString() : hit.getSide().asString())), face), true);
+                    setFace(direction, face);
                 }
-            } else {
-                String face = getBlockApplicableStateNames().get(numb - 1);
-                player.sendMessage(Text.translatable("block.btc.fpga_wire.set_face", Text.translatable("block.btc.wire.face." + (player.isSneaking() ? hit.getSide().getOpposite().asString() : hit.getSide().asString())), face), true);
-                setFace(direction, face);
+                setFaceIndex(direction, getFaceIndex(direction) + 1);
+                return ActionResult.SUCCESS;
             }
-            setFaceIndex(direction, getFaceIndex(direction) + 1);
-            return ActionResult.SUCCESS;
         }
-        return ActionResult.FAIL;
+        return ActionResult.SUCCESS;
     }
 
     protected ItemActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
-        if (player.isCreativeLevelTwoOp()) {
-            if (loadScript(stack) instanceof final ScriptException scriptException) {
-                player.sendMessage(Text.literal(scriptException.getMessage()).formatted(Formatting.RED));
-                return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-            } else {
-                this.markDirty();
-                if (world != null && !world.isClient) {
-                    world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+        if (stack.isOf(Items.WRITABLE_BOOK) || stack.isOf(Items.WRITTEN_BOOK)) {
+            if (player.isCreativeLevelTwoOp()) {
+                if (loadScript(stack) instanceof final ScriptException scriptException) {
+                    if (!world.isClient) {
+                        player.sendMessage(Text.literal(scriptException.getMessage()).formatted(Formatting.RED));
+                    }
+                } else {
+                    this.markDirty();
+                    if (world != null && !world.isClient) {
+                        world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+                    }
+                    player.sendMessage(Text.translatable("block.btc.fpga_wire.update_book"), true);
                 }
-                return ItemActionResult.SUCCESS;
             }
+            return ItemActionResult.SUCCESS;
         }
-        return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return ItemActionResult.SUCCESS;
     }
 
     public List<String> getStateNames() {

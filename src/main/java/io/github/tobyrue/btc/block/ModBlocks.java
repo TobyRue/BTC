@@ -16,6 +16,7 @@ import net.minecraft.fluid.FlowableFluid;
 import net.minecraft.fluid.WaterFluid;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.particle.ParticleEffect;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.Registries;
@@ -24,12 +25,14 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.state.property.Properties;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.shape.VoxelShapes;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.function.Function;
 
 public class ModBlocks {
 
@@ -48,6 +51,20 @@ public class ModBlocks {
             BlockItem blockItem = new BlockItem(registeredBlock, new Item.Settings());
             Registry.register(Registries.ITEM, id, blockItem);
         }
+        return registeredBlock;
+    }
+
+    public static <B extends Block> Block registerWithCustomBlockItem(B block, String name, Function<B, BlockItem> createItem) {
+        Identifier id = Identifier.of(BTC.MOD_ID, name);
+        if (BLOCK_IDENTIFIERS.contains(id)) {
+            throw new RuntimeException("Dear Tobin, you royally fucked up. Rename the duplicate block '" + name + "' because the registry does not check these things itself.");
+        }
+        BLOCK_IDENTIFIERS.add(id);
+
+        Block registeredBlock = Registry.register(Registries.BLOCK, id, block);
+
+        Registry.register(Registries.ITEM, id, createItem.apply(block));
+
         return registeredBlock;
     }
 
@@ -100,7 +117,7 @@ public class ModBlocks {
             true
     );
     public static final Block REINFORCED_DUNGEON_PLATE = register(
-            new BlockPlateBlock(AbstractBlock.Settings.create().mapColor(MapColor.DEEPSLATE_GRAY).strength(-1.0F, 3600000.0F).sounds(BlockSoundGroup.METAL).instrument(NoteBlockInstrument.BASEDRUM)),
+            new BlockPlateBlock(AbstractBlock.Settings.create().mapColor(MapColor.DEEPSLATE_GRAY).strength(-1.0F, 3600000.0F).sounds(BlockSoundGroup.METAL).instrument(NoteBlockInstrument.BASEDRUM).nonOpaque()),
             "reinforced_dungeon_plate",
             true
     );
@@ -319,10 +336,15 @@ public class ModBlocks {
             true
     );
 
-    public static final Block DUNGEON_WIRE = register(
+    public static final Block DUNGEON_WIRE = registerWithCustomBlockItem(
             new WireBlock(AbstractBlock.Settings.create().mapColor(MapColor.ORANGE).strength(1000000.0F, 3600000.0F).sounds(BlockSoundGroup.TUFF_BRICKS).instrument(NoteBlockInstrument.BASEDRUM)),
             "dungeon_wire",
-            true
+            block -> new BlockItem(block, new Item.Settings()) {
+                @Override
+                public Text getName(ItemStack stack) {
+                    return block.getName(stack);
+                }
+            }
     );
 
     public static final Block FPGA_BLOCK = register(

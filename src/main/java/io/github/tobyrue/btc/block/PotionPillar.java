@@ -4,15 +4,20 @@ import io.github.tobyrue.btc.block.entities.*;
 import io.github.tobyrue.btc.item.SelectorItem;
 import io.github.tobyrue.btc.misc.CornerStorage;
 import io.github.tobyrue.btc.regestries.ModComponents;
+import io.github.tobyrue.btc.wires.IDungeonWire;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
+import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
+import net.minecraft.particle.BlockStateParticleEffect;
+import net.minecraft.particle.EntityEffectParticleEffect;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.DirectionProperty;
@@ -27,6 +32,7 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockBox;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
@@ -271,4 +277,23 @@ public class PotionPillar extends Block implements ModBlockEntityProvider<Potion
             builder.add(Properties.WATERLOGGED);
         }
     }
+
+    @Override
+    public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {
+        int i;
+        double d2;
+        double e2;
+        double f2;
+        if (world.getBlockEntity(pos) instanceof PotionPillarBlockEntity blockEntity && !blockEntity.isPowered()) {
+            double boxVolume = blockEntity.getBox(pos).getLengthX() * blockEntity.getBox(pos).getLengthY() * blockEntity.getBox(pos).getLengthZ();
+            for (i = 0; i < Math.ceil(boxVolume * 0.015); ++i) {
+                d2 = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * blockEntity.getBox(pos).getLengthX();
+                e2 = pos.getY() + 0.5 + (random.nextDouble() - 0.5) * blockEntity.getBox(pos).getLengthY();
+                f2 = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * blockEntity.getBox(pos).getLengthZ();
+                world.addParticle(EntityEffectParticleEffect.create(ParticleTypes.ENTITY_EFFECT, 0xFF000000 | blockEntity.getColor()), d2, e2, f2, random.nextDouble() - 0.5, 0.0, random.nextDouble() - 0.5);
+            }
+        }
+        super.randomDisplayTick(state, world, pos, random);
+    }
+
 }

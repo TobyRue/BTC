@@ -8,6 +8,7 @@ import io.github.tobyrue.btc.wires.IDungeonWire;
 import io.github.tobyrue.btc.wires.IExtraDataDungeonWire;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntityType;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
@@ -15,6 +16,7 @@ import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.DirectionProperty;
 import net.minecraft.state.property.EnumProperty;
+import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.*;
 import net.minecraft.util.hit.BlockHitResult;
@@ -65,7 +67,7 @@ public class FPGABlock extends Block implements ModBlockEntityProvider<FPGABlock
 
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-        if (world.getBlockEntity(pos) instanceof FPGABlockEntity fpga && !world.isClient) {
+        if (world.getBlockEntity(pos) instanceof FPGABlockEntity fpga) {
             return fpga.onUse(state, world, pos, player, hit);
         }
         return ActionResult.FAIL;
@@ -73,7 +75,7 @@ public class FPGABlock extends Block implements ModBlockEntityProvider<FPGABlock
 
     @Override
     protected ItemActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
-        if (world.getBlockEntity(pos) instanceof FPGABlockEntity fpga && !world.isClient) {
+        if (world.getBlockEntity(pos) instanceof FPGABlockEntity fpga) {
             fpga.onUseWithItem(stack, state, world, pos, player, hand, hit);
         }
         return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -151,6 +153,5 @@ public class FPGABlock extends Block implements ModBlockEntityProvider<FPGABlock
         }
         return Map.of();
     }*/
-
 
 }

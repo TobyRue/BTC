@@ -42,6 +42,7 @@ public class ModInventoryItemRegistry {
             content.addAfter(Items.ROTTEN_FLESH, ModItems.TRIAL_JERKY, ModItems.RAGE_PEPPER);
             content.addAfter(Items.APPLE, ModItems.GREEN_APPLE);
             content.addAfter(Items.MILK_BUCKET, ModItems.BUTTER, ModBlocks.BUTTER);
+            content.addAfter(Items.BEETROOT, ModItems.CORN);
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(content -> {
             content.addAfter(Items.MUSIC_DISC_PIGSTEP, ModItems.CRYSTAL_FOREST_MUSIC_DISC);

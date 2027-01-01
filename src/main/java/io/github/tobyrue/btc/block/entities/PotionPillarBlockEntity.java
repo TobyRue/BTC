@@ -77,7 +77,7 @@ public class PotionPillarBlockEntity extends BlockEntity implements BlockEntityT
         return isPowered() ? hslToRGB(rgbToHSL(baseColor).multiply(1d, 1d, 0.35d)) : baseColor;
     }
 
-    private boolean isPowered() {
+    public boolean isPowered() {
         if (world != null && world.getBlockState(pos).getBlock() instanceof PotionPillar) {
             return IDungeonWire.isReceivingDungeonWirePower(world.getBlockState(pos), world, pos, switch (world.getBlockState(pos).get(PotionPillar.AXIS)) {
                 case X -> new Direction[]{Direction.EAST, Direction.WEST};

@@ -4,7 +4,6 @@ import io.github.tobyrue.btc.BTC;
 import io.github.tobyrue.btc.entity.custom.*;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
-import net.minecraft.entity.vehicle.BoatEntity;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
@@ -63,4 +62,10 @@ public class ModEntities {
             Identifier.of(BTC.MOD_ID, "hugger"),
             EntityType.Builder.create(HuggerEntity::new, SpawnGroup.MONSTER)
                     .dimensions(0.625f, 0.625f).eyeHeight(0.35f).build());
+
+    public static final EntityType<GooProjectile> GOO_PROJECTILE = Registry.register(Registries.ENTITY_TYPE,
+            Identifier.of(BTC.MOD_ID, "goo_pellet"),
+            EntityType.Builder.<GooProjectile>create(GooProjectile::new, SpawnGroup.MISC)
+                    .dimensions(0.25f, 0.25f).build());
+
 }

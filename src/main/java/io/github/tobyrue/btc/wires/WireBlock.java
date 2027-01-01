@@ -10,6 +10,7 @@ import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
@@ -17,6 +18,7 @@ import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.DirectionProperty;
 import net.minecraft.state.property.EnumProperty;
+import net.minecraft.text.Text;
 import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -306,5 +308,15 @@ public class WireBlock extends Block implements ModBlockEntityProvider<WireBlock
     @Nullable
     private static <E extends BlockEntity, A extends BlockEntity> BlockEntityTicker<A> checkType(BlockEntityType<A> givenType, BlockEntityType<E> expectedType, BlockEntityTicker<? super E> ticker) {
         return expectedType == givenType ? (BlockEntityTicker<A>) ticker : null;
+    }
+
+    public Text getName(ItemStack stack) {
+        if (stack.getComponents().get(DataComponentTypes.BLOCK_ENTITY_DATA) != null) {
+            var nbt = stack.getComponents().get(DataComponentTypes.BLOCK_ENTITY_DATA).copyNbt();
+            if (nbt.contains("operator") && !nbt.get("operator").asString().equals(Operator.OR.name)) {
+                return this.getName().append(" (").append(Text.translatable("block.btc.wire.operator." + nbt.get("operator").asString())).append(")");
+            }
+        }
+        return this.getName();
     }
 }

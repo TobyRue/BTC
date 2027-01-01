@@ -16,9 +16,11 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.particle.ParticleEffect;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
@@ -27,6 +29,7 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
+import java.util.List;
 import java.util.Objects;
 
 public class WrenchItem extends Item {
@@ -171,5 +174,8 @@ public class WrenchItem extends Item {
         }
     }
 
-
+    @Override
+    public Text getName(ItemStack stack) {
+        return super.getName(stack).copy().append(Text.of(" (")).append(stack.getComponents().get(ModComponents.WRENCH_TYPE).getName(stack)).append(")");
+    }
 }

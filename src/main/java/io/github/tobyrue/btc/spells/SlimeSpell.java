@@ -3,6 +3,8 @@ package io.github.tobyrue.btc.spells;
 import io.github.tobyrue.btc.BTC;
 import io.github.tobyrue.btc.Ticker;
 import io.github.tobyrue.btc.block.ModBlocks;
+import io.github.tobyrue.btc.entity.ModEntities;
+import io.github.tobyrue.btc.entity.custom.GooProjectile;
 import io.github.tobyrue.btc.enums.SpellTypes;
 import io.github.tobyrue.btc.spell.GrabBag;
 import io.github.tobyrue.btc.spell.Spell;
@@ -18,6 +20,7 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
+import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class SlimeSpell extends Spell {
@@ -31,8 +34,6 @@ public class SlimeSpell extends Spell {
     @Override
     public void use(final SpellContext ctx, final GrabBag args) {
         World world = ctx.world();
-        LivingEntity user = ctx.user();
-        if (user == null) return;
 
         double speed = args.getDouble("speed", 0.7d);
         int lifetime = args.getInt("lifetime", 60);
@@ -43,146 +44,24 @@ public class SlimeSpell extends Spell {
         int trailWidth = Math.max(1, args.getInt("trail_width", 3));
         double fillChance = Math.clamp(args.getDouble("fill_chance", 0.5d), 0.0d, 1.0d);
 
-        Vec3d start = user.getCameraPosVec(1.0F);
-        Vec3d dir = user.getRotationVec(1.0F).normalize();
-        boolean isNearlyParallel = Math.abs(dir.y) <= parallelThreshold;
+        Vec3d dir = ctx.direction();
+        Vec3d start = ctx.pos().offset(Direction.getFacing(dir), 1);
 
-        Vec3d horizDir = new Vec3d(dir.x, 0.0, dir.z);
-        Vec3d rightVec = horizDir.lengthSquared() > 1.0e-6
-                ? new Vec3d(-horizDir.z, 0.0, horizDir.x).normalize()
-                : new Vec3d(1.0, 0.0, 0.0);
+        List<Block> overwritable = List.of(ModBlocks.SLIME_LAYER, ModBlocks.BUTTER);
 
-        ((Ticker.TickerTarget) user).bTC$add(
-                Ticker.forTicks(tick -> {
-                    double distanceTraveled = speed * tick;
-                    if (distanceTraveled > range) {
-                        return true;
-                    }
-
-                    Vec3d pos = start.add(dir.multiply(distanceTraveled));
-                    if (!world.isClient) {
-                        ((ServerWorld) world).spawnParticles(
-                                new BlockStateParticleEffect(ParticleTypes.BLOCK, ModBlocks.SLIME_LAYER.getDefaultState()),
-                                pos.x, pos.y, pos.z,
-                                2,
-                                0.05, 0.05, 0.05,
-                                0.0
-                        );
-                    } else {
-                        world.addParticle(new BlockStateParticleEffect(ParticleTypes.BLOCK, ModBlocks.SLIME_LAYER.getDefaultState()), pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
-                    }
-
-                    if (!world.isClient) {
-                        ServerWorld serverWorld = (ServerWorld) world;
-                        BlockPos currentPos = BlockPos.ofFloored(pos);
-
-                        if (isSolidGround(serverWorld, currentPos) || hasSolidFloorBelow(serverWorld, pos, 0.25d)) {
-                            BlockPos impactTop = findTopSurfacePos(serverWorld, currentPos, 2);
-                            if (impactTop != null) {
-                                placeSlimeCircle(serverWorld, impactTop, circleRadius, fillChance);
-                            }
-                            return true;
-                        }
-
-                        if (isNearlyParallel) {
-                            placeSlimeTrailRow(serverWorld, pos, rightVec, trailWidth, maxGroundHeight);
-                        }
-                    }
-
-                    return tick >= lifetime;
-                }, lifetime)
+        GooProjectile projectile = new GooProjectile(
+                ModEntities.GOO_PROJECTILE,
+                world,
+                ModBlocks.SLIME_LAYER,
+                overwritable
         );
-    }
+        projectile.setPosition(start);
+        projectile.configure(lifetime, range, maxGroundHeight, parallelThreshold, circleRadius, trailWidth, fillChance);
+        projectile.setVelocityFromDirection(dir, speed);
 
-    private static void placeSlimeTrailRow(
-            ServerWorld world,
-            Vec3d centerPos,
-            Vec3d rightVec,
-            int trailWidth,
-            double maxGroundHeight
-    ) {
-        int halfWidth = trailWidth / 2;
-        for (int offset = -halfWidth; offset <= halfWidth; offset++) {
-            Vec3d lateralPos = centerPos.add(rightVec.multiply(offset));
-            Double groundY = findGroundTopY(world, lateralPos, maxGroundHeight);
-            if (groundY != null) {
-                BlockPos pathPos = BlockPos.ofFloored(lateralPos.x, groundY, lateralPos.z);
-                placeSlimeOnTopIfValid(world, pathPos);
-            }
+        if (!world.isClient) {
+            world.spawnEntity(projectile);
         }
-    }
-
-    private static boolean isSolidGround(World world, BlockPos pos) {
-        BlockState state = world.getBlockState(pos);
-        return !state.isAir() && !state.isOf(ModBlocks.SLIME_LAYER) && !state.isOf(ModBlocks.BUTTER) && state.isSolidBlock(world, pos);
-    }
-
-    private static boolean hasSolidFloorBelow(World world, Vec3d pos, double maxDrop) {
-        BlockPos below = BlockPos.ofFloored(pos.x, pos.y - maxDrop, pos.z);
-        return isSolidGround(world, below);
-    }
-
-    private static @Nullable Double findGroundTopY(World world, Vec3d pos, double maxHeight) {
-        int startY = BlockPos.ofFloored(pos).getY();
-        int maxSteps = Math.max(1, (int) Math.ceil(maxHeight) + 1);
-
-        for (int dy = 0; dy <= maxSteps; dy++) {
-            BlockPos checkPos = new BlockPos(BlockPos.ofFloored(pos).getX(), startY - dy, BlockPos.ofFloored(pos).getZ());
-            if (pos.y - checkPos.getY() > maxHeight + 1.0) {
-                break;
-            }
-            BlockState belowState = world.getBlockState(checkPos.down());
-            if (!belowState.isAir() && !belowState.isOf(ModBlocks.SLIME_LAYER) && belowState.isSideSolidFullSquare(world, checkPos.down(), Direction.UP)) {
-                double topY = checkPos.down().getY() + 1.0;
-                if (pos.y - topY <= maxHeight) {
-                    return topY;
-                }
-            }
-        }
-        return null;
-    }
-
-    private static @Nullable BlockPos findTopSurfacePos(World world, BlockPos hitPos, int searchUp) {
-        for (int dy = 0; dy <= searchUp; dy++) {
-            BlockPos candidate = hitPos.up(dy);
-            BlockState below = world.getBlockState(candidate.down());
-            if (!below.isAir() && !below.isOf(ModBlocks.SLIME_LAYER) && below.isSideSolidFullSquare(world, candidate.down(), Direction.UP) && canPlaceSlimeAt(world, candidate)) {
-                return candidate;
-            }
-        }
-        return canPlaceSlimeAt(world, hitPos) ? hitPos : null;
-    }
-
-    private static void placeSlimeCircle(ServerWorld world, BlockPos center, int radius, double fillChance) {
-        int rSq = radius * radius;
-        ThreadLocalRandom random = ThreadLocalRandom.current();
-        for (int dx = -radius; dx <= radius; dx++) {
-            for (int dz = -radius; dz <= radius; dz++) {
-                if (dx * dx + dz * dz <= rSq && random.nextDouble() < fillChance) {
-                    BlockPos column = center.add(dx, 0, dz);
-                    for (int dy = 1; dy >= -1; dy--) {
-                        BlockPos target = column.add(0, dy, 0);
-                        BlockState floor = world.getBlockState(target.down());
-                        if (!floor.isAir() && !floor.isOf(ModBlocks.SLIME_LAYER) && floor.isSideSolidFullSquare(world, target.down(), Direction.UP) && canPlaceSlimeAt(world, target)) {
-                            world.setBlockState(target, ModBlocks.SLIME_LAYER.getDefaultState(), Block.NOTIFY_ALL);
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private static void placeSlimeOnTopIfValid(ServerWorld world, BlockPos pos) {
-        BlockState floor = world.getBlockState(pos.down());
-        if (!floor.isAir() && !floor.isOf(ModBlocks.SLIME_LAYER) && floor.isSideSolidFullSquare(world, pos.down(), Direction.UP) && canPlaceSlimeAt(world, pos)) {
-            world.setBlockState(pos, ModBlocks.SLIME_LAYER.getDefaultState(), Block.NOTIFY_ALL);
-        }
-    }
-
-    private static boolean canPlaceSlimeAt(World world, BlockPos pos) {
-        BlockState current = world.getBlockState(pos);
-        return current.isAir() || current.isReplaceable() || current.isOf(ModBlocks.SLIME_LAYER) || current.isOf(ModBlocks.BUTTER);
     }
 
     @Override

@@ -101,14 +101,12 @@ public class ItemPedestalBlock extends Block implements ModBlockEntityProvider<I
         double d2;
         double e2;
         double f2;
-        if (state.getBlock() instanceof ItemPedestalBlock) {
+        if (state.getBlock() instanceof ItemPedestalBlock && IDungeonWire.isReceivingDungeonWirePower(state, world, pos, Direction.DOWN) || state.get(ALWAYS_ACCEPTABLE)) {
             for (i = 0; i < 3; ++i) {
                 d2 = (double) pos.getX() + random.nextDouble() * 0.35 + 0.35;
                 e2 = (double) pos.getY() + random.nextDouble() * 0.5 + 0.9;
                 f2 = (double) pos.getZ() + random.nextDouble() * 0.35 + 0.35;
-                if (IDungeonWire.isReceivingDungeonWirePower(state, world, pos, Direction.DOWN) || state.get(ALWAYS_ACCEPTABLE)) {
-                    world.addParticle(ParticleTypes.ENCHANTED_HIT, d2, e2, f2, 0.0, 0.0, 0.0);
-                }
+                world.addParticle(ParticleTypes.ENCHANTED_HIT, d2, e2, f2, 0.0, 0.0, 0.0);
             }
         }
         super.randomDisplayTick(state, world, pos, random);
