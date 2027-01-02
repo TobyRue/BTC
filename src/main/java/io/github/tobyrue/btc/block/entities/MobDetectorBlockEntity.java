@@ -140,7 +140,7 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
 
         if (!(world instanceof ServerWorld serverWorld)) {
             return;
-        } 
+        }
 
         Box box = getBox(pos);
         List<Entity> entities =
