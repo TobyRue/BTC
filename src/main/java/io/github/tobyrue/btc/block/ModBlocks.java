@@ -353,6 +353,12 @@ public class ModBlocks {
             true
     );
 
+    public static final Block ACCELERATOR = register(
+            new AcceleratorBlock(AbstractBlock.Settings.create().mapColor(MapColor.ORANGE).strength(1000000.0F, 3600000.0F).sounds(BlockSoundGroup.TUFF_BRICKS).instrument(NoteBlockInstrument.BASEDRUM)),
+            "accelerator",
+            true
+    );
+
     public static final Block OBSIDIAN_CHEST = register(
             new ObsidianChestBlock(AbstractBlock.Settings.create().mapColor(MapColor.BLACK).strength(-1.0F, 3600000.0F).sounds(BlockSoundGroup.STONE).instrument(NoteBlockInstrument.BASEDRUM)),
             "obsidian_chest",

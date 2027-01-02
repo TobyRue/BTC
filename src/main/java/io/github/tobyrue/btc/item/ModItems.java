@@ -8,6 +8,9 @@ import io.github.tobyrue.btc.enums.WrenchType;
 import io.github.tobyrue.btc.regestries.ModComponents;
 import io.github.tobyrue.btc.regestries.ModSounds;
 import io.github.tobyrue.btc.spells.KillBallSpell;
+import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
+import net.fabricmc.fabric.impl.transfer.item.ComposterWrapper;
+import net.minecraft.block.ComposterBlock;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.FoodComponents;
@@ -215,5 +218,8 @@ public class ModItems {
 
     public static void initialize() {
         Registries.ITEM.addAlias(BTC.identifierOf("pet_totem"), BTC.identifierOf("pet_charm"));
+        CompostingChanceRegistry.INSTANCE.add(ModItems.CORN, 0.65F);
+        CompostingChanceRegistry.INSTANCE.add(ModItems.GREEN_APPLE, 0.65F);
+        CompostingChanceRegistry.INSTANCE.add(ModItems.RAGE_PEPPER, 1.0F);
     }
 }

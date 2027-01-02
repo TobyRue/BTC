@@ -41,6 +41,8 @@ public class ModBlockEntities {
 
     public static BlockEntityType<TrialShroudBlockEntity> TRIAL_SHROUD_BLOCK_ENTITY = Registry.register(Registries.BLOCK_ENTITY_TYPE, BTC.identifierOf("trial_shroud"), BlockEntityType.Builder.create(TrialShroudBlockEntity::new, ModBlocks.TRIAL_SHROUD).build());
     public static BlockEntityType<HuggerEggBlockEntity> HUGGER_EGG_BLOCK_ENTITY = Registry.register(Registries.BLOCK_ENTITY_TYPE, BTC.identifierOf("hugger_egg"), BlockEntityType.Builder.create(HuggerEggBlockEntity::new, ModBlocks.HUGGER_EGG).build());
+    public static BlockEntityType<AcceleratorBlockEntity> ACCELERATOR_BLOCK_ENTITY = Registry.register(Registries.BLOCK_ENTITY_TYPE, BTC.identifierOf("accelerator"), BlockEntityType.Builder.create(AcceleratorBlockEntity::new, ModBlocks.ACCELERATOR).build());
+
     public static void initialize() {
     }
 }
