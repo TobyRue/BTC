@@ -131,8 +131,6 @@ public class PotionPillarBlockEntity extends BlockEntity implements BlockEntityT
 
     @Override
     public void tick(World world, BlockPos blockPos, BlockState state, PotionPillarBlockEntity blockEntity) {
-        if (world.isClient) return;
-
         if (distanceArray == null || distanceArray.length < 6) {
             if (customBox == null) {
                 distanceArray = new int[]{ 0, 0, 0, 0, 0, 0 };

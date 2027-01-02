@@ -92,8 +92,6 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
 
     @Override
     public void tick(World world, BlockPos pos, BlockState state, MobDetectorBlockEntity blockEntity) {
-        if (world.isClient) return;
-
         if (distanceArray == null || distanceArray.length < 6) {
             if (customBox == null) {
                 distanceArray = new int[]{ 0, 0, 0, 0, 0, 0 };
