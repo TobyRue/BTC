@@ -133,7 +133,6 @@ public class PotionPillarBlockEntity extends BlockEntity implements BlockEntityT
     public void tick(World world, BlockPos blockPos, BlockState state, PotionPillarBlockEntity blockEntity) {
         if (world.isClient) return;
 
-        // Initialize distance array if unassigned or corrupted from NBT reads
         if (distanceArray == null || distanceArray.length < 6) {
             if (customBox == null) {
                 distanceArray = new int[]{ 0, 0, 0, 0, 0, 0 };
@@ -143,6 +142,10 @@ public class PotionPillarBlockEntity extends BlockEntity implements BlockEntityT
                         customBox.getMaxX() - pos.getX(), customBox.getMaxY() - pos.getY(), customBox.getMaxZ() - pos.getZ()
                 };
             }
+            markDirty();
+            if (world != null && !world.isClient) {
+                world.updateListeners(pos, getCachedState(), getCachedState(), Block.NOTIFY_ALL);
+            }
         }
 
         if (customBox == null) {
@@ -150,6 +153,10 @@ public class PotionPillarBlockEntity extends BlockEntity implements BlockEntityT
                     new BlockPos(pos.getX() + distanceArray[0], pos.getY() + distanceArray[1], pos.getZ() + distanceArray[2]),
                     new BlockPos(pos.getX() + distanceArray[3], pos.getY() + distanceArray[4], pos.getZ() + distanceArray[5])
             );
+            markDirty();
+            if (world != null && !world.isClient) {
+                world.updateListeners(pos, getCachedState(), getCachedState(), Block.NOTIFY_ALL);
+            }
         }
 
         Direction currentDirection = state.get(PotionPillar.FACING);
@@ -288,6 +295,10 @@ public class PotionPillarBlockEntity extends BlockEntity implements BlockEntityT
                 customBox.getMaxY() - pos.getY(),
                 customBox.getMaxZ() - pos.getZ()
         };
+        markDirty();
+        if (world != null && !world.isClient) {
+            world.updateListeners(pos, getCachedState(), getCachedState(), Block.NOTIFY_ALL);
+        }
     }
 
     public void setDistanceArray(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
@@ -296,6 +307,10 @@ public class PotionPillarBlockEntity extends BlockEntity implements BlockEntityT
                 new BlockPos(pos.getX() + distanceArray[0], pos.getY() + distanceArray[1], pos.getZ() + distanceArray[2]),
                 new BlockPos(pos.getX() + distanceArray[3], pos.getY() + distanceArray[4], pos.getZ() + distanceArray[5])
         );
+        markDirty();
+        if (world != null && !world.isClient) {
+            world.updateListeners(pos, getCachedState(), getCachedState(), Block.NOTIFY_ALL);
+        }
     }
 
     @Override

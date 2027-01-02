@@ -285,12 +285,18 @@ public class PotionPillar extends Block implements ModBlockEntityProvider<Potion
         double e2;
         double f2;
         if (world.getBlockEntity(pos) instanceof PotionPillarBlockEntity blockEntity && !blockEntity.isPowered()) {
-            double boxVolume = blockEntity.getBox(pos).getLengthX() * blockEntity.getBox(pos).getLengthY() * blockEntity.getBox(pos).getLengthZ();
-            for (i = 0; i < Math.ceil(boxVolume * 0.015); ++i) {
-                d2 = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * blockEntity.getBox(pos).getLengthX();
-                e2 = pos.getY() + 0.5 + (random.nextDouble() - 0.5) * blockEntity.getBox(pos).getLengthY();
-                f2 = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * blockEntity.getBox(pos).getLengthZ();
-                world.addParticle(EntityEffectParticleEffect.create(ParticleTypes.ENTITY_EFFECT, 0xFF000000 | blockEntity.getColor()), d2, e2, f2, random.nextDouble() - 0.5, 0.0, random.nextDouble() - 0.5);
+            var box = blockEntity.getBox(pos);
+            double boxVolume = box.getLengthX() * box.getLengthY() * box.getLengthZ();
+            int count = (int) Math.min(64, Math.ceil(boxVolume * 0.015));
+            for (i = 0; i < count; ++i) {
+                d2 = box.minX + random.nextDouble() * box.getLengthX();
+                e2 = box.minY + random.nextDouble() * box.getLengthY();
+                f2 = box.minZ + random.nextDouble() * box.getLengthZ();
+                world.addParticle(
+                        EntityEffectParticleEffect.create(ParticleTypes.ENTITY_EFFECT, 0xFF000000 | blockEntity.getColor()),
+                        d2, e2, f2,
+                        random.nextDouble() - 0.5, 0.0, random.nextDouble() - 0.5
+                );
             }
         }
         super.randomDisplayTick(state, world, pos, random);

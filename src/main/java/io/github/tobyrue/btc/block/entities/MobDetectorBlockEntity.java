@@ -83,6 +83,7 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
 
     public void setTag(Identifier tag) {
         this.tag = tag;
+        markDirty();
     }
 
     public MobDetectorBlockEntity(BlockPos pos, BlockState state) {
@@ -102,6 +103,7 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
                         customBox.getMaxX() - pos.getX(), customBox.getMaxY() - pos.getY(), customBox.getMaxZ() - pos.getZ()
                 };
             }
+            markDirty();
         }
 
         if (customBox == null) {
@@ -117,6 +119,7 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
                             pos.getZ() + distanceArray[5]
                     )
             );
+            markDirty();
         }
 
         Direction currentDirection = state.get(MobDetectorBlock.FACING);
@@ -324,8 +327,11 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
                 default -> Direction.NORTH;
             };
         }
-        if (nbt.contains("Tag") && Identifier.tryParse(nbt.getString("Tag")) != null) {
-            this.tag = Identifier.tryParse(nbt.getString("Tag"));
+        if (nbt.contains("Tag")) {
+            Identifier parsed = Identifier.tryParse(nbt.getString("Tag"));
+            if (parsed != null) {
+                this.tag = parsed;
+            }
         }
     }
 
@@ -339,6 +345,7 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
                 customBox.getMaxY() - pos.getY(),
                 customBox.getMaxZ() - pos.getZ()
         };
+        markDirty();
     }
 
     public void setDistanceArray(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
@@ -347,13 +354,11 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
                 new BlockPos(pos.getX() + distanceArray[0], pos.getY() + distanceArray[1], pos.getZ() + distanceArray[2]),
                 new BlockPos(pos.getX() + distanceArray[3], pos.getY() + distanceArray[4], pos.getZ() + distanceArray[5])
         );
+        markDirty();
     }
 
     @Override
     public BlockBox getBox(ItemStack stack, BlockPos blockPos, BlockState state, World world) {
         return customBox;
     }
-
-
-
 }
