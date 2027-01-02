@@ -138,6 +138,10 @@ public class MobDetectorBlockEntity extends BlockEntity implements BlockEntityTi
             );
         }
 
+        if (!(world instanceof ServerWorld serverWorld)) {
+            return;
+        } 
+
         Box box = getBox(pos);
         List<Entity> entities =
                 world.getEntitiesByClass(Entity.class, box, e -> state.get(MobDetectorBlock.TYPE).canSee(e, new MobDetectorBlock.MobDetectorState(this)));

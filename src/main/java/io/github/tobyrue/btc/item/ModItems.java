@@ -39,7 +39,8 @@ public class ModItems {
     public static final Item CORN = register(
             new AliasedTranslatedBlockItem(ModBlocks.CORN_STALK, new Item.Settings(), BTC.identifierOf("corn")),
             "corn"
-    );    public static final Item SALT = register(
+    );
+    public static final Item SALT = register(
             new Item(new Item.Settings()),
             "salt"
     );
